@@ -157,3 +157,15 @@ export function symEigvals(A: number[][], k: number): number[] {
   }
   return tridiagEig(Float64Array.from(a, (r, i) => r[i]), Float64Array.from({ length: n - 1 }, (_, i) => a[i + 1][i]), k).E;
 }
+
+/** Error function: Taylor series for |x| < 3 (full double precision), Abramowitz & Stegun 7.1.26 beyond. */
+export function erf(x: number): number {
+  const ax = Math.abs(x);
+  if (ax < 3) {
+    let term = x, sum = x;
+    for (let n = 1; n < 200; n++) { term *= (-x * x) / n; const add = term / (2 * n + 1); sum += add; if (Math.abs(add) < 1e-17 * Math.abs(sum)) break; }
+    return (2 / Math.sqrt(Math.PI)) * sum;
+  }
+  const t = 1 / (1 + 0.3275911 * ax), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-ax * ax);
+  return x < 0 ? -y : y;
+}
