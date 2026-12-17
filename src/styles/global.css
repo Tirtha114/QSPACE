@@ -388,3 +388,6 @@ table.pm td.shared { background: color-mix(in srgb, var(--amber) 22%, var(--card
 table.pm td.rule { background: none; border: none; color: var(--muted); font-size: .78rem; }
 table.pm .val-a { color: var(--violet); font-weight: 700; }
 table.pm .val-b { color: var(--cyan); font-weight: 700; }
+.player { display: flex; align-items: center; gap: 12px; margin: 6px 0 4px; }
+.player input[type="range"] { flex: 1; width: auto; }
+.player-t { font-family: var(--mono); font-size: .8rem; color: var(--ink-2); min-width: 72px; text-align: right; }

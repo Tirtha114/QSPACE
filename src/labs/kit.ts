@@ -46,7 +46,7 @@ export function cols(parent: HTMLElement, ratios: number[] = [1, 1], keep = fals
 export interface Ctl<T> { get: () => T; set: (v: T, fire?: boolean) => void; el: HTMLElement }
 
 export function slider(parent: HTMLElement, label: string, min: number, max: number, step: number, value: number,
-  onInput: (v: number) => void, fmt: (v: number) => string = (v) => String(+v.toFixed(4))): Ctl<number> {
+  onInput: (v: number) => void, fmt: (v: number) => string = (v) => String(+v.toFixed(4)), lazy = false): Ctl<number> {
   const w = el("label", "ctl", parent);
   const top = el("span", "ctl-l", w);
   top.innerHTML = `${label}<b></b>`;
@@ -54,7 +54,9 @@ export function slider(parent: HTMLElement, label: string, min: number, max: num
   const inp = el("input", "", w) as HTMLInputElement;
   Object.assign(inp, { type: "range", min: String(min), max: String(max), step: String(step), value: String(value) });
   const show = () => (out.textContent = fmt(+inp.value));
-  inp.addEventListener("input", () => { show(); onInput(+inp.value); });
+  // lazy sliders recompute only when released (for heavy simulations); the number still follows the thumb
+  inp.addEventListener("input", () => { show(); if (!lazy) onInput(+inp.value); });
+  if (lazy) inp.addEventListener("change", () => onInput(+inp.value));
   show();
   return { el: w, get: () => +inp.value, set: (v, fire = false) => { inp.value = String(v); show(); if (fire) onInput(v); } };
 }
@@ -237,11 +239,13 @@ export class Plot {
   }
 
   line(xs: number[], ys: number[], s: Style = {}) {
-    let d = "";
+    // a non-finite x or y lifts the pen, so one path can hold several separate curves
+    let d = "", pen = false;
     for (let i = 0; i < xs.length; i++) {
-      if (!isFinite(ys[i])) continue;
+      if (!isFinite(ys[i]) || !isFinite(xs[i])) { pen = false; continue; }
       const [a, b] = this.px(xs[i], ys[i]);
-      d += `${d ? "L" : "M"}${a.toFixed(1)},${b.toFixed(1)}`;
+      d += `${pen ? "L" : "M"}${a.toFixed(1)},${b.toFixed(1)}`;
+      pen = true;
     }
     if (s.fill && d) {
       const [x0] = this.px(xs[0], 0), [x1] = this.px(xs[xs.length - 1], 0);
@@ -436,3 +440,81 @@ export function rng(seed: number) {
 }
 /** Standard normal sample from a uniform generator (Box–Muller). */
 export const gauss = (r: () => number) => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+
+// ------------------------------------------------------------------ numerics
+/** In-place radix-2 FFT of (re, im); length must be a power of two. inverse=true includes the 1/N. */
+export function fft(re: Float64Array, im: Float64Array, inverse = false) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = ((inverse ? 2 : -2) * Math.PI) / len, wr = Math.cos(ang), wi = Math.sin(ang);
+    for (let i = 0; i < n; i += len) {
+      let cr = 1, ci = 0;
+      for (let k = 0; k < len / 2; k++) {
+        const a = i + k, b = a + len / 2;
+        const tr = re[b] * cr - im[b] * ci, ti = re[b] * ci + im[b] * cr;
+        re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+        const nr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = nr;
+      }
+    }
+  }
+  if (inverse) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+}
+
+/**
+ * Lowest k eigenpairs of a symmetric tridiagonal matrix (diagonal d, off-diagonal e of length n − 1),
+ * by Sturm-sequence bisection and inverse iteration. Eigenvectors are unit vectors.
+ */
+export function tridiagEig(d: Float64Array, e: Float64Array, k: number): { E: number[]; U: Float64Array[] } {
+  const n = d.length;
+  const count = (lam: number) => { let c = 0, q = d[0] - lam; if (q < 0) c++; for (let i = 1; i < n; i++) { q = d[i] - lam - (e[i - 1] * e[i - 1]) / (q === 0 ? 1e-300 : q); if (q < 0) c++; } return c; };
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < n; i++) { const r = (i > 0 ? Math.abs(e[i - 1]) : 0) + (i < n - 1 ? Math.abs(e[i]) : 0); lo = Math.min(lo, d[i] - r); hi = Math.max(hi, d[i] + r); }
+  const E: number[] = [], U: Float64Array[] = [];
+  for (let j = 0; j < Math.min(k, n); j++) {
+    let a = lo, b = hi;
+    for (let it = 0; it < 100 && b - a > 1e-13 * Math.max(1, Math.abs(a) + Math.abs(b)); it++) { const m = 0.5 * (a + b); if (count(m) > j) b = m; else a = m; }
+    const lam = 0.5 * (a + b);
+    E.push(lam);
+    // inverse iteration with the Thomas algorithm
+    let x = new Float64Array(n).map((_, i) => 1 + 0.01 * Math.sin(i * 1.7 + j));
+    const shift = lam + 1e-10 * Math.max(1, Math.abs(lam));
+    for (let it = 0; it < 3; it++) {
+      const c = new Float64Array(n), y = new Float64Array(n);
+      let bb = d[0] - shift; c[0] = (n > 1 ? e[0] : 0) / bb; y[0] = x[0] / bb;
+      for (let i = 1; i < n; i++) { bb = d[i] - shift - e[i - 1] * c[i - 1]; if (bb === 0) bb = 1e-300; c[i] = i < n - 1 ? e[i] / bb : 0; y[i] = (x[i] - e[i - 1] * y[i - 1]) / bb; }
+      for (let i = n - 2; i >= 0; i--) y[i] -= c[i] * y[i + 1];
+      let nn = 0; for (let i = 0; i < n; i++) nn += y[i] * y[i];
+      nn = Math.sqrt(nn); x = y.map((v) => v / nn);
+    }
+    U.push(x);
+  }
+  return { E, U };
+}
+
+/** A play / pause button and a time scrubber driving `onFrame(i)` for i in 0 … n − 1. */
+export function player(parent: HTMLElement, n: number, onFrame: (i: number) => void, label: (i: number) => string = (i) => String(i), fps = 18) {
+  const w = el("div", "player", parent);
+  const b = el("button", "lbtn primary", w, "▶ Play") as HTMLButtonElement;
+  const r = el("input", "", w) as HTMLInputElement;
+  Object.assign(r, { type: "range", min: "0", max: String(n - 1), step: "1", value: "0" });
+  const t = el("span", "player-t", w);
+  let i = 0, playing = false, last = 0, raf = 0;
+  const show = (k: number) => { i = k; r.value = String(k); t.textContent = label(k); onFrame(k); };
+  const tick = (ts: number) => {
+    if (!playing) return;
+    if (ts - last > 1000 / fps) { last = ts; if (i >= n - 1) { playing = false; b.textContent = "▶ Play"; return; } show(i + 1); }
+    raf = requestAnimationFrame(tick);
+  };
+  b.addEventListener("click", () => {
+    playing = !playing; b.textContent = playing ? "❚❚ Pause" : "▶ Play";
+    if (playing) { if (i >= n - 1) show(0); last = 0; raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf);
+  });
+  r.addEventListener("input", () => show(+r.value));
+  return { el: w, set: (k: number) => show(Math.max(0, Math.min(n - 1, k))), reset: (m: number) => { n = m; r.max = String(m - 1); playing = false; b.textContent = "▶ Play"; show(0); } };
+}
