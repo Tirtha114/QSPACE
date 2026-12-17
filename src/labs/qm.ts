@@ -1,5 +1,5 @@
 // Shared physics for the Quantum Mechanics labs (ħ = m = 1 throughout).
-import { C } from "./kit";
+import { C, tridiagEig } from "./kit";
 
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const PHASE = [C.cyan, C.violet, C.pink, C.amber, C.green, C.cyan].map(hex);
@@ -129,4 +129,31 @@ export function zeroContour(xs: number[], ys: number[], Z: number[][]): [number[
     for (let k = 0; k + 1 < pts.length; k += 2) ox.push(pts[k][0], pts[k + 1][0], NaN), oy.push(pts[k][1], pts[k + 1][1], NaN);
   }
   return [ox, oy];
+}
+
+/** Lowest k eigenvalues of a real symmetric matrix: Householder reduction to tridiagonal form, then bisection. */
+export function symEigvals(A: number[][], k: number): number[] {
+  const n = A.length, a = A.map((r) => Float64Array.from(r));
+  for (let c = 0; c < n - 2; c++) {
+    let nx = 0;
+    for (let i = c + 1; i < n; i++) nx += a[i][c] ** 2;
+    nx = Math.sqrt(nx);
+    if (nx < 1e-300) continue;
+    const alpha = a[c + 1][c] > 0 ? -nx : nx, m = n - c - 1, v = new Float64Array(m);
+    for (let i = 0; i < m; i++) v[i] = a[c + 1 + i][c];
+    v[0] -= alpha;
+    const nv = Math.hypot(...v);
+    if (nv < 1e-300) continue;
+    for (let i = 0; i < m; i++) v[i] /= nv;
+    // trailing block ← H B H with H = I − 2vvᵀ:  B − 2(v qᵀ + q vᵀ), p = Bv, q = p − (vᵀp) v
+    const p = new Float64Array(m);
+    for (let i = 0; i < m; i++) { let s = 0; const row = a[c + 1 + i]; for (let j = 0; j < m; j++) s += row[c + 1 + j] * v[j]; p[i] = s; }
+    let K = 0;
+    for (let i = 0; i < m; i++) K += v[i] * p[i];
+    for (let i = 0; i < m; i++) p[i] -= K * v[i];
+    for (let i = 0; i < m; i++) { const row = a[c + 1 + i]; for (let j = 0; j < m; j++) row[c + 1 + j] -= 2 * (v[i] * p[j] + p[i] * v[j]); }
+    a[c + 1][c] = a[c][c + 1] = alpha;
+    for (let i = c + 2; i < n; i++) a[i][c] = a[c][i] = 0;
+  }
+  return tridiagEig(Float64Array.from(a, (r, i) => r[i]), Float64Array.from({ length: n - 1 }, (_, i) => a[i + 1][i]), k).E;
 }
