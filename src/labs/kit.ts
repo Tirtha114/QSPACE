@@ -37,8 +37,8 @@ export function tabs(root: HTMLElement, labels: string[], onShow?: (i: number) =
 export const controls = (parent: HTMLElement) => el("div", "ctl-row", parent);
 
 /** Two or more columns, e.g. cols(p, [1.3, 1]). */
-export function cols(parent: HTMLElement, ratios: number[] = [1, 1]): HTMLElement[] {
-  const g = el("div", "ctl-cols", parent);
+export function cols(parent: HTMLElement, ratios: number[] = [1, 1], keep = false): HTMLElement[] {
+  const g = el("div", keep ? "ctl-cols keep" : "ctl-cols", parent);
   g.style.gridTemplateColumns = ratios.map((r) => `minmax(0, ${r}fr)`).join(" ");
   return ratios.map(() => el("div", "", g));
 }
@@ -155,7 +155,10 @@ export interface PlotOpts {
   w?: number; h?: number; x: [number, number]; y: [number, number]; title?: string; xLabel?: string; yLabel?: string;
   grid?: boolean; xTicks?: Tick[] | number | false; yTicks?: Tick[] | number | false; zero?: boolean;
   margin?: { l: number; r: number; t: number; b: number };
+  /** logarithmic axes: give ranges in data units (e.g. [1, 1e27]); ticks fall on powers of ten */
+  xLog?: boolean; yLog?: boolean;
 }
+const sup = (n: number) => String(n).replace(/-/g, "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]);
 export interface Style { color?: string; width?: number; dash?: string; fill?: string; opacity?: number; size?: number; anchor?: string; weight?: number; italic?: boolean; stroke?: string }
 
 export class Plot {
@@ -172,8 +175,10 @@ export class Plot {
     parent.appendChild(this.svg);
     this.clear();
   }
-  X = (v: number) => this.m.l + ((this.W - this.m.l - this.m.r) * (v - this.o.x[0])) / (this.o.x[1] - this.o.x[0]);
-  Y = (v: number) => this.m.t + ((this.H - this.m.t - this.m.b) * (this.o.y[1] - v)) / (this.o.y[1] - this.o.y[0]);
+  private lx = (v: number) => (this.o.xLog ? Math.log10(Math.max(v, 1e-300)) : v);
+  private ly = (v: number) => (this.o.yLog ? Math.log10(Math.max(v, 1e-300)) : v);
+  X = (v: number) => this.m.l + ((this.W - this.m.l - this.m.r) * (this.lx(v) - this.lx(this.o.x[0]))) / (this.lx(this.o.x[1]) - this.lx(this.o.x[0]));
+  Y = (v: number) => this.m.t + ((this.H - this.m.t - this.m.b) * (this.ly(this.o.y[1]) - this.ly(v))) / (this.ly(this.o.y[1]) - this.ly(this.o.y[0]));
   /** data → plot coordinates as numbers, clamped far outside to keep SVG paths sane */
   private px = (x: number, y: number) => [Math.max(-1e4, Math.min(1e4, this.X(x))), Math.max(-1e4, Math.min(1e4, this.Y(y)))];
 
@@ -194,15 +199,21 @@ export class Plot {
     this.node("rect", { x: l, y: t, width: W - l - r, height: H - t - b }, cp);
     const axes = this.node("g", {}, this.svg);
     this.node("rect", { x: l, y: t, width: W - l - r, height: H - t - b, fill: C.paper, rx: 6 }, axes);
-    const tick = (spec: Tick[] | number | false | undefined, lo: number, hi: number): Tick[] => {
+    const tick = (spec: Tick[] | number | false | undefined, lo: number, hi: number, log = false): Tick[] => {
       if (spec === false) return [];
       if (Array.isArray(spec)) return spec;
+      if (log) {
+        const a = Math.ceil(Math.log10(lo) - 1e-9), b = Math.floor(Math.log10(hi) + 1e-9), every = Math.max(1, Math.ceil((b - a) / 9));
+        const out: Tick[] = [];
+        for (let e = a; e <= b; e += every) out.push({ v: 10 ** e, label: e === 0 ? "1" : e === 1 ? "10" : `10${sup(e)}` });
+        return out;
+      }
       const st = typeof spec === "number" ? spec : niceStep(hi - lo);
       const out: Tick[] = [];
       for (let v = Math.ceil(lo / st - 1e-9) * st; v <= hi + 1e-9; v += st) out.push({ v, label: String(+v.toFixed(6)) });
       return out;
     };
-    const xt = tick(this.o.xTicks, this.o.x[0], this.o.x[1]), yt = tick(this.o.yTicks, this.o.y[0], this.o.y[1]);
+    const xt = tick(this.o.xTicks, this.o.x[0], this.o.x[1], this.o.xLog), yt = tick(this.o.yTicks, this.o.y[0], this.o.y[1], this.o.yLog);
     for (const { v, label } of xt) {
       if (this.o.grid) this.node("line", { x1: this.X(v), x2: this.X(v), y1: t, y2: H - b, stroke: "#efebe2" }, axes);
       this.node("text", { x: this.X(v), y: H - b + 16, "text-anchor": "middle", "font-size": 11, fill: C.muted }, axes).textContent = label;
@@ -211,7 +222,7 @@ export class Plot {
       if (this.o.grid) this.node("line", { x1: l, x2: W - r, y1: this.Y(v), y2: this.Y(v), stroke: "#efebe2" }, axes);
       this.node("text", { x: l - 7, y: this.Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: C.muted }, axes).textContent = label;
     }
-    if (this.o.zero) {
+    if (this.o.zero && !this.o.xLog && !this.o.yLog) {
       if (this.o.x[0] < 0 && this.o.x[1] > 0) this.node("line", { x1: this.X(0), x2: this.X(0), y1: t, y2: H - b, stroke: "#cfc9bb", "stroke-width": 1.2 }, axes);
       if (this.o.y[0] < 0 && this.o.y[1] > 0) this.node("line", { x1: l, x2: W - r, y1: this.Y(0), y2: this.Y(0), stroke: "#cfc9bb", "stroke-width": 1.2 }, axes);
     }
@@ -269,11 +280,18 @@ export class Plot {
   }
   hline(y: number, s: Style & { label?: string } = {}) {
     this.line([this.o.x[0], this.o.x[1]], [y, y], { color: s.color ?? C.muted, width: s.width ?? 1.4, dash: s.dash ?? "5 4" });
-    if (s.label) this.text(this.o.x[0] + 0.02 * (this.o.x[1] - this.o.x[0]), y + 0.035 * (this.o.y[1] - this.o.y[0]), s.label, { color: s.color ?? C.muted, size: 11, anchor: s.anchor ?? "start" });
+    if (s.label) {
+      const right = s.anchor === "end", yy = this.Y(y) - 6;
+      const t = this.node("text", { x: right ? this.W - this.m.r - 6 : this.m.l + 6, y: yy, "text-anchor": right ? "end" : "start", "font-size": 11, fill: s.color ?? C.muted });
+      t.textContent = s.label;
+    }
   }
   vline(x: number, s: Style & { label?: string } = {}) {
     this.line([x, x], [this.o.y[0], this.o.y[1]], { color: s.color ?? C.muted, width: s.width ?? 1.4, dash: s.dash ?? "5 4" });
-    if (s.label) this.text(x, this.o.y[1] - 0.05 * (this.o.y[1] - this.o.y[0]), s.label, { color: s.color ?? C.muted, size: 11 });
+    if (s.label) {
+      const t = this.node("text", { x: this.X(x) + 5, y: this.m.t + 13, "text-anchor": "start", "font-size": 11, fill: s.color ?? C.muted });
+      t.textContent = s.label;
+    }
   }
   /** Vertical bars centred at xs, `width` in data units. */
   bars(xs: number[], ys: number[], s: Style & { colors?: string[]; barWidth?: number; labels?: string[] } = {}) {
@@ -289,6 +307,22 @@ export class Plot {
     for (let i = 0; i <= 200; i++) { const t = (2 * Math.PI * i) / 200; xs.push(cx0 + r * Math.cos(t)); ys.push(cy0 + r * Math.sin(t)); }
     return this.line(xs, ys, { color: s.color ?? "#b9b3a5", width: s.width ?? 1.3, dash: s.dash ?? "3 4" });
   }
+  /** A colour map drawn as an image: z[i][j] at (xs[j], ys[i]); color(v ∈ [0,1]) → [r,g,b]. */
+  heat(xs: number[], ys: number[], z: number[][], color: (v: number) => [number, number, number], zmax?: number) {
+    const nx = xs.length, ny = ys.length, cv = document.createElement("canvas");
+    cv.width = nx; cv.height = ny;
+    const g = cv.getContext("2d")!, img = g.createImageData(nx, ny);
+    const mx = zmax ?? Math.max(...z.map((r) => Math.max(...r))) ?? 1;
+    for (let i = 0; i < ny; i++) for (let j = 0; j < nx; j++) {
+      const [r, gg, b] = color(Math.max(0, Math.min(1, z[i][j] / (mx || 1))));
+      const k = 4 * ((ny - 1 - i) * nx + j);
+      img.data[k] = r; img.data[k + 1] = gg; img.data[k + 2] = b; img.data[k + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    const [x0, y1] = this.px(xs[0], ys[ny - 1]), [x1, y0] = this.px(xs[nx - 1], ys[0]);
+    this.node("image", { href: cv.toDataURL(), x: x0, y: y1, width: x1 - x0, height: y0 - y1, preserveAspectRatio: "none" });
+  }
+
   legend(items: { label: string; color: string; dash?: string }[], corner: "tr" | "tl" = "tr") {
     const x = corner === "tr" ? this.W - this.m.r - 10 : this.m.l + 10;
     items.forEach((it, i) => {
@@ -308,3 +342,97 @@ export function plane(parent: HTMLElement, lim: number, title?: string, size = 4
   p.svg.classList.add("square");
   return p;
 }
+
+// ------------------------------------------------------------------ 3D view (canvas, drag to rotate)
+export type V3 = [number, number, number];
+type Item3 =
+  | { k: "pts"; p: V3[]; colors: string[]; size: number }
+  | { k: "line"; p: V3[]; color: string; width: number; dash?: number[] }
+  | { k: "arrow"; a: V3; b: V3; color: string; width: number; label?: string }
+  | { k: "text"; p: V3; s: string; color: string; size: number };
+
+/** A light orthographic 3D view: physics axes (z up), a unit sphere, points, curves, arrows and labels. */
+export class View3D {
+  cv: HTMLCanvasElement; g: CanvasRenderingContext2D; items: Item3[] = []; az = -0.9; el = 0.35; sphere = true; size: number;
+  constructor(parent: HTMLElement, size = 440, opts: { sphere?: boolean } = {}) {
+    this.size = size; this.sphere = opts.sphere ?? true;
+    const box = el("div", "v3d", parent);
+    this.cv = el("canvas", "", box) as HTMLCanvasElement;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    this.cv.width = this.cv.height = size * dpr;
+    this.g = this.cv.getContext("2d")!; this.g.scale(dpr, dpr);
+    el("span", "v3d-hint", box, "drag to turn");
+    let drag: [number, number] | null = null;
+    this.cv.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY]; this.cv.setPointerCapture(e.pointerId); });
+    this.cv.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      this.az -= (e.clientX - drag[0]) * 0.01; this.el = Math.max(-1.4, Math.min(1.4, this.el + (e.clientY - drag[1]) * 0.01));
+      drag = [e.clientX, e.clientY]; this.draw();
+    });
+    this.cv.addEventListener("pointerup", () => (drag = null));
+  }
+  /** project: returns screen x, y and depth (larger = nearer the viewer) */
+  P(p: V3): [number, number, number] {
+    const [x, y, z] = p, ca = Math.cos(this.az), sa = Math.sin(this.az), ce = Math.cos(this.el), se = Math.sin(this.el);
+    const X1 = x * ca - y * sa, Y1 = x * sa + y * ca;   // rotate about z
+    const depth = Y1 * ce + z * se, up = z * ce - Y1 * se;
+    const s = this.size * 0.36;
+    return [this.size / 2 + s * X1, this.size / 2 - s * up, -depth];
+  }
+  clear() { this.items = []; return this; }
+  points(p: V3[], colors: string[] | string, size = 2.4) { this.items.push({ k: "pts", p, colors: Array.isArray(colors) ? colors : p.map(() => colors), size }); }
+  line(p: V3[], color: string, width = 2, dash?: number[]) { this.items.push({ k: "line", p, color, width, dash }); }
+  arrow(a: V3, b: V3, color: string, width = 3, label?: string) { this.items.push({ k: "arrow", a, b, color, width, label }); }
+  text(p: V3, s: string, color = C.ink2, size = 13) { this.items.push({ k: "text", p, s, color, size }); }
+  draw() {
+    const g = this.g, S = this.size;
+    g.clearRect(0, 0, S, S);
+    if (this.sphere) {
+      const r = S * 0.36;
+      const grd = g.createRadialGradient(S / 2 - r * 0.35, S / 2 - r * 0.35, r * 0.1, S / 2, S / 2, r);
+      grd.addColorStop(0, "rgba(255,255,255,0.9)"); grd.addColorStop(1, "rgba(200,210,222,0.35)");
+      g.fillStyle = grd; g.beginPath(); g.arc(S / 2, S / 2, r, 0, 7); g.fill();
+      g.strokeStyle = "rgba(27,31,36,0.25)"; g.lineWidth = 1; g.stroke();
+      const ring = (f: (t: number) => V3, col: string) => { g.beginPath(); for (let i = 0; i <= 120; i++) { const [x, y] = this.P(f((2 * Math.PI * i) / 120)); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.strokeStyle = col; g.stroke(); };
+      ring((t) => [Math.cos(t), Math.sin(t), 0], "rgba(27,31,36,0.18)");
+      ring((t) => [Math.cos(t), 0, Math.sin(t)], "rgba(27,31,36,0.10)");
+      ring((t) => [0, Math.cos(t), Math.sin(t)], "rgba(27,31,36,0.10)");
+      for (const [v, lab] of [[[1.18, 0, 0], "x"], [[0, 1.18, 0], "y"], [[0, 0, 1.18], "z"]] as [V3, string][]) {
+        const [a, b] = this.P([0, 0, 0]), [c, d] = this.P(v);
+        g.strokeStyle = "rgba(27,31,36,0.35)"; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke();
+        g.fillStyle = C.ink2; g.font = "italic 14px Literata, Georgia, serif"; g.fillText(lab, c + 4, d - 4);
+      }
+    }
+    for (const it of this.items) {
+      if (it.k === "pts") {
+        const order = it.p.map((p, i) => [this.P(p), i] as const).sort((a, b) => a[0][2] - b[0][2]);
+        for (const [[x, y, d], i] of order) { g.globalAlpha = 0.55 + 0.4 * Math.max(0, Math.min(1, (d + 1) / 2)); g.fillStyle = it.colors[i]; g.beginPath(); g.arc(x, y, it.size, 0, 7); g.fill(); }
+        g.globalAlpha = 1;
+      } else if (it.k === "line") {
+        g.strokeStyle = it.color; g.lineWidth = it.width; g.setLineDash(it.dash ?? []); g.beginPath();
+        it.p.forEach((p, i) => { const [x, y] = this.P(p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); g.setLineDash([]);
+      } else if (it.k === "arrow") {
+        const [a, b] = this.P(it.a), [c, d] = this.P(it.b), L = Math.hypot(c - a, d - b);
+        g.strokeStyle = g.fillStyle = it.color; g.lineWidth = it.width; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke();
+        if (L > 4) { const ux = (c - a) / L, uy = (d - b) / L, h = 9 + it.width; g.beginPath(); g.moveTo(c, d); g.lineTo(c - ux * h - uy * h * 0.5, d - uy * h + ux * h * 0.5); g.lineTo(c - ux * h + uy * h * 0.5, d - uy * h - ux * h * 0.5); g.fill(); }
+        if (it.label) { g.font = "600 13px 'Instrument Sans Variable', sans-serif"; g.fillText(it.label, c + 6, d - 6); }
+      } else {
+        const [x, y] = this.P(it.p); g.fillStyle = it.color; g.font = `${it.size}px 'Instrument Sans Variable', sans-serif`; g.fillText(it.s, x, y);
+      }
+    }
+  }
+}
+
+// ------------------------------------------------------------------ randomness
+/** A seeded generator (mulberry32) returning numbers in [0, 1): same seed, same sequence. */
+export function rng(seed: number) {
+  let s = seed | 0;
+  return () => {
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+/** Standard normal sample from a uniform generator (Box–Muller). */
+export const gauss = (r: () => number) => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
