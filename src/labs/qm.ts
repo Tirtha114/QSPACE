@@ -96,3 +96,37 @@ export function signedColor(u: number): [number, number, number] {
   const f = Math.max(0, Math.min(1, u)) * 4, i = Math.min(3, Math.floor(f)), t = f - i;
   return DIV[i].map((c, k) => c + (DIV[i + 1][k] - c) * t) as [number, number, number];
 }
+
+/** Eigenpairs of a real symmetric matrix by cyclic Jacobi rotations, sorted ascending; V[i][k] is component i of vector k. */
+export function symEig(A: number[][]): { E: number[]; V: number[][] } {
+  const n = A.length, a = A.map((r) => r.slice()), v = A.map((_, i) => A.map((__, j) => (i === j ? 1 : 0)));
+  for (let sweep = 0; sweep < 60; sweep++) {
+    let off = 0;
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += a[p][q] ** 2;
+    if (off < 1e-22) break;
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
+      if (Math.abs(a[p][q]) < 1e-300) continue;
+      const th = (a[q][q] - a[p][p]) / (2 * a[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+      for (let k = 0; k < n; k++) { const x = a[k][p], y = a[k][q]; a[k][p] = c * x - s * y; a[k][q] = s * x + c * y; }
+      for (let k = 0; k < n; k++) { const x = a[p][k], y = a[q][k]; a[p][k] = c * x - s * y; a[q][k] = s * x + c * y; }
+      for (let k = 0; k < n; k++) { const x = v[k][p], y = v[k][q]; v[k][p] = c * x - s * y; v[k][q] = s * x + c * y; }
+    }
+  }
+  const idx = a.map((_, i) => i).sort((i, j) => a[i][i] - a[j][j]);
+  return { E: idx.map((i) => a[i][i]), V: v.map((row) => idx.map((i) => row[i])) };
+}
+
+/** The zero level of Z[i][j] (at xs[j], ys[i]) by marching squares, as NaN-separated segments. */
+export function zeroContour(xs: number[], ys: number[], Z: number[][]): [number[], number[]] {
+  const ox: number[] = [], oy: number[] = [];
+  for (let i = 0; i + 1 < ys.length; i++) for (let j = 0; j + 1 < xs.length; j++) {
+    const c = [[xs[j], ys[i], Z[i][j]], [xs[j + 1], ys[i], Z[i][j + 1]], [xs[j + 1], ys[i + 1], Z[i + 1][j + 1]], [xs[j], ys[i + 1], Z[i + 1][j]]];
+    const pts: [number, number][] = [];
+    for (let k = 0; k < 4; k++) {
+      const [x0, y0, z0] = c[k], [x1, y1, z1] = c[(k + 1) % 4];
+      if ((z0 < 0) !== (z1 < 0)) { const t = z0 / (z0 - z1); pts.push([x0 + t * (x1 - x0), y0 + t * (y1 - y0)]); }
+    }
+    for (let k = 0; k + 1 < pts.length; k += 2) ox.push(pts[k][0], pts[k + 1][0], NaN), oy.push(pts[k][1], pts[k + 1][1], NaN);
+  }
+  return [ox, oy];
+}
