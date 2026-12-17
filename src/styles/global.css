@@ -245,8 +245,8 @@ footer { border-top: 1px solid var(--line); padding: 26px 32px 40px; font-family
 .btn { display: inline-flex; align-items: center; padding: 12px 20px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; transition: transform .15s, box-shadow .15s; }
 .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
 .btn.solid { background: var(--ink); border-color: var(--ink); color: #fff; }
-.stats { display: flex; gap: 34px; margin-top: 30px; font-family: var(--sans); color: var(--muted); font-size: .85rem; }
-.stats b { display: block; font-family: var(--display); font-size: 2rem; color: var(--ink); line-height: 1.1; }
+.homestats { display: flex; gap: 34px; margin-top: 30px; font-family: var(--sans); color: var(--muted); font-size: .85rem; }
+.homestats b { display: block; font-family: var(--display); font-size: 2rem; color: var(--ink); line-height: 1.1; }
 .hero-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 18px; box-shadow: 0 30px 60px -40px rgba(27,31,36,.35); }
 .shead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 18px; font-family: var(--sans); }
 .shead h2 { font-family: var(--display); font-size: 1.75rem; font-weight: 600; margin: 0; letter-spacing: -.01em; }
@@ -328,7 +328,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 32px 40px; font-family
   .wrap, .home-hero { padding-left: 18px; padding-right: 18px; }
   .labcard { grid-template-columns: 1fr; }
   .pager { grid-template-columns: 1fr; }
-  .stats { gap: 22px; }
+  .homestats { gap: 22px; }
 }
 
 /* =================== lab kit =================== */
