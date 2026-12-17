@@ -376,7 +376,7 @@ export class View3D {
     const [x, y, z] = p, ca = Math.cos(this.az), sa = Math.sin(this.az), ce = Math.cos(this.el), se = Math.sin(this.el);
     const X1 = x * ca - y * sa, Y1 = x * sa + y * ca;   // rotate about z
     const depth = Y1 * ce + z * se, up = z * ce - Y1 * se;
-    const s = this.size * 0.36;
+    const s = this.size * 0.33;
     return [this.size / 2 + s * X1, this.size / 2 - s * up, -depth];
   }
   clear() { this.items = []; return this; }
@@ -388,7 +388,7 @@ export class View3D {
     const g = this.g, S = this.size;
     g.clearRect(0, 0, S, S);
     if (this.sphere) {
-      const r = S * 0.36;
+      const r = S * 0.33;
       const grd = g.createRadialGradient(S / 2 - r * 0.35, S / 2 - r * 0.35, r * 0.1, S / 2, S / 2, r);
       grd.addColorStop(0, "rgba(255,255,255,0.9)"); grd.addColorStop(1, "rgba(200,210,222,0.35)");
       g.fillStyle = grd; g.beginPath(); g.arc(S / 2, S / 2, r, 0, 7); g.fill();

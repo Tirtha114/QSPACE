@@ -362,15 +362,15 @@ table.res th, table.res td { padding: 6px 8px; border-bottom: 1px solid var(--li
 table.res th { color: var(--muted); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
 .circuit { font-family: var(--mono); font-size: .8rem; color: var(--ink-2); background: var(--paper); border: 1px dashed var(--line-2); border-radius: 10px; padding: 8px 12px; margin: 6px 0 10px; min-height: 36px; overflow-x: auto; white-space: nowrap; }
 .circuit span { display: inline-block; padding: 2px 8px; margin-right: 6px; border-radius: 6px; background: var(--card); border: 1px solid var(--line-2); color: var(--ink); }
-@media (max-width: 860px) { .ctl-cols:not(.keep) { grid-template-columns: 1fr !important; } }
+@media (max-width: 860px) { .ctl-cols:not(.keep) { grid-template-columns: minmax(0, 1fr) !important; } }
 /* stat cards: never uppercase (it would turn ψ into Ψ), and wrap to fit their column */
-.stats { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.stats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .stat b { text-transform: none; letter-spacing: .01em; font-size: .74rem; }
-.stat span { overflow-wrap: anywhere; }
+.stat span { overflow-wrap: break-word; }
 /* labs adapt to their own width, not the window's */
 .lab-body { container-type: inline-size; }
 @container (max-width: 760px) {
-  .ctl-cols:not(.keep) { grid-template-columns: 1fr !important; }
+  .ctl-cols:not(.keep) { grid-template-columns: minmax(0, 1fr) !important; }
 }
 .lplot.square { max-width: 480px; margin-left: auto; margin-right: auto; display: block; }
 .v3d { position: relative; max-width: 480px; margin: 0 auto; border-radius: 14px; background: radial-gradient(120% 90% at 30% 20%, #ffffff 0%, #f6f3ec 55%, #ece7dc 100%); border: 1px solid var(--line); }
@@ -378,3 +378,13 @@ table.res th { color: var(--muted); font-size: .72rem; letter-spacing: .06em; te
 .v3d-hint { position: absolute; left: 12px; bottom: 8px; font-size: .72rem; color: var(--muted); pointer-events: none; }
 /* wide result tables scroll inside the lab instead of overflowing it */
 .lab-body div:has(> table.res) { overflow-x: auto; }
+/* magic-square grid */
+table.pm { border-collapse: separate; border-spacing: 4px; margin: 8px 0; font-size: .86rem; }
+table.pm th { font-weight: 600; color: var(--muted); font-size: .76rem; padding: 4px 8px; }
+table.pm td { min-width: 82px; height: 56px; text-align: center; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); padding: 4px 6px; line-height: 1.35; }
+table.pm td.row-on { background: color-mix(in srgb, var(--violet) 12%, var(--card)); border-color: color-mix(in srgb, var(--violet) 40%, var(--line)); }
+table.pm td.col-on { background: color-mix(in srgb, var(--cyan) 12%, var(--card)); border-color: color-mix(in srgb, var(--cyan) 40%, var(--line)); }
+table.pm td.shared { background: color-mix(in srgb, var(--amber) 22%, var(--card)); border-color: var(--amber); font-weight: 600; }
+table.pm td.rule { background: none; border: none; color: var(--muted); font-size: .78rem; }
+table.pm .val-a { color: var(--violet); font-weight: 700; }
+table.pm .val-b { color: var(--cyan); font-weight: 700; }
