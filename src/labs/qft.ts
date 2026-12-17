@@ -56,3 +56,16 @@ export function mirrored(p: Plot, th: number[], r: number[], s: Style) {
   if (s.fill) p.poly(xs, ys, { fill: s.fill });
   p.line([...xs, xs[0]], [...ys, ys[0]], { ...s, fill: undefined });
 }
+
+/** SVG path for a wavy (photon) line from (x0, y0) to (x1, y1) with `n` waves of amplitude `amp`. */
+export function wavy(x0: number, y0: number, x1: number, y1: number, col: string, amp = 4, n = 5, width = 2) {
+  const L = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / L, ny = (x1 - x0) / L;
+  let d = "";
+  for (let i = 0; i <= 120; i++) { const u = i / 120, w = amp * Math.sin(2 * Math.PI * n * u); d += `${i ? "L" : "M"}${(x0 + (x1 - x0) * u + w * nx).toFixed(1)},${(y0 + (y1 - y0) * u + w * ny).toFixed(1)}`; }
+  return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${width}"/>`;
+}
+/** SVG straight line with an arrowhead at its end. */
+export function arrowLine(x0: number, y0: number, x1: number, y1: number, col: string, width = 2) {
+  const L = Math.hypot(x1 - x0, y1 - y0) || 1, ux = (x1 - x0) / L, uy = (y1 - y0) / L, h = 9;
+  return `<line x1="${x0}" y1="${y0}" x2="${x1 - ux * 4}" y2="${y1 - uy * 4}" stroke="${col}" stroke-width="${width}"/><path d="M${x1} ${y1} L${x1 - ux * h - uy * h * 0.5} ${y1 - uy * h + ux * h * 0.5} L${x1 - ux * h + uy * h * 0.5} ${y1 - uy * h - ux * h * 0.5}Z" fill="${col}"/>`;
+}
