@@ -1,0 +1,43 @@
+---
+import Base from "../../layouts/Base.astro";
+import parts from "../../data/parts.json";
+import labs from "../../data/labs.json";
+import { PORTED } from "../../labs/registry";
+
+const live = labs.filter((l) => PORTED[l.id]).length;
+---
+<Base title="Lab bench" nav="labs" description="Every QSpace lab in one place.">
+  <main class="wrap">
+    <header class="parthead">
+      <div class="no">Lab bench</div>
+      <h1>Every experiment, in one place</h1>
+      <p>{labs.length} labs across the nine parts. Each one lives inside the chapter that explains it. {live} already run in your browser; the rest open in classic QSpace while they are rebuilt.</p>
+    </header>
+    <div class="filters" id="filters">
+      <button class="on" data-p="all">All</button>
+      {parts.map((p) => <button data-p={p.key} style={`--h:${p.hue}`}>{p.short}</button>)}
+      <button data-p="live">● Live in browser</button>
+    </div>
+    <div class="labgrid" id="bench">
+      {labs.map((l) => (
+        <a class:list={["labtile", { live: PORTED[l.id] }]} data-part={l.part} href={PORTED[l.id] ? `${l.home.url}#lab-${l.id}` : `${l.home.url}#the-experiment`} style={`--h:${l.hue}`}>
+          <div class="gl" set:html={l.icon} />
+          <div class="n">{l.name}</div>
+          <div class="l">{l.line}</div>
+          <div class="tag"><i></i>{l.home.title}{PORTED[l.id] ? <b>Live</b> : <b class="cl">Classic</b>}</div>
+        </a>
+      ))}
+    </div>
+  </main>
+  <script>
+    const bar = document.getElementById("filters")!;
+    const tiles = [...document.querySelectorAll<HTMLElement>("#bench .labtile")];
+    bar.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest("button");
+      if (!b) return;
+      bar.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+      const p = b.dataset.p;
+      tiles.forEach((t) => { t.hidden = !(p === "all" || (p === "live" ? t.classList.contains("live") : t.dataset.part === p)); });
+    });
+  </script>
+</Base>

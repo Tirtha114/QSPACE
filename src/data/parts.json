@@ -1,0 +1,1345 @@
+[
+ {
+  "key": "foundations",
+  "title": "Quantum Foundations",
+  "short": "Foundations",
+  "roman": "I",
+  "hue": "#1f6fa8",
+  "blurb": "A full course on what quantum theory says about reality, starting from zero: complex numbers, vectors, Hilbert space and matrices first, then states and measurements, ontological models, contextuality, Bell nonlocality, whether ψ is real, and the interpretations of quantum mechanics.",
+  "chapters": [
+   {
+    "slug": "complex-numbers",
+    "title": "Complex Numbers",
+    "key": "Complex Numbers",
+    "summary": "The numbers quantum theory is written in: what i is, how to add, multiply and draw complex numbers, Euler's formula, and why probabilities come from squaring them.",
+    "labs": [
+     "amplitude_arrows_lab"
+    ],
+    "url": "/foundations/complex-numbers/"
+   },
+   {
+    "slug": "vectors-and-inner-products",
+    "title": "Vectors and Inner Products",
+    "key": "Vectors and Inner Products",
+    "summary": "Vectors as arrows and as lists of numbers, bases and coordinates, lengths and angles, complex vectors, and Dirac's kets and bras.",
+    "labs": [
+     "basis_switcher_lab"
+    ],
+    "url": "/foundations/vectors-and-inner-products/"
+   },
+   {
+    "slug": "hilbert-space",
+    "title": "Hilbert Space",
+    "key": "Hilbert Space",
+    "summary": "What a vector space is, the three rules of an inner product, what makes a space a Hilbert space, dimensions of real systems, functions as vectors, and why a state is a ray.",
+    "labs": [
+     "functions_as_vectors_lab"
+    ],
+    "url": "/foundations/hilbert-space/"
+   },
+   {
+    "slug": "operators-and-matrices",
+    "title": "Operators and Matrices",
+    "key": "Operators and Matrices",
+    "summary": "Operators as machines that turn vectors into vectors, how a matrix is built from an operator, multiplying matrices, outer products, the adjoint (dagger) and the trace.",
+    "labs": [
+     "matrix_machine_lab"
+    ],
+    "url": "/foundations/operators-and-matrices/"
+   },
+   {
+    "slug": "eigenvalues-and-special-operators",
+    "title": "Eigenvalues and Special Operators",
+    "key": "Eigenvalues and Special Operators",
+    "summary": "Eigenvectors and eigenvalues and how to find them, Hermitian operators (observables), the spectral decomposition, projectors, unitary operators, functions of operators and the Pauli matrices.",
+    "labs": [
+     "eigen_explorer_lab"
+    ],
+    "url": "/foundations/eigenvalues-and-special-operators/"
+   },
+   {
+    "slug": "tensor-products",
+    "title": "Tensor Products",
+    "key": "Tensor Products",
+    "summary": "How to describe two or more systems together: the tensor (Kronecker) product of vectors and of matrices, product versus entangled states, measuring one part, and why the space grows exponentially.",
+    "labs": [
+     "entanglement_builder_lab"
+    ],
+    "url": "/foundations/tensor-products/"
+   },
+   {
+    "slug": "probability-basics",
+    "title": "Probability Basics",
+    "key": "Probability Basics",
+    "summary": "The probability you need for quantum foundations: outcomes and frequencies, joint, marginal and conditional probabilities, averages and spreads, hidden causes and the law of total probability, and mixtures.",
+    "labs": [
+     "hidden_variable_sandbox"
+    ],
+    "url": "/foundations/probability-basics/"
+   },
+   {
+    "slug": "formalism",
+    "title": "Formalism",
+    "key": "Formalism",
+    "summary": "The four rules of quantum theory (states, measurements, evolution, composite systems), worked through slowly, with the Stern–Gerlach experiment, the linear algebra behind them, and particles on a line.",
+    "labs": [
+     "stern_gerlach_lab"
+    ],
+    "url": "/foundations/formalism/"
+   },
+   {
+    "slug": "density-matrices-and-the-bloch-ball",
+    "title": "Density Matrices and the Bloch Ball",
+    "key": "Density Matrices and the Bloch Ball",
+    "summary": "How to describe a system when we are not sure which state it is in: density matrices, which matrices qualify, one matrix with many recipes, the Bloch ball, and the state of one part of a pair.",
+    "labs": [
+     "bloch_sphere",
+     "recipe_mixer_lab"
+    ],
+    "url": "/foundations/density-matrices-and-the-bloch-ball/"
+   },
+   {
+    "slug": "generalised-measurements",
+    "title": "Generalised Measurements",
+    "key": "Generalised Measurements",
+    "summary": "Measurements beyond projectors: POVMs and why they are the right notion, how they arise from a probe, Kraus operators, channels, and measurements that no projective measurement can match.",
+    "labs": [
+     "usd_lab",
+     "antidistinguishability_game"
+    ],
+    "url": "/foundations/generalised-measurements/"
+   },
+   {
+    "slug": "measurement-incompatibility",
+    "title": "Measurement Incompatibility",
+    "key": "Measurement Incompatibility",
+    "summary": "Why some measurements cannot be done together: the uncertainty relation derived step by step, joint measurability, the 1/√2 noise threshold for spin along x and z, and its link to Bell nonlocality.",
+    "labs": [
+     "incompatibility_lab"
+    ],
+    "url": "/foundations/measurement-incompatibility/"
+   },
+   {
+    "slug": "measurement-problem",
+    "title": "Measurement Problem",
+    "key": "Measurement Problem",
+    "summary": "Two rules for change in one theory, the chain of measuring devices, Wigner's friend worked out with numbers, what decoherence explains and what it does not, and Maudlin's trilemma.",
+    "labs": [
+     "decoherence_lab",
+     "wigner_friend_lab"
+    ],
+    "url": "/foundations/measurement-problem/"
+   },
+   {
+    "slug": "ontological-models",
+    "title": "Ontological Models",
+    "key": "Ontological Models",
+    "summary": "Recipes versus reality: what an ontological (hidden-variable) model is, worked examples, the Kochen–Specker model of a qubit checked step by step, Spekkens' toy theory, and the four things no such model can explain.",
+    "labs": [
+     "hidden_arrow_lab"
+    ],
+    "url": "/foundations/ontological-models/"
+   },
+   {
+    "slug": "quantum-contextuality",
+    "title": "Quantum Contextuality",
+    "key": "Quantum Contextuality",
+    "summary": "The Kochen–Specker theorem explained from scratch: contexts, the assumptions, an 18-vector counting proof you can check by hand, the Peres–Mermin square worked out, the KCBS inequality, and contextuality as a resource for quantum computing.",
+    "labs": [
+     "peres_mermin_game",
+     "kcbs_lab"
+    ],
+    "url": "/foundations/quantum-contextuality/"
+   },
+   {
+    "slug": "generalised-contextuality",
+    "title": "Generalised Contextuality",
+    "key": "Generalised Contextuality",
+    "summary": "Spekkens' version of contextuality for real, noisy experiments: operational equivalence, preparation and measurement noncontextuality, and two inequalities proved step by step, including the parity-oblivious coding game.",
+    "labs": [
+     "porac_game"
+    ],
+    "url": "/foundations/generalised-contextuality/"
+   },
+   {
+    "slug": "epr-and-bell-s-theorem",
+    "title": "EPR and Bell’s Theorem",
+    "key": "EPR and Bell's Theorem",
+    "summary": "The EPR argument, the CHSH game with its 75% classical limit proved and the 85% quantum strategy worked out, Bell's assumptions stated carefully, and the Bell–CHSH inequality and its violation.",
+    "labs": [
+     "chsh_game"
+    ],
+    "url": "/foundations/epr-and-bell-s-theorem/"
+   },
+   {
+    "slug": "quantum-nonlocality",
+    "title": "Quantum Nonlocality",
+    "key": "Quantum Nonlocality",
+    "summary": "Three nested families of correlations (local, quantum, no-signalling), the PR box, Tsirelson's bound proved step by step, Fine's theorem, inequalities beyond CHSH, and how the quantum set is mapped out.",
+    "labs": [
+     "bell_explorer_lab"
+    ],
+    "url": "/foundations/quantum-nonlocality/"
+   },
+   {
+    "slug": "hardy-s-paradox-and-nonlocal-resources",
+    "title": "Hardy’s Paradox and Nonlocal Resources",
+    "key": "Hardy's Paradox and Nonlocal Resources",
+    "summary": "Hardy's all-or-nothing Bell test and its 9% quantum maximum, why every pure entangled state is nonlocal, the Horodecki formula for two qubits, entangled states with local models, and why nonlocality and entanglement are different resources.",
+    "labs": [
+     "bell_explorer_lab"
+    ],
+    "url": "/foundations/hardy-s-paradox-and-nonlocal-resources/"
+   },
+   {
+    "slug": "steering-and-multipartite-nonlocality",
+    "title": "Steering and Multipartite Nonlocality",
+    "key": "Steering and Multipartite Nonlocality",
+    "summary": "EPR steering as a test where only one side is trusted, the GHZ paradox worked out with Pauli matrices, Mermin's inequality and its exponential growth, and genuine multipartite nonlocality.",
+    "labs": [
+     "ghz_game"
+    ],
+    "url": "/foundations/steering-and-multipartite-nonlocality/"
+   },
+   {
+    "slug": "bell-experiments-and-loopholes",
+    "title": "Bell Experiments and Loopholes",
+    "key": "Bell Experiments and Loopholes",
+    "summary": "How Bell tests are actually done, from the first photon experiments to the 2015 loophole-free tests, and the gaps (locality, detection, freedom of choice, memory) a local model could slip through.",
+    "labs": [
+     "loophole_lab"
+    ],
+    "url": "/foundations/bell-experiments-and-loopholes/"
+   },
+   {
+    "slug": "relaxing-bell-s-assumptions",
+    "title": "Relaxing Bell’s Assumptions",
+    "key": "Relaxing Bell's Assumptions",
+    "summary": "The history behind Bell (von Neumann's flawed proof, Bell's 1964 inequality), how much hidden communication would fake quantum correlations, how fast a hidden influence would have to be, secretly correlated settings and superdeterminism, and turning weak randomness into perfect randomness.",
+    "labs": [
+     "one_bit_lab"
+    ],
+    "url": "/foundations/relaxing-bell-s-assumptions/"
+   },
+   {
+    "slug": "principles-for-quantum-correlations",
+    "title": "Principles for Quantum Correlations",
+    "key": "Principles for Quantum Correlations",
+    "summary": "Why does nature stop at 2√2? Principles that rule out the PR box: easy communication complexity, information causality, macroscopic locality, local orthogonality; the almost-quantum set; Tsirelson's problem and MIP* = RE; and reconstructions of quantum theory from simple axioms.",
+    "labs": [
+     "chsh_game"
+    ],
+    "url": "/foundations/principles-for-quantum-correlations/"
+   },
+   {
+    "slug": "psi-ontology",
+    "title": "ψ-Ontology",
+    "key": "Psi-Ontology",
+    "summary": "Is the quantum state real or just knowledge? ψ-ontic versus ψ-epistemic models, overlaps and the Helstrom bound, antidistinguishability, the PBR theorem proved for |0⟩ and |+⟩, and the 2/d overlap bound.",
+    "labs": [
+     "antidistinguishability_game",
+     "pbr_lab"
+    ],
+    "url": "/foundations/psi-ontology/"
+   },
+   {
+    "slug": "interpretations",
+    "title": "Interpretations",
+    "key": "Interpretations",
+    "summary": "The main ways out of the measurement problem, explained with their maths: why nonlinear dynamics signals, GRW collapse with numbers, many-worlds and its two problems, Bohmian mechanics, extended Wigner's friend, anti-realist views, and a map of the options.",
+    "labs": [
+     "bohm_lab"
+    ],
+    "url": "/foundations/interpretations/"
+   }
+  ]
+ },
+ {
+  "key": "mechanics",
+  "title": "Quantum Mechanics",
+  "short": "Mechanics",
+  "roman": "II",
+  "hue": "#2a8f66",
+  "blurb": "A complete first course: the Schrödinger equation and its solvable problems, symmetry, approximation methods, scattering and the Dirac equation.",
+  "chapters": [
+   {
+    "slug": "classical-mechanics-toolkit",
+    "title": "Classical Mechanics Toolkit",
+    "key": "Classical Mechanics Toolkit",
+    "summary": "Action and the Euler–Lagrange equations, Hamilton's equations and phase space, Poisson brackets, charged particles, and symmetries: the classical language quantum mechanics is translated from.",
+    "labs": [
+     "phase_space_lab"
+    ],
+    "url": "/mechanics/classical-mechanics-toolkit/"
+   },
+   {
+    "slug": "quantum-states-and-schrodinger-equation",
+    "title": "Quantum States and the Schrödinger Equation",
+    "key": "Quantum States and Schrodinger Equation",
+    "summary": "The wavefunction and Born's rule, why probability is conserved, momentum as a derivative, Ehrenfest's theorem, stationary states and how every motion is built from them.",
+    "labs": [
+     "wavepacket_sandbox_lab",
+     "wavepacket_lab"
+    ],
+    "url": "/mechanics/quantum-states-and-schrodinger-equation/"
+   },
+   {
+    "slug": "one-dimensional-problems",
+    "title": "One-Dimensional Problems",
+    "key": "One Dimensional Problems",
+    "summary": "The particle in a box, free wave packets and spreading, the delta well, the finite well solved by graphs, steps and barriers, tunnelling, transfer matrices, and the theorems behind them all.",
+    "labs": [
+     "shooting_lab",
+     "stationary_states_lab"
+    ],
+    "url": "/mechanics/one-dimensional-problems/"
+   },
+   {
+    "slug": "the-harmonic-oscillator",
+    "title": "The Harmonic Oscillator",
+    "key": "The Harmonic Oscillator",
+    "summary": "Why oscillators are everywhere, the ladder-operator solution derived step by step, Hermite functions, matrix elements by counting, and coherent states.",
+    "labs": [
+     "oscillator_phase_space_lab",
+     "stationary_states_lab"
+    ],
+    "url": "/mechanics/the-harmonic-oscillator/"
+   },
+   {
+    "slug": "uncertainty-and-the-classical-limit",
+    "title": "Uncertainty and the Classical Limit",
+    "key": "Uncertainty and the Classical Limit",
+    "summary": "The general uncertainty relation proved, minimum-uncertainty packets, the meaning of energy–time uncertainty, when averages follow Newton's laws, the Heisenberg picture, and estimates.",
+    "labs": [
+     "ehrenfest_lab",
+     "wavepacket_lab"
+    ],
+    "url": "/mechanics/uncertainty-and-the-classical-limit/"
+   },
+   {
+    "slug": "path-integrals",
+    "title": "Path Integrals",
+    "key": "Path Integrals",
+    "summary": "Feynman's sum over histories derived from slicing time, the free-particle propagator, why the classical path wins, equivalence with the Schrödinger equation, and imaginary time.",
+    "labs": [
+     "sum_over_paths_lab"
+    ],
+    "url": "/mechanics/path-integrals/"
+   },
+   {
+    "slug": "symmetries-and-conservation-laws",
+    "title": "Symmetries and Conservation Laws",
+    "key": "Symmetries and Conservation Laws",
+    "summary": "Symmetries as operators that commute with the Hamiltonian: translations and momentum, parity and selection rules, rotations, forced degeneracy, and time reversal with Kramers' theorem.",
+    "labs": [
+     "symmetry_lab"
+    ],
+    "url": "/mechanics/symmetries-and-conservation-laws/"
+   },
+   {
+    "slug": "three-dimensional-problems-and-angular-momentum",
+    "title": "Three-Dimensional Problems and Angular Momentum",
+    "key": "Three Dimensional problems and Angular Momentum",
+    "summary": "Separating the Schrödinger equation in spherical coordinates, the angular-momentum ladder derived step by step, spherical harmonics, the hydrogen atom in full, spin one-half, and adding angular momenta.",
+    "labs": [
+     "hydrogen_lab"
+    ],
+    "url": "/mechanics/three-dimensional-problems-and-angular-momentum/"
+   },
+   {
+    "slug": "charged-particles-and-spin-in-fields",
+    "title": "Charged Particles and Spin in Fields",
+    "key": "Charged Particles and Spin in Fields",
+    "summary": "How charges couple to fields (minimal coupling and gauge invariance), Landau levels, the Aharonov–Bohm effect, Larmor precession and magnetic resonance, the Zeeman effect, and Stern–Gerlach.",
+    "labs": [
+     "zeeman_ab_lab",
+     "bloch_sphere"
+    ],
+    "url": "/mechanics/charged-particles-and-spin-in-fields/"
+   },
+   {
+    "slug": "identical-particles",
+    "title": "Identical Particles",
+    "key": "Identical Particles",
+    "summary": "Exchange symmetry, bosons and fermions, the Pauli principle and Slater determinants, the exchange 'force', the free electron gas and degeneracy pressure, and Bose–Einstein condensation.",
+    "labs": [
+     "identical_particles_lab"
+    ],
+    "url": "/mechanics/identical-particles/"
+   },
+   {
+    "slug": "atoms-and-solids",
+    "title": "Atoms and Solids",
+    "key": "Atoms and Solids",
+    "summary": "Helium and the exchange energy, the shell model of the periodic table and Hund's rules, and how a periodic lattice splits energies into bands that decide between metals and insulators.",
+    "labs": [
+     "periodic_table_lab"
+    ],
+    "url": "/mechanics/atoms-and-solids/"
+   },
+   {
+    "slug": "time-independent-perturbation-theory",
+    "title": "Time-Independent Perturbation Theory",
+    "key": "Time-Independent Perturbation Theory",
+    "summary": "How a small extra term shifts energies and tilts states: first and second order derived, degenerate levels, the Stark effect, fine structure, the Zeeman effect and the 21 cm line.",
+    "labs": [
+     "perturbation_lab"
+    ],
+    "url": "/mechanics/time-independent-perturbation-theory/"
+   },
+   {
+    "slug": "the-variational-principle",
+    "title": "The Variational Principle",
+    "key": "The Variational Principle",
+    "summary": "Guess a wavefunction and get an upper bound on the ground-state energy: the theorem proved, hydrogen with a Gaussian, helium with a screened charge, the chemical bond, and the matrix method.",
+    "labs": [
+     "trial_function_lab",
+     "lcao_lab"
+    ],
+    "url": "/mechanics/the-variational-principle/"
+   },
+   {
+    "slug": "the-wkb-approximation",
+    "title": "The WKB Approximation",
+    "key": "The WKB Approximation",
+    "summary": "Wavefunctions for slowly varying potentials: the semiclassical wave, tunnelling as an exponential, Gamow's theory of alpha decay, and Bohr–Sommerfeld quantisation with its half-quantum.",
+    "labs": [
+     "tunnelling_lab"
+    ],
+    "url": "/mechanics/the-wkb-approximation/"
+   },
+   {
+    "slug": "time-dependent-perturbation-theory",
+    "title": "Time-Dependent Perturbation Theory",
+    "key": "Time-Dependent Perturbation Theory",
+    "summary": "How a time-dependent push makes atoms jump between levels: two-level systems, Rabi oscillations, Fermi's golden rule, absorption and emission of light, Einstein's coefficients and selection rules.",
+    "labs": [
+     "rabi_lab"
+    ],
+    "url": "/mechanics/time-dependent-perturbation-theory/"
+   },
+   {
+    "slug": "adiabatic-theorem-and-berry-phase",
+    "title": "Adiabatic Theorem and Berry Phase",
+    "key": "Adiabatic Theorem and Berry Phase",
+    "summary": "What happens when a Hamiltonian changes slowly: the adiabatic theorem, Berry's geometric phase, a spin in a rotating field, Landau–Zener jumps, and the step to topological bands.",
+    "labs": [
+     "berry_lz_lab"
+    ],
+    "url": "/mechanics/adiabatic-theorem-and-berry-phase/"
+   },
+   {
+    "slug": "scattering-theory",
+    "title": "Scattering Theory",
+    "key": "Scattering Theory",
+    "summary": "Learning about forces by throwing things: cross sections, the scattering amplitude, partial waves and phase shifts, resonances, the optical theorem and the Born approximation.",
+    "labs": [
+     "scattering_lab"
+    ],
+    "url": "/mechanics/scattering-theory/"
+   },
+   {
+    "slug": "the-dirac-equation",
+    "title": "The Dirac Equation",
+    "key": "The Dirac Equation",
+    "summary": "Relativistic quantum mechanics of the electron: why the Klein–Gordon equation fails, how gamma matrices arise, spin and g = 2 for free, exact hydrogen fine structure, and antiparticles.",
+    "labs": [
+     "dirac_lab"
+    ],
+    "url": "/mechanics/the-dirac-equation/"
+   }
+  ]
+ },
+ {
+  "key": "qft",
+  "title": "Quantum Field Theory",
+  "short": "Field theory",
+  "roman": "III",
+  "hue": "#7a4fb0",
+  "blurb": "From free fields to the Standard Model: QED, renormalisation, the renormalisation group, gauge theories and the Higgs mechanism.",
+  "chapters": [
+   {
+    "slug": "why-quantum-fields",
+    "title": "Why Quantum Fields",
+    "key": "Why Quantum Fields",
+    "summary": "Natural units, four-vectors, the three reasons one-particle quantum mechanics breaks down at relativistic energies, how quantised fields fix them, and the first triumph: why atoms emit light.",
+    "labs": [
+     "causality_lab"
+    ],
+    "url": "/qft/why-quantum-fields/"
+   },
+   {
+    "slug": "classical-fields",
+    "title": "Classical Fields",
+    "key": "Classical Fields",
+    "summary": "From a chain of masses to a field, the field Euler–Lagrange equations, the Klein–Gordon and Maxwell fields, Noether's theorem with currents and the energy–momentum tensor, and fields as oscillators.",
+    "labs": [
+     "chain_to_field_lab"
+    ],
+    "url": "/qft/classical-fields/"
+   },
+   {
+    "slug": "field-quantization",
+    "title": "Field Quantization",
+    "key": "Field Quantization",
+    "summary": "Quantising the Klein–Gordon field mode by mode: Fock space and particles, normal ordering, the Casimir effect, causality restored, the Feynman propagator, and antiparticles from complex fields.",
+    "labs": [
+     "fock_casimir_lab"
+    ],
+    "url": "/qft/field-quantization/"
+   },
+   {
+    "slug": "the-dirac-field",
+    "title": "The Dirac Field",
+    "key": "The Dirac Field",
+    "summary": "Spin-½ fields: spinor representations of the Lorentz group, left- and right-handed Weyl spinors, chirality versus helicity, spin sums, quantisation with anticommutators and spin–statistics, and C, P, T.",
+    "labs": [
+     "helicity_lab"
+    ],
+    "url": "/qft/the-dirac-field/"
+   },
+   {
+    "slug": "scattering-amplitudes-and-cross-sections",
+    "title": "Scattering Amplitudes and Cross Sections",
+    "key": "Scattering Amplitudes and Cross Sections",
+    "summary": "The dictionary between theory and experiment: the S-matrix, the LSZ formula, decay rates and cross sections from the amplitude, Mandelstam variables and crossing, Yukawa's force, and unitarity.",
+    "labs": [
+     "mandelstam_lab"
+    ],
+    "url": "/qft/scattering-amplitudes-and-cross-sections/"
+   },
+   {
+    "slug": "feynman-diagrams",
+    "title": "Feynman Diagrams",
+    "key": "Feynman Diagrams",
+    "summary": "How interacting fields are computed order by order: the interaction picture and Dyson series, Wick's theorem, Feynman rules for φ⁴ theory, symmetry factors, vacuum bubbles, and Yukawa theory.",
+    "labs": [
+     "diagram_counter_lab"
+    ],
+    "url": "/qft/feynman-diagrams/"
+   },
+   {
+    "slug": "photons-and-gauge-invariance",
+    "title": "Photons and Gauge Invariance",
+    "key": "Photons and Gauge Invariance",
+    "summary": "Why a massless spin-1 particle needs gauge symmetry, polarisation vectors and the Ward identity, covariant derivatives that fix how light couples to charge, and the photon propagator.",
+    "labs": [
+     "gauge_freedom_lab"
+    ],
+    "url": "/qft/photons-and-gauge-invariance/"
+   },
+   {
+    "slug": "tree-level-qed",
+    "title": "Tree-Level QED",
+    "key": "Tree-Level QED",
+    "summary": "Quantum electrodynamics at lowest order: its Lagrangian and Feynman rules, trace technology, e⁺e⁻ → μ⁺μ⁻ worked through, counting quark colours with R, crossing, and Compton scattering.",
+    "labs": [
+     "qed_processes_lab"
+    ],
+    "url": "/qft/tree-level-qed/"
+   },
+   {
+    "slug": "functional-methods",
+    "title": "Functional Methods",
+    "key": "Functional Methods",
+    "summary": "The path integral for fields: correlation functions, generating functionals and Wick's theorem in one line, Grassmann numbers for fermions, Faddeev–Popov gauge fixing, and field theory as statistical mechanics.",
+    "labs": [
+     "lattice_pi_lab"
+    ],
+    "url": "/qft/functional-methods/"
+   },
+   {
+    "slug": "radiative-corrections",
+    "title": "Radiative Corrections",
+    "key": "Radiative Corrections",
+    "summary": "One-loop QED: the tools for loop integrals, Schwinger's anomalous magnetic moment, vacuum polarisation and the running of α, the electron's self-energy, and infrared divergences.",
+    "labs": [
+     "g2_lab",
+     "running_coupling_lab"
+    ],
+    "url": "/qft/radiative-corrections/"
+   },
+   {
+    "slug": "renormalization",
+    "title": "Renormalization",
+    "key": "Renormalization",
+    "summary": "Which infinities appear and how they are absorbed: power counting, renormalisable versus non-renormalisable theories, counterterms, the universality of charge, and the effective-field-theory view.",
+    "labs": [
+     "counterterm_lab"
+    ],
+    "url": "/qft/renormalization/"
+   },
+   {
+    "slug": "the-renormalization-group",
+    "title": "The Renormalization Group",
+    "key": "The Renormalization Group",
+    "summary": "How couplings change with the scale you look at: Wilson's coarse-graining, relevant and irrelevant terms, the Callan–Symanzik equation, running couplings and asymptotic freedom, fixed points and universal critical exponents.",
+    "labs": [
+     "block_spin_lab",
+     "running_coupling_lab"
+    ],
+    "url": "/qft/the-renormalization-group/"
+   },
+   {
+    "slug": "non-abelian-gauge-theory",
+    "title": "Non-Abelian Gauge Theory",
+    "key": "Non-Abelian Gauge Theory",
+    "summary": "Gauge theories where the force carriers carry charge: Lie algebras in brief, the Yang–Mills Lagrangian and gluon self-interactions, ghosts and BRST, asymptotic freedom and confinement.",
+    "labs": [
+     "running_coupling_lab"
+    ],
+    "url": "/qft/non-abelian-gauge-theory/"
+   },
+   {
+    "slug": "symmetry-breaking-and-the-higgs-mechanism",
+    "title": "Symmetry Breaking and the Higgs Mechanism",
+    "key": "Symmetry Breaking and the Higgs Mechanism",
+    "summary": "When the laws are symmetric but the ground state isn't: a broken discrete symmetry, Goldstone's theorem and the Mexican hat, the Higgs mechanism worked out for the abelian model, superconductors, and why longitudinal W bosons needed the Higgs.",
+    "labs": [
+     "mexican_hat_lab"
+    ],
+    "url": "/qft/symmetry-breaking-and-the-higgs-mechanism/"
+   },
+   {
+    "slug": "the-standard-model",
+    "title": "The Standard Model",
+    "key": "The Standard Model",
+    "summary": "The theory of everything we have seen except gravity: the gauge group and its particles, electroweak symmetry breaking and the W and Z masses, fermion masses and flavour mixing, neutrino oscillations, QCD and partons, and precision tests.",
+    "labs": [
+     "neutrino_lab"
+    ],
+    "url": "/qft/the-standard-model/"
+   },
+   {
+    "slug": "anomalies",
+    "title": "Anomalies",
+    "key": "Anomalies",
+    "summary": "Symmetries that quantisation breaks: the axial anomaly from the triangle diagram, π⁰ → γγ counting colours, Fujikawa's derivation from the path-integral measure, and why gauge anomalies must cancel.",
+    "labs": [
+     "spectral_flow_lab"
+    ],
+    "url": "/qft/anomalies/"
+   },
+   {
+    "slug": "qft-foundations",
+    "title": "QFT Foundations",
+    "key": "QFT Foundations",
+    "summary": "What a quantum field theory is at bottom: why fields follow from particles plus relativity, the axioms, spin–statistics and CPT, Haag's theorem, the entangled vacuum and the Unruh effect, and the effective-field-theory view.",
+    "labs": [
+     "unruh_lab"
+    ],
+    "url": "/qft/qft-foundations/"
+   }
+  ]
+ },
+ {
+  "key": "information",
+  "title": "Quantum Information and Computation",
+  "short": "Information",
+  "roman": "IV",
+  "hue": "#d1495b",
+  "blurb": "From qubits and circuits to teleportation, key distribution and device-independent cryptography, Shor, Grover and quantum simulation, channel capacities, error correction, fault tolerance and the hardware that runs it.",
+  "chapters": [
+   {
+    "slug": "qubits-and-gates",
+    "title": "Qubits and Gates",
+    "key": "Qubits and Gates",
+    "summary": "Why information is physical, the qubit as an arrow on the Bloch sphere, Stern–Gerlach magnets as qubit experiments, the standard single-qubit gates, every gate as a rotation, and how a magnetic field performs it.",
+    "labs": [
+     "bloch_sphere"
+    ],
+    "url": "/information/qubits-and-gates/"
+   },
+   {
+    "slug": "quantum-circuits-and-universality",
+    "title": "Quantum Circuits and Universality",
+    "key": "Quantum Circuits and Universality",
+    "summary": "Classical logic and complexity classes (P, NP, BQP), the circuit model, CNOT and controlled gates, measuring in any basis, deferred measurement, universal gate sets, and the limits of quantum parallelism.",
+    "labs": [],
+    "url": "/information/quantum-circuits-and-universality/"
+   },
+   {
+    "slug": "quantum-entanglement",
+    "title": "Quantum Entanglement",
+    "key": "Quantum Entanglement",
+    "summary": "Product and entangled states, the statistics they produce, the Schmidt decomposition with proof, purification, separability of mixed states and the PPT test, Werner states, and how to measure entanglement.",
+    "labs": [
+     "entanglement_lab"
+    ],
+    "url": "/information/quantum-entanglement/"
+   },
+   {
+    "slug": "distinguishability-and-no-cloning",
+    "title": "Distinguishability and No-Cloning",
+    "key": "Distinguishability and No-Cloning",
+    "summary": "Why non-orthogonal states cannot be told apart, the no-cloning theorem with proof and its limits, optimal (Helstrom) discrimination, and the trace distance and fidelity.",
+    "labs": [],
+    "url": "/information/distinguishability-and-no-cloning/"
+   },
+   {
+    "slug": "teleportation-and-superdense-coding",
+    "title": "Teleportation and Superdense Coding",
+    "key": "Teleportation and Superdense Coding",
+    "summary": "Teleportation worked line by line, superdense coding, why two classical bits are necessary, entanglement swapping, and entanglement as a resource that can be spent.",
+    "labs": [
+     "teleport_lab"
+    ],
+    "url": "/information/teleportation-and-superdense-coding/"
+   },
+   {
+    "slug": "quantum-key-distribution",
+    "title": "Quantum Key Distribution",
+    "key": "Quantum Key Distribution",
+    "summary": "The one-time pad, RSA and why Shor's algorithm threatens it, BB84 step by step, eavesdropping and the 25% error, why gaining information always causes disturbance, entanglement-based QKD, and real systems.",
+    "labs": [
+     "bb84_lab"
+    ],
+    "url": "/information/quantum-key-distribution/"
+   },
+   {
+    "slug": "device-independent-quantum-information",
+    "title": "Device-Independent Quantum Information",
+    "key": "Device-Independent Quantum Information",
+    "summary": "Bell's theorem as technology: randomness certified without trusting the devices, measuring randomness with min-entropy, self-testing from the sum-of-squares proof, and device-independent key distribution.",
+    "labs": [
+     "randomness_meter_lab"
+    ],
+    "url": "/information/device-independent-quantum-information/"
+   },
+   {
+    "slug": "quantum-algorithms",
+    "title": "Quantum Algorithms",
+    "key": "Quantum Algorithms",
+    "summary": "Oracles and phase kickback, Deutsch and Deutsch–Jozsa worked fully, Bernstein–Vazirani, Simon's exponential separation, and Grover's search with its geometry and optimality.",
+    "labs": [
+     "grover_lab"
+    ],
+    "url": "/information/quantum-algorithms/"
+   },
+   {
+    "slug": "quantum-fourier-transform-and-shor-s-algorithm",
+    "title": "The Quantum Fourier Transform and Shor’s Algorithm",
+    "key": "Quantum Fourier Transform and Shor's Algorithm",
+    "summary": "The quantum Fourier transform and its circuit, phase estimation, order finding with continued fractions, the reduction from factoring, a worked example, and what it takes to break RSA.",
+    "labs": [],
+    "url": "/information/quantum-fourier-transform-and-shor-s-algorithm/"
+   },
+   {
+    "slug": "hidden-subgroups-and-quantum-search",
+    "title": "Hidden Subgroups and Quantum Search",
+    "key": "Hidden Subgroups and Quantum Search",
+    "summary": "Period finding and discrete logarithms, the hidden subgroup problem, quantum counting and amplitude estimation, search in continuous time, proofs of what quantum computers cannot do, and quantum walks.",
+    "labs": [
+     "grover_lab"
+    ],
+    "url": "/information/hidden-subgroups-and-quantum-search/"
+   },
+   {
+    "slug": "quantum-simulation",
+    "title": "Quantum Simulation",
+    "key": "Quantum Simulation",
+    "summary": "Feynman's idea and Lloyd's theorem, Trotter–Suzuki product formulas and their errors, circuits for Pauli exponentials, fermions on qubits, energies by phase estimation, variational and analog simulators.",
+    "labs": [
+     "trotter_lab"
+    ],
+    "url": "/information/quantum-simulation/"
+   },
+   {
+    "slug": "quantum-channels-and-open-systems",
+    "title": "Quantum Channels and Open Systems",
+    "key": "Quantum Channels and Open Systems",
+    "summary": "What a quantum channel is, the Stinespring, Kraus and Choi descriptions, the standard noise channels on the Bloch ball, T1 and T2, the Lindblad equation, and a worked example.",
+    "labs": [
+     "decoherence_lab"
+    ],
+    "url": "/information/quantum-channels-and-open-systems/"
+   },
+   {
+    "slug": "quantum-information-theory",
+    "title": "Quantum Information Theory",
+    "key": "Quantum Information Theory",
+    "summary": "Shannon entropy from three simple requirements, joint and conditional entropy and mutual information, von Neumann entropy and its properties, negative conditional entropy, the Holevo bound, random access codes and Schumacher compression.",
+    "labs": [
+     "porac_game"
+    ],
+    "url": "/information/quantum-information-theory/"
+   },
+   {
+    "slug": "quantum-shannon-theory",
+    "title": "Quantum Shannon Theory",
+    "key": "Quantum Shannon Theory",
+    "summary": "The capacities of quantum channels for classical bits, assisted bits, private bits and qubits; superadditivity; data processing and Fano inequalities; entanglement concentration and distillation; key rates; and Landauer's principle.",
+    "labs": [],
+    "url": "/information/quantum-shannon-theory/"
+   },
+   {
+    "slug": "quantum-error-correction",
+    "title": "Quantum Error Correction",
+    "key": "Quantum Error Correction",
+    "summary": "Why correction is possible despite no-cloning, the bit-flip and phase-flip codes, Shor's nine-qubit code, the Knill–Laflamme conditions, stabiliser codes and Steane's code, the threshold theorem and the surface code.",
+    "labs": [
+     "qec_lab"
+    ],
+    "url": "/information/quantum-error-correction/"
+   },
+   {
+    "slug": "fault-tolerant-quantum-computation",
+    "title": "Fault-Tolerant Quantum Computation",
+    "key": "Fault-Tolerant Quantum Computation",
+    "summary": "Classical linear codes and the CSS construction, the Steane code in detail, the stabiliser formalism and Gottesman–Knill, how errors spread and transversal gates, fault-tolerant syndrome extraction, magic states, Eastin–Knill, thresholds, lattice surgery and qLDPC codes.",
+    "labs": [
+     "qec_lab"
+    ],
+    "url": "/information/fault-tolerant-quantum-computation/"
+   },
+   {
+    "slug": "physical-realisations-of-quantum-computers",
+    "title": "Physical Realisations of Quantum Computers",
+    "key": "Physical Realisations of Quantum Computers",
+    "summary": "DiVincenzo's checklist, the textbook platforms (oscillators, photons, cavity QED, NMR) and today's leaders (trapped ions, superconducting circuits, neutral atoms, photonics, spins in semiconductors), with their gates, numbers and milestones.",
+    "labs": [
+     "bloch_sphere"
+    ],
+    "url": "/information/physical-realisations-of-quantum-computers/"
+   }
+  ]
+ },
+ {
+  "key": "solid",
+  "title": "Solid State Physics",
+  "short": "Solids",
+  "roman": "V",
+  "hue": "#5b6abf",
+  "blurb": "The physics of crystals from free electrons to devices: lattices and diffraction, Bloch bands, transport and Fermi surfaces, phonons and heat, semiconductors, optics, nanostructures and disorder.",
+  "chapters": [
+   {
+    "slug": "free-electrons-in-metals",
+    "title": "Free Electrons in Metals",
+    "key": "Free Electrons in Metals",
+    "summary": "The Drude model and what it gets right (Ohm's law, why metals shine, the Hall effect), the Sommerfeld gas with Fermi–Dirac statistics, heat capacity, Wiedemann–Franz, and the failures that force us to include the lattice.",
+    "labs": [],
+    "url": "/solid/free-electrons-in-metals/"
+   },
+   {
+    "slug": "crystal-lattices-and-symmetry",
+    "title": "Crystal Lattices and Symmetry",
+    "key": "Crystal Lattices and Symmetry",
+    "summary": "Bravais lattices and primitive cells, lattices with a basis and the common crystal structures, Miller indices, why only 1-, 2-, 3-, 4- and 6-fold rotations are allowed, the counting of symmetry groups, and quasicrystals.",
+    "labs": [],
+    "url": "/solid/crystal-lattices-and-symmetry/"
+   },
+   {
+    "slug": "reciprocal-lattice-and-diffraction",
+    "title": "Reciprocal Lattice and Diffraction",
+    "key": "Reciprocal Lattice and Diffraction",
+    "summary": "The reciprocal lattice and Brillouin zones, the Bragg and von Laue conditions and why they agree, the Ewald sphere, structure factors and extinction rules, thermal vibrations, and X-ray, neutron and electron diffraction.",
+    "labs": [],
+    "url": "/solid/reciprocal-lattice-and-diffraction/"
+   },
+   {
+    "slug": "bloch-s-theorem-and-energy-bands",
+    "title": "Bloch’s Theorem and Energy Bands",
+    "key": "Bloch's Theorem and Energy Bands",
+    "summary": "Bloch's theorem with two proofs, crystal momentum, counting states, bands and Fermi surfaces, the density of states and van Hove singularities, the Kronig–Penney model, and metals versus insulators.",
+    "labs": [
+     "band_lab"
+    ],
+    "url": "/solid/bloch-s-theorem-and-energy-bands/"
+   },
+   {
+    "slug": "nearly-free-electrons-and-tight-binding",
+    "title": "Nearly Free Electrons and Tight Binding",
+    "key": "Nearly Free Electrons and Tight Binding",
+    "summary": "Two opposite limits of band theory: a weak periodic potential that opens gaps at Bragg planes, and atomic orbitals that hop between neighbours; empty lattices and Fermi-surface construction, pseudopotentials, graphene, and Wannier functions.",
+    "labs": [
+     "band_lab"
+    ],
+    "url": "/solid/nearly-free-electrons-and-tight-binding/"
+   },
+   {
+    "slug": "semiclassical-electron-dynamics",
+    "title": "Semiclassical Electron Dynamics",
+    "key": "Semiclassical Electron Dynamics",
+    "summary": "Bloch electrons in fields: the semiclassical equations, effective mass, why full bands carry no current, holes, Bloch oscillations, orbits in a magnetic field and cyclotron mass, and the Hall effect in real metals.",
+    "labs": [
+     "band_lab"
+    ],
+    "url": "/solid/semiclassical-electron-dynamics/"
+   },
+   {
+    "slug": "transport-and-the-boltzmann-equation",
+    "title": "Transport and the Boltzmann Equation",
+    "key": "Transport and the Boltzmann Equation",
+    "summary": "The Boltzmann equation, the relaxation-time solution, conductivity as a Fermi-surface property, thermoelectric effects and the Mott formula, Matthiessen's rule, umklapp, and why resistance goes as T⁵ and then T.",
+    "labs": [],
+    "url": "/solid/transport-and-the-boltzmann-equation/"
+   },
+   {
+    "slug": "fermi-surfaces-and-quantum-oscillations",
+    "title": "Fermi Surfaces and Quantum Oscillations",
+    "key": "Fermi Surfaces and Quantum Oscillations",
+    "summary": "Landau levels and Onsager's rule, the de Haas–van Alphen and Shubnikov–de Haas effects, the Lifshitz–Kosevich formula, the Fermi surfaces of real metals, and photoemission.",
+    "labs": [
+     "qhall_lab"
+    ],
+    "url": "/solid/fermi-surfaces-and-quantum-oscillations/"
+   },
+   {
+    "slug": "electron-interactions-and-screening",
+    "title": "Electron Interactions and Screening",
+    "key": "Electron Interactions and Screening",
+    "summary": "Hartree and Hartree–Fock for the electron gas, exchange and correlation energies, Thomas–Fermi and Lindhard screening, Friedel oscillations, plasmons, the Wigner crystal, and Landau's Fermi liquid.",
+    "labs": [],
+    "url": "/solid/electron-interactions-and-screening/"
+   },
+   {
+    "slug": "cohesion-and-elasticity",
+    "title": "Cohesion and Elasticity",
+    "key": "Cohesion and Elasticity",
+    "summary": "Why solids hold together: van der Waals, ionic, covalent, metallic and hydrogen bonding, Lennard-Jones lattice sums, Madelung constants and Born–Mayer repulsion; then strain, stress, elastic constants and sound.",
+    "labs": [],
+    "url": "/solid/cohesion-and-elasticity/"
+   },
+   {
+    "slug": "lattice-vibrations-and-phonons",
+    "title": "Lattice Vibrations and Phonons",
+    "key": "Lattice Vibrations and Phonons",
+    "summary": "The harmonic crystal: monatomic and diatomic chains worked through, acoustic and optical branches, the dynamical matrix, quantisation into phonons, and measuring dispersion with neutrons and light.",
+    "labs": [
+     "phonon_lab"
+    ],
+    "url": "/solid/lattice-vibrations-and-phonons/"
+   },
+   {
+    "slug": "thermal-properties-of-crystals",
+    "title": "Thermal Properties of Crystals",
+    "key": "Thermal Properties of Crystals",
+    "summary": "Heat capacity from Dulong–Petit to Einstein and Debye, the T³ law, phonon densities of states, anharmonicity and thermal expansion, thermal conductivity with umklapp, and melting.",
+    "labs": [
+     "phonon_lab"
+    ],
+    "url": "/solid/thermal-properties-of-crystals/"
+   },
+   {
+    "slug": "semiconductors",
+    "title": "Semiconductors",
+    "key": "Semiconductors",
+    "summary": "Band gaps, direct and indirect; how many carriers there are and the law of mass action; doping with hydrogen-like donors and acceptors; freeze-out, saturation and intrinsic regimes; mobility and the Hall effect.",
+    "labs": [
+     "semiconductor_lab"
+    ],
+    "url": "/solid/semiconductors/"
+   },
+   {
+    "slug": "semiconductor-junctions-and-devices",
+    "title": "Semiconductor Junctions and Devices",
+    "key": "Semiconductor Junctions and Devices",
+    "summary": "The p–n junction in equilibrium and under bias, the Shockley diode equation, solar cells, Schottky barriers, MOS structures and transistors, heterostructures, LEDs and lasers.",
+    "labs": [
+     "semiconductor_lab"
+    ],
+    "url": "/solid/semiconductor-junctions-and-devices/"
+   },
+   {
+    "slug": "dielectrics-optics-and-ferroelectrics",
+    "title": "Dielectrics, Optics and Ferroelectrics",
+    "key": "Dielectrics, Optics and Ferroelectrics",
+    "summary": "Local fields and Clausius–Mossotti, electronic, ionic and orientational polarisability, the Lyddane–Sachs–Teller relation and polaritons, Kramers–Kronig, excitons, Raman scattering, and Landau theory of ferroelectrics.",
+    "labs": [],
+    "url": "/solid/dielectrics-optics-and-ferroelectrics/"
+   },
+   {
+    "slug": "surfaces-nanostructures-and-quantum-transport",
+    "title": "Surfaces, Nanostructures and Quantum Transport",
+    "key": "Surfaces, Nanostructures and Quantum Transport",
+    "summary": "Surfaces, work functions and surface states; two-dimensional electron gases and the quantum Hall effect; conductance as transmission (Landauer) and its quantisation; resonant tunnelling; quantum dots and Coulomb blockade.",
+    "labs": [
+     "qhall_lab"
+    ],
+    "url": "/solid/surfaces-nanostructures-and-quantum-transport/"
+   },
+   {
+    "slug": "defects-disorder-and-localization",
+    "title": "Defects, Disorder and Localization",
+    "key": "Defects, Disorder and Localization",
+    "summary": "Point defects and why they exist at every temperature, colour centres and the NV centre, diffusion, dislocations and why metals bend, alloys and order–disorder, glasses, and Anderson localisation.",
+    "labs": [],
+    "url": "/solid/defects-disorder-and-localization/"
+   }
+  ]
+ },
+ {
+  "key": "magnetism",
+  "title": "Magnetism",
+  "short": "Magnetism",
+  "roman": "VI",
+  "hue": "#b5547a",
+  "blurb": "From magnetic moments to hard disks: dia- and paramagnetism, exchange, ferro- and antiferromagnetism, spin waves and resonance, domains and hysteresis, materials, spintronics and quantum magnets.",
+  "chapters": [
+   {
+    "slug": "magnetostatics-and-magnetic-units",
+    "title": "Magnetostatics and Magnetic Units",
+    "key": "Magnetostatics and Magnetic Units",
+    "summary": "Magnetic moments and the Bohr magneton, the fields B, H and M, demagnetising fields and shape anisotropy, energy, forces and torques, hysteresis loops, units, and why classical physics predicts no magnetism at all.",
+    "labs": [],
+    "url": "/magnetism/magnetostatics-and-magnetic-units/"
+   },
+   {
+    "slug": "diamagnetism-and-paramagnetism",
+    "title": "Diamagnetism and Paramagnetism",
+    "key": "Diamagnetism and Paramagnetism",
+    "summary": "Atoms in a field: Larmor diamagnetism, Curie paramagnetism and the Brillouin function, Hund's rules and the Landé g-factor, rare-earth and 3d ions, crystal fields and quenching, Van Vleck and Pauli paramagnetism, and magnetic cooling.",
+    "labs": [
+     "meanfield_lab"
+    ],
+    "url": "/magnetism/diamagnetism-and-paramagnetism/"
+   },
+   {
+    "slug": "exchange-interactions",
+    "title": "Exchange Interactions",
+    "key": "Exchange Interactions",
+    "summary": "How Coulomb repulsion and the Pauli principle couple spins: the singlet–triplet splitting, the Heisenberg model, direct exchange, superexchange and the Goodenough–Kanamori rules, double exchange, RKKY, and the Dzyaloshinskii–Moriya interaction.",
+    "labs": [
+     "magnetism_lab"
+    ],
+    "url": "/magnetism/exchange-interactions/"
+   },
+   {
+    "slug": "ferromagnetism",
+    "title": "Ferromagnetism",
+    "key": "Ferromagnetism",
+    "summary": "Weiss mean-field theory and the Curie–Weiss law, critical exponents and exact Ising results, Landau theory, itinerant ferromagnetism with the Stoner criterion, non-integer moments and the Slater–Pauling curve.",
+    "labs": [
+     "meanfield_lab"
+    ],
+    "url": "/magnetism/ferromagnetism/"
+   },
+   {
+    "slug": "antiferromagnetism-and-frustration",
+    "title": "Antiferromagnetism and Frustration",
+    "key": "Antiferromagnetism and Frustration",
+    "summary": "Néel's two-sublattice theory, parallel and perpendicular susceptibility, spin flop, ferrimagnets (magnetite, ferrites, garnets), geometric frustration, spin ice and its Pauling entropy, spin glasses, and the map of magnetic models.",
+    "labs": [],
+    "url": "/magnetism/antiferromagnetism-and-frustration/"
+   },
+   {
+    "slug": "spin-waves-and-magnetic-resonance",
+    "title": "Spin Waves and Magnetic Resonance",
+    "key": "Spin Waves and Magnetic Resonance",
+    "summary": "Magnons in ferro- and antiferromagnets, Bloch's T^{3/2} law, the Bloch equations, NMR and MRI, EPR, ferromagnetic resonance with the Kittel formula and Gilbert damping, and local probes.",
+    "labs": [
+     "bloch_sphere"
+    ],
+    "url": "/magnetism/spin-waves-and-magnetic-resonance/"
+   },
+   {
+    "slug": "micromagnetism-domains-and-hysteresis",
+    "title": "Micromagnetism, Domains and Hysteresis",
+    "key": "Micromagnetism, Domains and Hysteresis",
+    "summary": "The micromagnetic energy, anisotropy, exchange length and domain walls, why magnets form domains, single-domain particles, Stoner–Wohlfarth switching and the astroid, Brown's paradox, superparamagnetism and imaging.",
+    "labs": [
+     "sw_lab"
+    ],
+    "url": "/magnetism/micromagnetism-domains-and-hysteresis/"
+   },
+   {
+    "slug": "magnetic-materials",
+    "title": "Magnetic Materials",
+    "key": "Magnetic Materials",
+    "summary": "The iron group and its alloys, rare-earth permanent magnets (NdFeB, SmCo), ferrites and garnets, soft materials and losses, the energy product, magnetostriction and the magnetocaloric effect.",
+    "labs": [
+     "sw_lab"
+    ],
+    "url": "/magnetism/magnetic-materials/"
+   },
+   {
+    "slug": "spintronics-and-magnetic-recording",
+    "title": "Spintronics and Magnetic Recording",
+    "key": "Spintronics and Magnetic Recording",
+    "summary": "Spin-polarised currents, giant and tunnelling magnetoresistance, spin-transfer and spin–orbit torques, MRAM, spin Hall effects, skyrmions, antiferromagnetic spintronics, and how hard disks work.",
+    "labs": [],
+    "url": "/magnetism/spintronics-and-magnetic-recording/"
+   },
+   {
+    "slug": "quantum-magnetism",
+    "title": "Quantum Magnetism",
+    "key": "Quantum Magnetism",
+    "summary": "Spins as quantum objects: the two-spin dimer and magnon condensation, the Heisenberg chain and spinons, the Haldane gap and AKLT state, quantum phase transitions in the transverse-field Ising chain, the square-lattice antiferromagnet, and quantum spin liquids including Kitaev's model.",
+    "labs": [
+     "magnetism_lab"
+    ],
+    "url": "/magnetism/quantum-magnetism/"
+   }
+  ]
+ },
+ {
+  "key": "supercond",
+  "title": "Superconductivity",
+  "short": "Superconductivity",
+  "roman": "VII",
+  "hue": "#a0612b",
+  "blurb": "Zero resistance and flux expulsion, Ginzburg–Landau vortices, BCS pairing, Andreev reflection, Josephson physics, superconducting qubits and the high-temperature puzzle.",
+  "chapters": [
+   {
+    "slug": "superconductivity",
+    "title": "The Superconducting State",
+    "key": "Superconductivity",
+    "summary": "The phenomena: zero resistance, the Meissner effect, critical fields and thermodynamics, the London equations and penetration depth, the macroscopic wavefunction and flux quantisation in units of h/2e, the gap, and type I versus type II.",
+    "labs": [
+     "bcs_lab"
+    ],
+    "url": "/supercond/superconductivity/"
+   },
+   {
+    "slug": "ginzburg-landau-theory-and-vortices",
+    "title": "Ginzburg–Landau Theory and Vortices",
+    "key": "Ginzburg–Landau Theory and Vortices",
+    "summary": "The Ginzburg–Landau free energy and equations, the coherence length and penetration depth, κ and the sign of the interface energy, Abrikosov vortices and their lattice, H_c1 and H_c2, pinning and critical currents, and fluctuations.",
+    "labs": [],
+    "url": "/supercond/ginzburg-landau-theory-and-vortices/"
+   },
+   {
+    "slug": "bcs-theory",
+    "title": "BCS Theory",
+    "key": "BCS Theory",
+    "summary": "Cooper's instability, the BCS ground state and Bogoliubov quasiparticles, the gap equation and its universal numbers 3.53 and 1.43, the density of states and coherence factors, strong coupling, and the link to the Higgs mechanism.",
+    "labs": [
+     "bcs_lab"
+    ],
+    "url": "/supercond/bcs-theory/"
+   },
+   {
+    "slug": "andreev-reflection-and-tunnelling",
+    "title": "Andreev Reflection and Tunnelling",
+    "key": "Andreev Reflection and Tunnelling",
+    "summary": "Tunnelling spectroscopy of the gap, Andreev reflection at normal–superconductor interfaces and the BTK picture, measuring spin polarisation, Andreev bound states in SNS junctions, and the proximity effect.",
+    "labs": [],
+    "url": "/supercond/andreev-reflection-and-tunnelling/"
+   },
+   {
+    "slug": "josephson-effects",
+    "title": "Josephson Effects",
+    "key": "Josephson Effects",
+    "summary": "The DC and AC Josephson relations, the Ambegaokar–Baratoff critical current, Fraunhofer patterns and SQUIDs, the RSJ and RCSJ models with the tilted washboard, hysteresis and Shapiro steps, and the Josephson voltage standard.",
+    "labs": [
+     "josephson_lab"
+    ],
+    "url": "/supercond/josephson-effects/"
+   },
+   {
+    "slug": "superconducting-qubits",
+    "title": "Superconducting Qubits",
+    "key": "Superconducting Qubits",
+    "summary": "Quantising a circuit: charging energy and Coulomb blockade, charge and phase as conjugate variables, Bloch bands of a junction, macroscopic quantum tunnelling and dissipation, parity effects, and the charge qubit, transmon, flux qubit and fluxonium with circuit QED readout.",
+    "labs": [
+     "josephson_lab"
+    ],
+    "url": "/supercond/superconducting-qubits/"
+   },
+   {
+    "slug": "unconventional-and-high-temperature-superconductors",
+    "title": "Unconventional and High-Temperature Superconductors",
+    "key": "Unconventional and High-Temperature Superconductors",
+    "summary": "Pairing symmetry beyond s-wave; cuprates, their phase diagram and the d-wave proof; iron-based, heavy-fermion, ruthenate and other families; MgB₂ and hydrides under pressure; topological superconductors and Majorana modes; applications.",
+    "labs": [],
+    "url": "/supercond/unconventional-and-high-temperature-superconductors/"
+   }
+  ]
+ },
+ {
+  "key": "materials",
+  "title": "Quantum Materials",
+  "short": "Materials",
+  "roman": "VIII",
+  "hue": "#d98e2b",
+  "blurb": "Where geometry and interactions rule: Berry phases and topological bands, quantum Hall effects, graphene and moiré materials, Mott and Kondo physics, critical phenomena, polarons and density waves.",
+  "chapters": [
+   {
+    "slug": "berry-phase-and-band-topology",
+    "title": "Berry Phase and Band Topology",
+    "key": "Berry Phase and Band Topology",
+    "summary": "Geometric phases in band theory: Berry connection and curvature, Chern numbers, two-band models and winding, the Zak phase and polarisation, the SSH chain, the Thouless pump, anomalous velocity and the bulk–boundary correspondence.",
+    "labs": [
+     "ssh_lab"
+    ],
+    "url": "/materials/berry-phase-and-band-topology/"
+   },
+   {
+    "slug": "quantum-hall-effects",
+    "title": "Quantum Hall Effects",
+    "key": "Quantum Hall Effects",
+    "summary": "Landau levels in two dimensions, disorder and plateaus, the TKNN formula and Laughlin's argument, chiral edge states, graphene's half-integer effect, the fractional effect with Laughlin states, fractional charge, anyons and composite fermions, and quantum Hall states without a field.",
+    "labs": [
+     "qhall_lab"
+    ],
+    "url": "/materials/quantum-hall-effects/"
+   },
+   {
+    "slug": "topological-materials",
+    "title": "Topological Materials",
+    "key": "Topological Materials",
+    "summary": "From Chern insulators to time-reversal-invariant topological insulators: the Haldane and Kane–Mele models, the Z₂ invariant, HgTe quantum wells, 3D topological insulators with Dirac surface states, Weyl and Dirac semimetals with Fermi arcs, crystalline and higher-order topology, and the tenfold way.",
+    "labs": [
+     "ssh_lab"
+    ],
+    "url": "/materials/topological-materials/"
+   },
+   {
+    "slug": "graphene-and-two-dimensional-materials",
+    "title": "Graphene and Two-Dimensional Materials",
+    "key": "Graphene and Two-Dimensional Materials",
+    "summary": "Dirac electrons in graphene with pseudospin and Berry phase π, Klein tunnelling and minimal conductivity, bilayer graphene, transition-metal dichalcogenides with valley physics and strong excitons, van der Waals heterostructures, moiré superlattices and magic-angle graphene, and 2D magnets.",
+    "labs": [
+     "band_lab"
+    ],
+    "url": "/materials/graphene-and-two-dimensional-materials/"
+   },
+   {
+    "slug": "strongly-correlated-systems",
+    "title": "Strongly Correlated Systems",
+    "key": "Strongly Correlated Systems",
+    "summary": "When band theory fails: Mott insulators and the Hubbard model solved on two sites, Mott–Hubbard versus charge-transfer insulators, the t–J model, dynamical mean-field theory, the Kondo effect, heavy fermions and quantum criticality, and quantum simulators.",
+    "labs": [
+     "hubbard_lab"
+    ],
+    "url": "/materials/strongly-correlated-systems/"
+   },
+   {
+    "slug": "phase-transitions-and-critical-phenomena",
+    "title": "Phase Transitions and Critical Phenomena",
+    "key": "Phase Transitions and Critical Phenomena",
+    "summary": "Order parameters and Landau theory, critical exponents and scaling laws, the Ginzburg criterion, Kadanoff blocks and Wilson's renormalisation group, universality, the BKT transition, and quantum phase transitions.",
+    "labs": [
+     "meanfield_lab"
+    ],
+    "url": "/materials/phase-transitions-and-critical-phenomena/"
+   },
+   {
+    "slug": "electron-phonon-coupling-polarons-and-charge-density-waves",
+    "title": "Electron–Phonon Coupling, Polarons and Charge Density Waves",
+    "key": "Electron–Phonon Coupling, Polarons and Charge Density Waves",
+    "summary": "The electron–phonon interaction and mass enhancement, large (Fröhlich) and small (Holstein) polarons, the Peierls instability and charge-density waves, sliding CDWs, solitons in polyacetylene, and Jahn–Teller physics.",
+    "labs": [
+     "ssh_lab"
+    ],
+    "url": "/materials/electron-phonon-coupling-polarons-and-charge-density-waves/"
+   }
+  ]
+ },
+ {
+  "key": "chemistry",
+  "title": "Quantum Chemistry",
+  "short": "Chemistry",
+  "roman": "IX",
+  "hue": "#2f8f9d",
+  "blurb": "Atoms, molecules and solids from first principles: Hartree–Fock and correlated wavefunctions, density functional theory, pseudopotentials, excited states, ab initio dynamics, Wannier functions and the practice of computation.",
+  "chapters": [
+   {
+    "slug": "atomic-structure",
+    "title": "Atomic Structure",
+    "key": "Atomic Structure",
+    "summary": "Many-electron atoms in the central-field approximation: atomic units, screening and orbital ordering, the periodic table and its trends, term symbols and LS versus jj coupling, the Zeeman effect, X-ray spectra and Moseley's law, relativistic chemistry, and the Thomas–Fermi atom.",
+    "labs": [
+     "hydrogen_lab"
+    ],
+    "url": "/chemistry/atomic-structure/"
+   },
+   {
+    "slug": "the-many-electron-problem",
+    "title": "The Many-Electron Problem",
+    "key": "The Many-Electron Problem",
+    "summary": "The full Hamiltonian of electrons and nuclei, the Born–Oppenheimer approximation and its breakdown, exact theorems (variational, Hellmann–Feynman, virial, cusp), density matrices and the exchange–correlation hole, the exponential wall, and the map of approximation methods.",
+    "labs": [],
+    "url": "/chemistry/the-many-electron-problem/"
+   },
+   {
+    "slug": "hartree-fock-theory",
+    "title": "Hartree–Fock Theory",
+    "key": "Hartree–Fock Theory",
+    "summary": "Slater determinants and the HF energy with Coulomb and exchange integrals, the Fock equations and self-consistency, Koopmans' and Brillouin's theorems, restricted and unrestricted HF, the Roothaan–Hall matrix equations, the correlation energy, and the dissociation failure of H₂.",
+    "labs": [
+     "h2_lab"
+    ],
+    "url": "/chemistry/hartree-fock-theory/"
+   },
+   {
+    "slug": "molecular-orbitals",
+    "title": "Molecular Orbitals",
+    "key": "Molecular Orbitals",
+    "summary": "LCAO molecular orbitals: H₂⁺ and the secular equations, bonding and antibonding with overlap, diatomic MO diagrams and bond order, paramagnetic O₂, heteronuclear molecules, Hückel theory and aromaticity, Walsh diagrams, frontier orbitals and the Woodward–Hoffmann rules.",
+    "labs": [
+     "lcao_lab"
+    ],
+    "url": "/chemistry/molecular-orbitals/"
+   },
+   {
+    "slug": "chemical-bonding",
+    "title": "Chemical Bonding",
+    "key": "Chemical Bonding",
+    "summary": "Valence-bond and molecular-orbital pictures of the H₂ bond and how they meet, resonance, hybridisation and VSEPR, electronegativity and polarity, dispersion and hydrogen bonds, multicentre bonding, and modern bond analysis.",
+    "labs": [
+     "lcao_lab"
+    ],
+    "url": "/chemistry/chemical-bonding/"
+   },
+   {
+    "slug": "electron-correlation-methods",
+    "title": "Electron Correlation Methods",
+    "key": "Electron Correlation Methods",
+    "summary": "Dynamic and static correlation, configuration interaction and size consistency, Møller–Plesset perturbation theory, coupled-cluster theory and CCSD(T), basis-set convergence and extrapolation, multireference methods, DMRG, quantum Monte Carlo and chemical accuracy.",
+    "labs": [
+     "h2_lab"
+    ],
+    "url": "/chemistry/electron-correlation-methods/"
+   },
+   {
+    "slug": "density-functional-theory",
+    "title": "Density Functional Theory",
+    "key": "Density Functional Theory",
+    "summary": "From Thomas–Fermi to the Hohenberg–Kohn theorems and Levy's constrained search; the Kohn–Sham system and self-consistency; what the eigenvalues mean and the band-gap problem; LDA, GGA, meta-GGA, hybrids, DFT+U and van der Waals functionals; successes and failures.",
+    "labs": [],
+    "url": "/chemistry/density-functional-theory/"
+   },
+   {
+    "slug": "pseudopotentials-and-basis-sets",
+    "title": "Pseudopotentials and Basis Sets",
+    "key": "Pseudopotentials and Basis Sets",
+    "summary": "Choosing a basis: plane waves, Gaussians, numerical orbitals, grids; pseudopotentials from OPW to norm-conserving, ultrasoft and PAW; augmented methods (APW, LAPW, KKR, LMTO); Brillouin-zone sampling; iterative eigensolvers and linear scaling.",
+    "labs": [],
+    "url": "/chemistry/pseudopotentials-and-basis-sets/"
+   },
+   {
+    "slug": "excited-states-gw-and-tddft",
+    "title": "Excited States: GW and TDDFT",
+    "key": "Excited States: GW and TDDFT",
+    "summary": "Quasiparticles and the one-particle Green's function, the Dyson equation and Hedin's equations, the GW approximation and band gaps, Bethe–Salpeter excitons and optical spectra, and time-dependent DFT from Runge–Gross to Casida and real-time propagation.",
+    "labs": [],
+    "url": "/chemistry/excited-states-gw-and-tddft/"
+   },
+   {
+    "slug": "forces-dynamics-and-response",
+    "title": "Forces, Dynamics and Response",
+    "key": "Forces, Dynamics and Response",
+    "summary": "Hellmann–Feynman forces and Pulay corrections, the stress theorem, structure optimisation and prediction, Born–Oppenheimer and Car–Parrinello molecular dynamics, machine-learned potentials, phonons by frozen phonons and perturbation theory, Born charges, and free energies.",
+    "labs": [],
+    "url": "/chemistry/forces-dynamics-and-response/"
+   },
+   {
+    "slug": "wannier-functions-and-polarization",
+    "title": "Wannier Functions and Polarization",
+    "key": "Wannier Functions and Polarization",
+    "summary": "Wannier functions and their gauge freedom, maximally localised Wannier functions, disentanglement, Wannier interpolation and tight-binding models, the Berry-phase theory of polarisation, the quantum of polarisation, the localisation tensor and orbital magnetisation.",
+    "labs": [],
+    "url": "/chemistry/wannier-functions-and-polarization/"
+   },
+   {
+    "slug": "computational-chemistry",
+    "title": "Computational Chemistry",
+    "key": "Computational Chemistry",
+    "summary": "Computational chemistry in practice: potential energy surfaces, optimisation and transition states, vibrational frequencies and thermochemistry, reaction rates and transition-state theory, Marcus electron-transfer theory, solvation and QM/MM, semiempirical methods, accuracy versus cost, and machine learning.",
+    "labs": [],
+    "url": "/chemistry/computational-chemistry/"
+   }
+  ]
+ }
+]

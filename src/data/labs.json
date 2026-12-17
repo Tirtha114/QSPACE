@@ -1,0 +1,1530 @@
+[
+ {
+  "id": "bloch_sphere",
+  "title": "Interactive Bloch Sphere",
+  "name": "Bloch sphere",
+  "line": "Rotate one qubit with gates, add noise and watch the density matrix follow.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='32' cy='32' r='22'/><ellipse cx='32' cy='32' rx='22' ry='7' opacity='.5'/><path d='M32 8 V56' stroke-dasharray='2 3' opacity='.5'/><path d='M32 32 L45 15' stroke='#1f6fa8' stroke-width='2'/><circle cx='45.0' cy='15.0' r='3' fill='#1f6fa8' stroke='#1f6fa8'/></svg>",
+  "home": {
+   "title": "Density Matrices and the Bloch Ball",
+   "url": "/foundations/density-matrices-and-the-bloch-ball/"
+  },
+  "hosts": [
+   "/foundations/density-matrices-and-the-bloch-ball/",
+   "/magnetism/spin-waves-and-magnetic-resonance/",
+   "/information/physical-realisations-of-quantum-computers/",
+   "/information/qubits-and-gates/",
+   "/mechanics/charged-particles-and-spin-in-fields/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=density-matrices-and-the-bloch-ball#experiment"
+ },
+ {
+  "id": "decoherence_lab",
+  "title": "Decoherence Lab",
+  "name": "Decoherence",
+  "line": "Couple a superposition to an environment and see the interference fade.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M32 32 m0 -3 a3 3 0 1 1 -3 3 a6 6 0 1 1 6 6 a9 9 0 1 1 -9 -9 a12 12 0 1 1 12 12 a15 15 0 1 1 -15 -15 a18 18 0 1 1 18 18' stroke='#1f6fa8'/></svg>",
+  "home": {
+   "title": "Measurement Problem",
+   "url": "/foundations/measurement-problem/"
+  },
+  "hosts": [
+   "/foundations/measurement-problem/",
+   "/information/quantum-channels-and-open-systems/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=measurement-problem#experiment"
+ },
+ {
+  "id": "chsh_game",
+  "title": "The CHSH Game",
+  "name": "The CHSH game",
+  "line": "Play against the 75% classical ceiling, then let a Bell pair break it.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='5' y='22' width='13' height='20' rx='3'/><rect x='46' y='22' width='13' height='20' rx='3'/><polyline stroke='#1f6fa8' points='18.0,32.0 18.6,34.0 19.1,35.4 19.7,36.0 20.3,35.5 20.9,34.2 21.4,32.2 22.0,30.2 22.6,28.7 23.1,28.0 23.7,28.4 24.3,29.7 24.9,31.6 25.4,33.6 26.0,35.2 26.6,36.0 27.1,35.7 27.7,34.5 28.3,32.7 28.9,30.6 29.4,29.0 30.0,28.1 30.6,28.2 31.1,29.3 31.7,31.1 32.3,33.1 32.9,34.9 33.4,35.9 34.0,35.9 34.6,34.9 35.1,33.1 35.7,31.1 36.3,29.3 36.9,28.2 37.4,28.1 38.0,29.0 38.6,30.7 39.1,32.7 39.7,34.6 40.3,35.7 40.9,36.0 41.4,35.1 42.0,33.5 42.6,31.5 43.1,29.6 43.7,28.3 44.3,28.0 44.9,28.7 45.4,30.3 46.0,32.3'/><circle cx='32.0' cy='32.0' r='3' fill='#1f6fa8' stroke='#1f6fa8'/><path d='M11 16 V11 M52 16 V11'/></svg>",
+  "home": {
+   "title": "EPR and Bell’s Theorem",
+   "url": "/foundations/epr-and-bell-s-theorem/"
+  },
+  "hosts": [
+   "/foundations/epr-and-bell-s-theorem/",
+   "/foundations/principles-for-quantum-correlations/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=epr-and-bell-s-theorem#experiment"
+ },
+ {
+  "id": "peres_mermin_game",
+  "title": "Peres–Mermin Magic Square",
+  "name": "Magic square",
+  "line": "A 3×3 grid no classical team can fill. Two Bell pairs never lose.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='12' y='12' width='40' height='40' rx='3'/><path d='M25.3 12 V52 M38.6 12 V52 M12 25.3 H52 M12 38.6 H52'/><rect x='25.3' y='25.3' width='13.3' height='13.3' fill='#1f6fa8' stroke='none' opacity='.85'/></svg>",
+  "home": {
+   "title": "Quantum Contextuality",
+   "url": "/foundations/quantum-contextuality/"
+  },
+  "hosts": [
+   "/foundations/quantum-contextuality/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=quantum-contextuality#experiment"
+ },
+ {
+  "id": "porac_game",
+  "title": "Parity-Oblivious Random Access Code",
+  "name": "Parity-oblivious coding",
+  "line": "Hide the parity, still recover a bit: preparation contextuality as a game.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='22' width='14' height='20' rx='2'/><rect x='25' y='22' width='14' height='20' rx='2' stroke='#1f6fa8'/><rect x='44' y='22' width='14' height='20' rx='2'/><text x='13' y='36' font-size='11' text-anchor='middle' fill='#1b1f24' stroke='none' font-family='monospace'>0</text><text x='32' y='36' font-size='11' text-anchor='middle' fill='#1f6fa8' stroke='none' font-family='monospace'>1</text><text x='51' y='36' font-size='11' text-anchor='middle' fill='#1b1f24' stroke='none' font-family='monospace'>1</text><path d='M13 50 Q32 60 51 50' stroke-dasharray='2 3'/></svg>",
+  "home": {
+   "title": "Generalised Contextuality",
+   "url": "/foundations/generalised-contextuality/"
+  },
+  "hosts": [
+   "/foundations/generalised-contextuality/",
+   "/information/quantum-information-theory/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=generalised-contextuality#experiment"
+ },
+ {
+  "id": "antidistinguishability_game",
+  "title": "Antidistinguishability Lab",
+  "name": "Antidistinguishability",
+  "line": "Rule out one of three trine states every time, and see why it matters for ψ.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='32' cy='32' r='22' stroke-dasharray='2 3' opacity='.6'/><path d='M32 32 L32.0 12.0' stroke='#1f6fa8'/><circle cx='32.0' cy='12.0' r='3' fill='#1f6fa8' stroke='#1f6fa8'/><path d='M32 32 L14.7 42.0' stroke='#1f6fa8'/><circle cx='14.7' cy='42.0' r='3' fill='#1f6fa8' stroke='#1f6fa8'/><path d='M32 32 L49.3 42.0' stroke='#1f6fa8'/><circle cx='49.3' cy='42.0' r='3' fill='#1f6fa8' stroke='#1f6fa8'/></svg>",
+  "home": {
+   "title": "ψ-Ontology",
+   "url": "/foundations/psi-ontology/"
+  },
+  "hosts": [
+   "/foundations/psi-ontology/",
+   "/foundations/generalised-measurements/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=psi-ontology#experiment"
+ },
+ {
+  "id": "wavepacket_lab",
+  "title": "Time Evolution of a Superposition",
+  "name": "Moving wave packet",
+  "line": "Mix two stationary states and watch the probability slosh.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M6 50 H58' opacity='.4'/><polyline stroke='#2a8f66' points='6.0,40.0 6.9,40.0 7.8,40.0 8.6,40.0 9.5,40.0 10.4,39.9 11.3,39.9 12.2,39.9 13.1,40.1 13.9,40.3 14.8,40.5 15.7,40.4 16.6,39.7 17.5,38.7 18.3,38.1 19.2,38.7 20.1,41.0 21.0,43.9 21.9,45.4 22.7,43.2 23.6,37.4 24.5,31.0 25.4,29.0 26.3,34.3 27.2,45.1 28.0,55.0 28.9,56.6 29.8,47.5 30.7,32.7 31.6,21.6 32.4,21.6 33.3,32.7 34.2,47.5 35.1,56.6 36.0,55.0 36.8,45.1 37.7,34.3 38.6,29.0 39.5,31.0 40.4,37.4 41.3,43.2 42.1,45.4 43.0,43.9 43.9,41.0 44.8,38.7 45.7,38.1 46.5,38.7 47.4,39.7 48.3,40.4 49.2,40.5 50.1,40.3 50.9,40.1 51.8,39.9 52.7,39.9 53.6,39.9 54.5,40.0 55.4,40.0 56.2,40.0 57.1,40.0 58.0,40.0'/><polyline stroke-dasharray='2 3' points='6.0,40.0 6.9,40.0 7.8,40.0 8.6,40.0 9.5,40.0 10.4,39.9 11.3,39.9 12.2,39.8 13.1,39.8 13.9,39.6 14.8,39.5 15.7,39.2 16.6,38.9 17.5,38.5 18.3,38.0 19.2,37.3 20.1,36.5 21.0,35.5 21.9,34.4 22.7,33.1 23.6,31.6 24.5,30.0 25.4,28.3 26.3,26.7 27.2,25.0 28.0,23.5 28.9,22.2 29.8,21.2 30.7,20.4 31.6,20.0 32.4,20.0 33.3,20.4 34.2,21.2 35.1,22.2 36.0,23.5 36.8,25.0 37.7,26.7 38.6,28.3 39.5,30.0 40.4,31.6 41.3,33.1 42.1,34.4 43.0,35.5 43.9,36.5 44.8,37.3 45.7,38.0 46.5,38.5 47.4,38.9 48.3,39.2 49.2,39.5 50.1,39.6 50.9,39.8 51.8,39.8 52.7,39.9 53.6,39.9 54.5,40.0 55.4,40.0 56.2,40.0 57.1,40.0 58.0,40.0'/></svg>",
+  "home": {
+   "title": "Quantum States and the Schrödinger Equation",
+   "url": "/mechanics/quantum-states-and-schrodinger-equation/"
+  },
+  "hosts": [
+   "/mechanics/quantum-states-and-schrodinger-equation/",
+   "/mechanics/uncertainty-and-the-classical-limit/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=quantum-states-and-schrodinger-equation#experiment"
+ },
+ {
+  "id": "stationary_states_lab",
+  "title": "Stationary-State Explorer",
+  "name": "Potential wells",
+  "line": "Box, oscillator, finite well: levels and wavefunctions side by side.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 10 V54 H56 V10'/><path d='M8 45 H56' opacity='.35'/><path d='M8 30 H56' opacity='.35'/><path d='M8 5 H56' opacity='.35'/><polyline stroke='#2a8f66' points='8.0,30.0 8.8,29.4 9.6,28.7 10.4,28.1 11.3,27.5 12.1,27.0 12.9,26.4 13.7,25.9 14.5,25.5 15.3,25.1 16.1,24.8 16.9,24.5 17.8,24.3 18.6,24.1 19.4,24.0 20.2,24.0 21.0,24.1 21.8,24.2 22.6,24.4 23.5,24.6 24.3,24.9 25.1,25.3 25.9,25.7 26.7,26.2 27.5,26.7 28.3,27.2 29.2,27.8 30.0,28.4 30.8,29.0 31.6,29.7 32.4,30.3 33.2,31.0 34.0,31.6 34.8,32.2 35.7,32.8 36.5,33.3 37.3,33.8 38.1,34.3 38.9,34.7 39.7,35.1 40.5,35.4 41.4,35.6 42.2,35.8 43.0,35.9 43.8,36.0 44.6,36.0 45.4,35.9 46.2,35.7 47.1,35.5 47.9,35.2 48.7,34.9 49.5,34.5 50.3,34.1 51.1,33.6 51.9,33.0 52.7,32.5 53.6,31.9 54.4,31.3 55.2,30.6 56.0,30.0'/></svg>",
+  "home": {
+   "title": "One-Dimensional Problems",
+   "url": "/mechanics/one-dimensional-problems/"
+  },
+  "hosts": [
+   "/mechanics/one-dimensional-problems/",
+   "/mechanics/the-harmonic-oscillator/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=one-dimensional-problems#experiment"
+ },
+ {
+  "id": "hydrogen_lab",
+  "title": "Hydrogen Atom Lab",
+  "name": "Hydrogen orbitals",
+  "line": "Radial densities, orbital shapes and the spectral lines they produce.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><ellipse cx='32' cy='18' rx='8' ry='13' stroke='#2a8f66'/><ellipse cx='32' cy='46' rx='8' ry='13' stroke='#2a8f66'/><ellipse cx='32' cy='32' rx='20' ry='5'/><circle cx='32' cy='32' r='2.5' fill='#1b1f24'/></svg>",
+  "home": {
+   "title": "Three-Dimensional Problems and Angular Momentum",
+   "url": "/mechanics/three-dimensional-problems-and-angular-momentum/"
+  },
+  "hosts": [
+   "/mechanics/three-dimensional-problems-and-angular-momentum/",
+   "/chemistry/atomic-structure/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=three-dimensional-problems-and-angular-momentum#experiment"
+ },
+ {
+  "id": "identical_particles_lab",
+  "title": "Exchange Symmetry Lab",
+  "name": "Bosons and fermions",
+  "line": "Two particles in a box: bunching, antibunching and the Pauli hole.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><polyline stroke='#2a8f66' points='6.0,50.0 6.9,49.9 7.8,49.9 8.6,49.8 9.5,49.6 10.4,49.3 11.3,48.9 12.2,48.3 13.1,47.4 13.9,46.2 14.8,44.6 15.7,42.7 16.6,40.3 17.5,37.5 18.3,34.4 19.2,31.2 20.1,28.0 21.0,25.1 21.9,22.7 22.7,20.9 23.6,20.1 24.5,20.2 25.4,21.2 26.3,23.0 27.2,25.5 28.0,28.5 28.9,31.7 29.8,34.9 30.7,37.9 31.6,40.7 32.4,43.0 33.3,44.9 34.2,46.4 35.1,47.6 36.0,48.4 36.8,49.0 37.7,49.4 38.6,49.6 39.5,49.8 40.4,49.9 41.3,49.9 42.1,50.0 43.0,50.0 43.9,50.0 44.8,50.0 45.7,50.0 46.5,50.0 47.4,50.0 48.3,50.0 49.2,50.0 50.1,50.0 50.9,50.0 51.8,50.0 52.7,50.0 53.6,50.0 54.5,50.0 55.4,50.0 56.2,50.0 57.1,50.0 58.0,50.0'/><polyline points='6.0,50.0 6.9,50.0 7.8,50.0 8.6,50.0 9.5,50.0 10.4,50.0 11.3,50.0 12.2,50.0 13.1,50.0 13.9,50.0 14.8,50.0 15.7,50.0 16.6,50.0 17.5,50.0 18.3,50.0 19.2,50.0 20.1,50.0 21.0,50.0 21.9,50.0 22.7,49.9 23.6,49.9 24.5,49.8 25.4,49.6 26.3,49.4 27.2,49.0 28.0,48.4 28.9,47.6 29.8,46.4 30.7,44.9 31.6,43.0 32.4,40.7 33.3,37.9 34.2,34.9 35.1,31.7 36.0,28.5 36.8,25.5 37.7,23.0 38.6,21.2 39.5,20.2 40.4,20.1 41.3,20.9 42.1,22.7 43.0,25.1 43.9,28.0 44.8,31.2 45.7,34.4 46.5,37.5 47.4,40.3 48.3,42.7 49.2,44.6 50.1,46.2 50.9,47.4 51.8,48.3 52.7,48.9 53.6,49.3 54.5,49.6 55.4,49.8 56.2,49.9 57.1,49.9 58.0,50.0'/><path d='M6 50 H58' opacity='.4'/></svg>",
+  "home": {
+   "title": "Identical Particles",
+   "url": "/mechanics/identical-particles/"
+  },
+  "hosts": [
+   "/mechanics/identical-particles/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=identical-particles#experiment"
+ },
+ {
+  "id": "entanglement_lab",
+  "title": "Entanglement Lab",
+  "name": "Measuring entanglement",
+  "line": "Concurrence, entropy and the point where Werner states stop being entangled.",
+  "hue": "#d1495b",
+  "part": "information",
+  "partTitle": "Quantum Information and Computation",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='24' cy='32' r='14'/><circle cx='40' cy='32' r='14' stroke='#d1495b'/><circle cx='24' cy='32' r='2.5' fill='#1b1f24'/><circle cx='40.0' cy='32.0' r='2.5' fill='#d1495b' stroke='#d1495b'/></svg>",
+  "home": {
+   "title": "Quantum Entanglement",
+   "url": "/information/quantum-entanglement/"
+  },
+  "hosts": [
+   "/information/quantum-entanglement/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=quantum-entanglement#experiment"
+ },
+ {
+  "id": "grover_lab",
+  "title": "Grover Search Simulator",
+  "name": "Grover's search",
+  "line": "Amplify one marked item step by step, and overshoot if you go too far.",
+  "hue": "#d1495b",
+  "part": "information",
+  "partTitle": "Quantum Information and Computation",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='7' y='46' width='4' height='8' rx='1' fill='#fff' stroke='#1b1f24'/><rect x='14' y='46' width='4' height='8' rx='1' fill='#fff' stroke='#1b1f24'/><rect x='21' y='46' width='4' height='8' rx='1' fill='#fff' stroke='#1b1f24'/><rect x='28' y='46' width='4' height='8' rx='1' fill='#fff' stroke='#1b1f24'/><rect x='35' y='12' width='4' height='42' rx='1' fill='#d1495b' stroke='#d1495b'/><rect x='42' y='46' width='4' height='8' rx='1' fill='#fff' stroke='#1b1f24'/><rect x='49' y='46' width='4' height='8' rx='1' fill='#fff' stroke='#1b1f24'/><rect x='56' y='46' width='4' height='8' rx='1' fill='#fff' stroke='#1b1f24'/><path d='M5 54 H61' opacity='.4'/></svg>",
+  "home": {
+   "title": "Hidden Subgroups and Quantum Search",
+   "url": "/information/hidden-subgroups-and-quantum-search/"
+  },
+  "hosts": [
+   "/information/hidden-subgroups-and-quantum-search/",
+   "/information/quantum-algorithms/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=hidden-subgroups-and-quantum-search#experiment"
+ },
+ {
+  "id": "qec_lab",
+  "title": "Repetition-Code Lab",
+  "name": "Repetition code",
+  "line": "Flip bits at random, read syndromes and correct without looking at the data.",
+  "hue": "#d1495b",
+  "part": "information",
+  "partTitle": "Quantum Information and Computation",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M14 32 H50'/><circle cx='14' cy='32' r='7' fill='#fff'/><circle cx='32' cy='32' r='7' fill='#fff' stroke='#d1495b'/><circle cx='50' cy='32' r='7' fill='#fff'/><path d='M28 28 L36 36 M36 28 L28 36' stroke='#d1495b'/><path d='M14 18 Q23 10 32 18 M32 18 Q41 10 50 18' stroke-dasharray='2 3'/></svg>",
+  "home": {
+   "title": "Fault-Tolerant Quantum Computation",
+   "url": "/information/fault-tolerant-quantum-computation/"
+  },
+  "hosts": [
+   "/information/fault-tolerant-quantum-computation/",
+   "/information/quantum-error-correction/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=fault-tolerant-quantum-computation#experiment"
+ },
+ {
+  "id": "bcs_lab",
+  "title": "BCS Superconductor Lab",
+  "name": "The BCS gap",
+  "line": "Solve the gap equation and see the gap close at T_c.",
+  "hue": "#a0612b",
+  "part": "supercond",
+  "partTitle": "Superconductivity",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 8 V54 H58'/><polyline stroke='#a0612b' points='8.0,20.0 8.8,20.0 9.6,20.0 10.4,20.0 11.3,20.0 12.1,20.0 12.9,20.0 13.7,20.0 14.5,20.1 15.3,20.1 16.2,20.1 17.0,20.2 17.8,20.3 18.6,20.3 19.4,20.4 20.2,20.5 21.1,20.6 21.9,20.7 22.7,20.9 23.5,21.0 24.3,21.2 25.1,21.4 26.0,21.6 26.8,21.8 27.6,22.1 28.4,22.3 29.2,22.6 30.0,23.0 30.9,23.3 31.7,23.7 32.5,24.2 33.3,24.6 34.1,25.1 34.9,25.7 35.8,26.3 36.6,26.9 37.4,27.6 38.2,28.3 39.0,29.2 39.8,30.1 40.7,31.0 41.5,32.1 42.3,33.3 43.1,34.6 43.9,36.1 44.7,37.9 45.6,39.9 46.4,42.3 47.2,45.7 48.0,54.0'/><circle cx='48.0' cy='54.0' r='2.5' fill='#a0612b' stroke='#a0612b'/></svg>",
+  "home": {
+   "title": "BCS Theory",
+   "url": "/supercond/bcs-theory/"
+  },
+  "hosts": [
+   "/supercond/bcs-theory/",
+   "/supercond/superconductivity/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=bcs-theory#experiment"
+ },
+ {
+  "id": "ssh_lab",
+  "title": "SSH Chain: a Topological Insulator in 1D",
+  "name": "SSH chain",
+  "line": "Change the bond pattern and edge states appear inside the gap.",
+  "hue": "#d98e2b",
+  "part": "materials",
+  "partTitle": "Quantum Materials",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M11.0 30 H14.5'/><path d='M11.0 34 H14.5'/><path d='M20.5 32 H24.0'/><path d='M30.0 30 H33.5'/><path d='M30.0 34 H33.5'/><path d='M39.5 32 H43.0'/><path d='M49.0 30 H52.5'/><path d='M49.0 34 H52.5'/><circle cx='8.0' cy='32.0' r='3' fill='#fff' stroke='#1b1f24'/><circle cx='17.5' cy='32.0' r='3' fill='#d98e2b' stroke='#d98e2b'/><circle cx='27.0' cy='32.0' r='3' fill='#fff' stroke='#1b1f24'/><circle cx='36.5' cy='32.0' r='3' fill='#d98e2b' stroke='#d98e2b'/><circle cx='46.0' cy='32.0' r='3' fill='#fff' stroke='#1b1f24'/><circle cx='55.5' cy='32.0' r='3' fill='#d98e2b' stroke='#d98e2b'/></svg>",
+  "home": {
+   "title": "Berry Phase and Band Topology",
+   "url": "/materials/berry-phase-and-band-topology/"
+  },
+  "hosts": [
+   "/materials/berry-phase-and-band-topology/",
+   "/materials/electron-phonon-coupling-polarons-and-charge-density-waves/",
+   "/materials/topological-materials/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=berry-phase-and-band-topology#experiment"
+ },
+ {
+  "id": "magnetism_lab",
+  "title": "Two-Spin Heisenberg Model",
+  "name": "Two coupled spins",
+  "line": "Singlet, triplet and the level crossing a magnetic field drives.",
+  "hue": "#b5547a",
+  "part": "magnetism",
+  "partTitle": "Magnetism",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M14 27 V13 M10 17 L14 13 L18 17' stroke='#1b1f24'/><path d='M14 37 V51 M10 47 L14 51 L18 47' stroke='#b5547a'/><path d='M32 13 V27 M28 23 L32 27 L36 23' stroke='#b5547a'/><path d='M32 51 V37 M28 41 L32 37 L36 41' stroke='#1b1f24'/><path d='M50 27 V13 M46 17 L50 13 L54 17' stroke='#1b1f24'/><path d='M50 37 V51 M46 47 L50 51 L54 47' stroke='#b5547a'/></svg>",
+  "home": {
+   "title": "Exchange Interactions",
+   "url": "/magnetism/exchange-interactions/"
+  },
+  "hosts": [
+   "/magnetism/exchange-interactions/",
+   "/magnetism/quantum-magnetism/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=exchange-interactions#experiment"
+ },
+ {
+  "id": "hubbard_lab",
+  "title": "Hubbard Dimer",
+  "name": "Hubbard dimer",
+  "line": "Turn up U and two electrons stop hopping: a Mott insulator in miniature.",
+  "hue": "#d98e2b",
+  "part": "materials",
+  "partTitle": "Quantum Materials",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='18' cy='38' r='11'/><circle cx='46' cy='38' r='11'/><path d='M15 45 V31 M11 35 L15 31 L19 35' stroke='#d98e2b'/><path d='M21 31 V45 M17 41 L21 45 L25 41' stroke='#1b1f24'/><path d='M18 22 Q32 6 46 22' stroke-dasharray='2 3'/><path d='M41 20 L46 22 L42 26'/></svg>",
+  "home": {
+   "title": "Strongly Correlated Systems",
+   "url": "/materials/strongly-correlated-systems/"
+  },
+  "hosts": [
+   "/materials/strongly-correlated-systems/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=strongly-correlated-systems#experiment"
+ },
+ {
+  "id": "lcao_lab",
+  "title": "H₂⁺ Molecular-Orbital Lab",
+  "name": "H₂⁺ bonding",
+  "line": "Add two atomic orbitals and find the bond length from the energy curve.",
+  "hue": "#2f8f9d",
+  "part": "chemistry",
+  "partTitle": "Quantum Chemistry",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M6 54 H58' opacity='.4'/><polyline stroke='#2f8f9d' points='6.0,49.0 6.9,48.8 7.8,48.6 8.6,48.4 9.5,48.2 10.4,47.9 11.3,47.6 12.2,47.2 13.1,46.7 13.9,46.2 14.8,45.6 15.7,44.9 16.6,44.1 17.5,43.2 18.3,42.1 19.2,40.9 20.1,39.4 21.0,37.8 21.9,35.8 22.7,37.1 23.6,38.7 24.5,40.0 25.4,41.2 26.3,42.1 27.2,42.9 28.0,43.5 28.9,44.0 29.8,44.4 30.7,44.6 31.6,44.7 32.4,44.7 33.3,44.6 34.2,44.4 35.1,44.0 36.0,43.5 36.8,42.9 37.7,42.1 38.6,41.2 39.5,40.0 40.4,38.7 41.3,37.1 42.1,35.8 43.0,37.8 43.9,39.4 44.8,40.9 45.7,42.1 46.5,43.2 47.4,44.1 48.3,44.9 49.2,45.6 50.1,46.2 50.9,46.7 51.8,47.2 52.7,47.6 53.6,47.9 54.5,48.2 55.4,48.4 56.2,48.6 57.1,48.8 58.0,49.0'/><polyline points='6.0,25.2 6.9,25.1 7.8,24.9 8.6,24.8 9.5,24.6 10.4,24.3 11.3,24.1 12.2,23.8 13.1,23.4 13.9,23.0 14.8,22.5 15.7,22.0 16.6,21.3 17.5,20.6 18.3,19.7 19.2,18.7 20.1,17.6 21.0,16.2 21.9,14.7 22.7,15.9 23.6,17.4 24.5,18.8 25.4,19.9 26.3,21.0 27.2,21.9 28.0,22.8 28.9,23.6 29.8,24.3 30.7,25.0 31.6,25.7 32.4,26.3 33.3,27.0 34.2,27.7 35.1,28.4 36.0,29.2 36.8,30.1 37.7,31.0 38.6,32.1 39.5,33.2 40.4,34.6 41.3,36.1 42.1,37.3 43.0,35.8 43.9,34.4 44.8,33.3 45.7,32.3 46.5,31.4 47.4,30.7 48.3,30.0 49.2,29.5 50.1,29.0 50.9,28.6 51.8,28.2 52.7,27.9 53.6,27.7 54.5,27.4 55.4,27.2 56.2,27.1 57.1,26.9 58.0,26.8'/><circle cx='22' cy='58' r='2' fill='#1b1f24'/><circle cx='42' cy='58' r='2' fill='#1b1f24'/></svg>",
+  "home": {
+   "title": "Molecular Orbitals",
+   "url": "/chemistry/molecular-orbitals/"
+  },
+  "hosts": [
+   "/chemistry/molecular-orbitals/",
+   "/chemistry/chemical-bonding/",
+   "/mechanics/the-variational-principle/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=molecular-orbitals#experiment"
+ },
+ {
+  "id": "perturbation_lab",
+  "title": "Perturbation Theory vs Exact",
+  "name": "Perturbation vs exact",
+  "line": "Add λx⁴ to an oscillator and see where the series stops being trustworthy.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><polyline points='6.0,54.0 6.9,50.9 7.8,48.0 8.6,45.1 9.5,42.4 10.4,39.7 11.3,37.2 12.2,34.8 13.1,32.4 13.9,30.2 14.8,28.1 15.7,26.1 16.6,24.2 17.5,22.4 18.3,20.7 19.2,19.1 20.1,17.6 21.0,16.3 21.9,15.0 22.7,13.8 23.6,12.8 24.5,11.8 25.4,11.0 26.3,10.2 27.2,9.6 28.0,9.1 28.9,8.6 29.8,8.3 30.7,8.1 31.6,8.0 32.4,8.0 33.3,8.1 34.2,8.3 35.1,8.6 36.0,9.1 36.8,9.6 37.7,10.2 38.6,11.0 39.5,11.8 40.4,12.8 41.3,13.8 42.1,15.0 43.0,16.3 43.9,17.6 44.8,19.1 45.7,20.7 46.5,22.4 47.4,24.2 48.3,26.1 49.2,28.1 50.1,30.2 50.9,32.4 51.8,34.8 52.7,37.2 53.6,39.7 54.5,42.4 55.4,45.1 56.2,48.0 57.1,50.9 58.0,54.0' opacity='.45' stroke-dasharray='2 3'/><polyline points='6.0,54.0 6.9,49.2 7.8,44.8 8.6,40.8 9.5,37.2 10.4,33.8 11.3,30.8 12.2,28.0 13.1,25.6 13.9,23.3 14.8,21.3 15.7,19.5 16.6,17.9 17.5,16.5 18.3,15.2 19.2,14.1 20.1,13.1 21.0,12.2 21.9,11.4 22.7,10.8 23.6,10.2 24.5,9.7 25.4,9.3 26.3,9.0 27.2,8.7 28.0,8.4 28.9,8.3 29.8,8.1 30.7,8.0 31.6,8.0 32.4,8.0 33.3,8.0 34.2,8.1 35.1,8.3 36.0,8.4 36.8,8.7 37.7,9.0 38.6,9.3 39.5,9.7 40.4,10.2 41.3,10.8 42.1,11.4 43.0,12.2 43.9,13.1 44.8,14.1 45.7,15.2 46.5,16.5 47.4,17.9 48.3,19.5 49.2,21.3 50.1,23.3 50.9,25.6 51.8,28.0 52.7,30.8 53.6,33.8 54.5,37.2 55.4,40.8 56.2,44.8 57.1,49.2 58.0,54.0'/><path d='M25 47 H39' stroke='#2a8f66'/><path d='M19 36 H45' stroke='#2a8f66'/><path d='M15 25 H49' stroke='#2a8f66'/></svg>",
+  "home": {
+   "title": "Time-Independent Perturbation Theory",
+   "url": "/mechanics/time-independent-perturbation-theory/"
+  },
+  "hosts": [
+   "/mechanics/time-independent-perturbation-theory/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=time-independent-perturbation-theory#experiment"
+ },
+ {
+  "id": "tunnelling_lab",
+  "title": "Tunnelling: Exact vs WKB",
+  "name": "Tunnelling",
+  "line": "Send an electron at a barrier and compare the exact answer with e^(−2κa).",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='27' y='14' width='10' height='40' fill='#f1eee6'/><polyline stroke='#2a8f66' points='4.0,38.4 4.6,42.4 5.2,44.0 5.8,42.9 6.4,39.3 6.9,34.3 7.5,29.2 8.1,25.4 8.7,24.0 9.3,25.3 9.9,29.1 10.5,34.1 11.1,39.2 11.7,42.8 12.3,44.0 12.8,42.4 13.4,38.6 14.0,33.4 14.6,28.5 15.2,25.0 15.8,24.0 16.4,25.8 17.0,29.8 17.6,35.0 18.2,39.9 18.7,43.2 19.3,43.9 19.9,41.9 20.5,37.8 21.1,32.6 21.7,27.8 22.3,24.7 22.9,24.1 23.5,26.3 24.1,30.6 24.6,35.8 25.2,40.6 25.8,43.5 26.4,43.8 27.0,41.4'/><polyline stroke='#2a8f66' opacity='.6' points='37.0,31.1 37.6,32.0 38.2,33.4 38.8,35.0 39.4,36.3 39.9,37.0 40.5,36.8 41.1,35.9 41.7,34.5 42.3,32.9 42.9,31.6 43.5,31.0 44.1,31.2 44.7,32.2 45.3,33.7 45.8,35.2 46.4,36.4 47.0,37.0 47.6,36.7 48.2,35.7 48.8,34.2 49.4,32.7 50.0,31.5 50.6,31.0 51.2,31.3 51.7,32.4 52.3,33.9 52.9,35.5 53.5,36.6 54.1,37.0 54.7,36.6 55.3,35.5 55.9,33.9 56.5,32.4 57.1,31.4 57.6,31.0 58.2,31.5 58.8,32.6 59.4,34.2 60.0,35.7'/></svg>",
+  "home": {
+   "title": "The WKB Approximation",
+   "url": "/mechanics/the-wkb-approximation/"
+  },
+  "hosts": [
+   "/mechanics/the-wkb-approximation/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=the-wkb-approximation#experiment"
+ },
+ {
+  "id": "rabi_lab",
+  "title": "Rabi Oscillations",
+  "name": "Rabi oscillations",
+  "line": "Drive an atom on and off resonance; first-order theory fails right on time.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M6 54 H58' opacity='.4'/><path d='M6 12 H58' stroke-dasharray='2 3' opacity='.5'/><polyline stroke='#2a8f66' points='6.0,54.0 6.9,53.5 7.8,52.1 8.6,49.9 9.5,46.8 10.4,43.2 11.3,39.1 12.2,34.7 13.1,30.2 13.9,25.9 14.8,21.9 15.7,18.3 16.6,15.5 17.5,13.4 18.3,12.3 19.2,12.0 20.1,12.7 21.0,14.4 21.9,16.8 22.7,20.0 23.6,23.8 24.5,28.0 25.4,32.4 26.3,36.9 27.2,41.2 28.0,45.1 28.9,48.4 29.8,51.1 30.7,52.9 31.6,53.9 32.4,53.9 33.3,52.9 34.2,51.1 35.1,48.4 36.0,45.1 36.8,41.2 37.7,36.9 38.6,32.4 39.5,28.0 40.4,23.8 41.3,20.0 42.1,16.8 43.0,14.4 43.9,12.7 44.8,12.0 45.7,12.3 46.5,13.4 47.4,15.5 48.3,18.3 49.2,21.9 50.1,25.9 50.9,30.2 51.8,34.7 52.7,39.1 53.6,43.2 54.5,46.8 55.4,49.9 56.2,52.1 57.1,53.5 58.0,54.0'/></svg>",
+  "home": {
+   "title": "Time-Dependent Perturbation Theory",
+   "url": "/mechanics/time-dependent-perturbation-theory/"
+  },
+  "hosts": [
+   "/mechanics/time-dependent-perturbation-theory/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=time-dependent-perturbation-theory#experiment"
+ },
+ {
+  "id": "running_coupling_lab",
+  "title": "Running Couplings",
+  "name": "Running couplings",
+  "line": "Watch α grow and α_s shrink with energy, and break asymptotic freedom.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 8 V54 H58'/><polyline stroke='#7a4fb0' points='9.0,18.1 9.8,20.9 10.7,23.3 11.5,25.4 12.3,27.2 13.2,28.8 14.0,30.2 14.8,31.5 15.6,32.6 16.5,33.6 17.3,34.6 18.1,35.4 19.0,36.2 19.8,36.9 20.6,37.6 21.5,38.2 22.3,38.8 23.1,39.3 23.9,39.8 24.8,40.2 25.6,40.7 26.4,41.1 27.3,41.5 28.1,41.8 28.9,42.2 29.8,42.5 30.6,42.8 31.4,43.1 32.3,43.4 33.1,43.6 33.9,43.9 34.7,44.1 35.6,44.3 36.4,44.5 37.2,44.7 38.1,44.9 38.9,45.1 39.7,45.3 40.6,45.5 41.4,45.7 42.2,45.8 43.1,46.0 43.9,46.1 44.7,46.3 45.5,46.4 46.4,46.5 47.2,46.7 48.0,46.8 48.9,46.9 49.7,47.0 50.5,47.1 51.4,47.3 52.2,47.4 53.0,47.5 53.8,47.6 54.7,47.7 55.5,47.7 56.3,47.8 57.2,47.9 58.0,48.0'/><polyline points='9.0,43.9 9.8,43.9 10.7,43.8 11.5,43.7 12.3,43.7 13.2,43.6 14.0,43.5 14.8,43.5 15.6,43.4 16.5,43.3 17.3,43.3 18.1,43.2 19.0,43.1 19.8,43.1 20.6,43.0 21.5,42.9 22.3,42.9 23.1,42.8 23.9,42.7 24.8,42.7 25.6,42.6 26.4,42.5 27.3,42.5 28.1,42.4 28.9,42.3 29.8,42.3 30.6,42.2 31.4,42.1 32.3,42.1 33.1,42.0 33.9,41.9 34.7,41.9 35.6,41.8 36.4,41.7 37.2,41.7 38.1,41.6 38.9,41.5 39.7,41.5 40.6,41.4 41.4,41.3 42.2,41.3 43.1,41.2 43.9,41.1 44.7,41.1 45.5,41.0 46.4,40.9 47.2,40.9 48.0,40.8 48.9,40.7 49.7,40.7 50.5,40.6 51.4,40.5 52.2,40.5 53.0,40.4 53.8,40.3 54.7,40.3 55.5,40.2 56.3,40.1 57.2,40.1 58.0,40.0' stroke-dasharray='2 3'/></svg>",
+  "home": {
+   "title": "The Renormalization Group",
+   "url": "/qft/the-renormalization-group/"
+  },
+  "hosts": [
+   "/qft/the-renormalization-group/",
+   "/qft/non-abelian-gauge-theory/",
+   "/qft/radiative-corrections/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=the-renormalization-group#experiment"
+ },
+ {
+  "id": "bb84_lab",
+  "title": "BB84 Key Distribution",
+  "name": "BB84 key distribution",
+  "line": "Let Eve intercept a fraction of the qubits and find her in the error rate.",
+  "hue": "#d1495b",
+  "part": "information",
+  "partTitle": "Quantum Information and Computation",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='12' cy='32' r='6'/><circle cx='52' cy='32' r='6'/><path d='M18 32 H46' stroke-dasharray='3 3'/><path d='M26 26 V38 M32 26 L38 38 M38 26 L26 38' stroke='#d1495b'/><path d='M24 50 Q32 44 40 50' opacity='.5'/><circle cx='32.0' cy='52.0' r='2.2' fill='#d1495b' stroke='#d1495b'/></svg>",
+  "home": {
+   "title": "Quantum Key Distribution",
+   "url": "/information/quantum-key-distribution/"
+  },
+  "hosts": [
+   "/information/quantum-key-distribution/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=quantum-key-distribution#experiment"
+ },
+ {
+  "id": "teleport_lab",
+  "title": "Teleportation Lab",
+  "name": "Teleportation",
+  "line": "Send an unknown qubit with one Bell pair and two bits, then degrade the pair.",
+  "hue": "#d1495b",
+  "part": "information",
+  "partTitle": "Quantum Information and Computation",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M10 44 Q32 8 54 44' stroke='#d1495b' stroke-dasharray='2 3'/><path d='M10 44 H54' opacity='.45'/><circle cx='10' cy='44' r='5'/><circle cx='54' cy='44' r='5'/><path d='M6 56 H22 M42 56 H58' opacity='.6'/><circle cx='32.0' cy='20.0' r='2.5' fill='#d1495b' stroke='#d1495b'/></svg>",
+  "home": {
+   "title": "Teleportation and Superdense Coding",
+   "url": "/information/teleportation-and-superdense-coding/"
+  },
+  "hosts": [
+   "/information/teleportation-and-superdense-coding/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=teleportation-and-superdense-coding#experiment"
+ },
+ {
+  "id": "band_lab",
+  "title": "Energy Bands Lab",
+  "name": "Energy bands",
+  "line": "Tight-binding bands and densities of states, and the gaps of the Kronig–Penney comb.",
+  "hue": "#5b6abf",
+  "part": "solid",
+  "partTitle": "Solid State Physics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 8 V56 H58' opacity='.4'/><polyline stroke='#5b6abf' points='6.0,54.0 6.9,54.0 7.8,53.8 8.6,53.6 9.5,53.3 10.4,52.9 11.3,52.4 12.2,51.9 13.1,51.3 13.9,50.6 14.8,49.9 15.7,49.1 16.6,48.3 17.5,47.5 18.3,46.6 19.2,45.8 20.1,44.9 21.0,44.1 21.9,43.3 22.7,42.5 23.6,41.8 24.5,41.1 25.4,40.4 26.3,39.8 27.2,39.3 28.0,38.9 28.9,38.5 29.8,38.3 30.7,38.1 31.6,38.0 32.4,38.0 33.3,38.1 34.2,38.3 35.1,38.5 36.0,38.9 36.8,39.3 37.7,39.8 38.6,40.4 39.5,41.1 40.4,41.8 41.3,42.5 42.1,43.3 43.0,44.1 43.9,44.9 44.8,45.8 45.7,46.6 46.5,47.5 47.4,48.3 48.3,49.1 49.2,49.9 50.1,50.6 50.9,51.3 51.8,51.9 52.7,52.4 53.6,52.9 54.5,53.3 55.4,53.6 56.2,53.8 57.1,54.0 58.0,54.0'/><polyline points='6.0,12.0 6.9,12.0 7.8,12.2 8.6,12.4 9.5,12.7 10.4,13.1 11.3,13.6 12.2,14.1 13.1,14.7 13.9,15.4 14.8,16.1 15.7,16.9 16.6,17.7 17.5,18.5 18.3,19.4 19.2,20.2 20.1,21.1 21.0,21.9 21.9,22.7 22.7,23.5 23.6,24.2 24.5,24.9 25.4,25.6 26.3,26.2 27.2,26.7 28.0,27.1 28.9,27.5 29.8,27.7 30.7,27.9 31.6,28.0 32.4,28.0 33.3,27.9 34.2,27.7 35.1,27.5 36.0,27.1 36.8,26.7 37.7,26.2 38.6,25.6 39.5,24.9 40.4,24.2 41.3,23.5 42.1,22.7 43.0,21.9 43.9,21.1 44.8,20.2 45.7,19.4 46.5,18.5 47.4,17.7 48.3,16.9 49.2,16.1 50.1,15.4 50.9,14.7 51.8,14.1 52.7,13.6 53.6,13.1 54.5,12.7 55.4,12.4 56.2,12.2 57.1,12.0 58.0,12.0'/><path d='M8 33 H58' stroke-dasharray='2 3' opacity='.5'/></svg>",
+  "home": {
+   "title": "Bloch’s Theorem and Energy Bands",
+   "url": "/solid/bloch-s-theorem-and-energy-bands/"
+  },
+  "hosts": [
+   "/solid/bloch-s-theorem-and-energy-bands/",
+   "/solid/nearly-free-electrons-and-tight-binding/",
+   "/solid/semiclassical-electron-dynamics/",
+   "/materials/graphene-and-two-dimensional-materials/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=bloch-s-theorem-and-energy-bands#experiment"
+ },
+ {
+  "id": "phonon_lab",
+  "title": "Phonons and Heat Capacity",
+  "name": "Phonons and heat",
+  "line": "Acoustic and optical branches, then Debye's T³ law against Einstein.",
+  "hue": "#5b6abf",
+  "part": "solid",
+  "partTitle": "Solid State Physics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><polyline stroke='#5b6abf' points='6.0,24.0 6.9,24.0 7.8,24.2 8.6,24.4 9.5,24.7 10.4,25.1 11.3,25.5 12.2,26.1 13.1,26.7 13.9,27.4 14.8,28.2 15.7,29.0 16.6,29.9 17.5,30.9 18.3,32.0 19.2,33.1 20.1,34.2 21.0,35.5 21.9,36.8 22.7,38.1 23.6,39.5 24.5,40.9 25.4,42.3 26.3,43.8 27.2,45.3 28.0,46.9 28.9,48.4 29.8,50.0 30.7,51.6 31.6,53.2 32.4,53.2 33.3,51.6 34.2,50.0 35.1,48.4 36.0,46.9 36.8,45.3 37.7,43.8 38.6,42.3 39.5,40.9 40.4,39.5 41.3,38.1 42.1,36.8 43.0,35.5 43.9,34.2 44.8,33.1 45.7,32.0 46.5,30.9 47.4,29.9 48.3,29.0 49.2,28.2 50.1,27.4 50.9,26.7 51.8,26.1 52.7,25.5 53.6,25.1 54.5,24.7 55.4,24.4 56.2,24.2 57.1,24.0 58.0,24.0'/><polyline points='6.0,18.0 6.9,17.9 7.8,17.7 8.6,17.4 9.5,17.0 10.4,16.5 11.3,15.9 12.2,15.2 13.1,14.6 13.9,14.0 14.8,13.4 15.7,12.9 16.6,12.5 17.5,12.2 18.3,12.0 19.2,12.0 20.1,12.1 21.0,12.3 21.9,12.7 22.7,13.1 23.6,13.7 24.5,14.3 25.4,14.9 26.3,15.6 27.2,16.2 28.0,16.7 28.9,17.2 29.8,17.6 30.7,17.8 31.6,18.0 32.4,18.0 33.3,17.8 34.2,17.6 35.1,17.2 36.0,16.7 36.8,16.2 37.7,15.6 38.6,14.9 39.5,14.3 40.4,13.7 41.3,13.1 42.1,12.7 43.0,12.3 43.9,12.1 44.8,12.0 45.7,12.0 46.5,12.2 47.4,12.5 48.3,12.9 49.2,13.4 50.1,14.0 50.9,14.6 51.8,15.2 52.7,15.9 53.6,16.5 54.5,17.0 55.4,17.4 56.2,17.7 57.1,17.9 58.0,18.0'/><path d='M6 56 H58' opacity='.4'/></svg>",
+  "home": {
+   "title": "Lattice Vibrations and Phonons",
+   "url": "/solid/lattice-vibrations-and-phonons/"
+  },
+  "hosts": [
+   "/solid/lattice-vibrations-and-phonons/",
+   "/solid/thermal-properties-of-crystals/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=lattice-vibrations-and-phonons#experiment"
+ },
+ {
+  "id": "semiconductor_lab",
+  "title": "Semiconductor Carrier Lab",
+  "name": "Doped semiconductors",
+  "line": "Freeze-out, saturation and intrinsic conduction as the temperature rises.",
+  "hue": "#5b6abf",
+  "part": "solid",
+  "partTitle": "Solid State Physics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='8' y='10' width='48' height='14' rx='2' fill='#f1eee6'/><rect x='8' y='40' width='48' height='14' rx='2'/><circle cx='14.0' cy='30.0' r='1.8' fill='#5b6abf' stroke='#5b6abf'/><circle cx='23.0' cy='30.0' r='1.8' fill='#5b6abf' stroke='#5b6abf'/><circle cx='32.0' cy='30.0' r='1.8' fill='#5b6abf' stroke='#5b6abf'/><circle cx='41.0' cy='30.0' r='1.8' fill='#5b6abf' stroke='#5b6abf'/><circle cx='50.0' cy='30.0' r='1.8' fill='#5b6abf' stroke='#5b6abf'/><circle cx='20.0' cy='17.0' r='2.4' fill='#5b6abf' stroke='#5b6abf'/><circle cx='44.0' cy='17.0' r='2.4' fill='#5b6abf' stroke='#5b6abf'/><circle cx='30.0' cy='47.0' r='2.4' fill='#fff' stroke='#1b1f24'/></svg>",
+  "home": {
+   "title": "Semiconductors",
+   "url": "/solid/semiconductors/"
+  },
+  "hosts": [
+   "/solid/semiconductors/",
+   "/solid/semiconductor-junctions-and-devices/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=semiconductors#experiment"
+ },
+ {
+  "id": "qhall_lab",
+  "title": "Quantum Hall Lab",
+  "name": "Quantum Hall plateaus",
+  "line": "Disorder-broadened Landau levels give exact h/νe² plateaus.",
+  "hue": "#d98e2b",
+  "part": "materials",
+  "partTitle": "Quantum Materials",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 56 H58 M8 56 V8' opacity='.4'/><path d='M10 54 L20 54 Q23 54 24 46 L26 44 H36 Q39 44 40 34 L42 32 H56' stroke='#d98e2b' stroke-width='2'/><polyline opacity='.55' points='10.0,54.0 10.8,54.0 11.6,54.0 12.3,54.0 13.1,54.0 13.9,54.0 14.7,54.0 15.5,54.0 16.2,54.0 17.0,54.0 17.8,54.0 18.6,54.0 19.4,54.0 20.1,53.9 20.9,53.4 21.7,52.4 22.5,50.6 23.3,48.8 24.0,48.0 24.8,48.9 25.6,50.8 26.4,52.5 27.2,53.5 27.9,53.9 28.7,54.0 29.5,54.0 30.3,54.0 31.1,54.0 31.8,54.0 32.6,54.0 33.4,54.0 34.2,54.0 34.9,54.0 35.7,53.9 36.5,53.6 37.3,52.7 38.1,50.9 38.8,48.3 39.6,46.3 40.4,46.3 41.2,48.4 42.0,51.0 42.7,52.8 43.5,53.6 44.3,53.9 45.1,54.0 45.9,54.0 46.6,54.0 47.4,54.0 48.2,54.0 49.0,54.0 49.8,54.0 50.5,54.0 51.3,54.0 52.1,54.0 52.9,54.0 53.7,54.0 54.4,54.0 55.2,54.0 56.0,54.0'/></svg>",
+  "home": {
+   "title": "Quantum Hall Effects",
+   "url": "/materials/quantum-hall-effects/"
+  },
+  "hosts": [
+   "/materials/quantum-hall-effects/",
+   "/solid/surfaces-nanostructures-and-quantum-transport/",
+   "/solid/fermi-surfaces-and-quantum-oscillations/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=quantum-hall-effects#experiment"
+ },
+ {
+  "id": "meanfield_lab",
+  "title": "Mean-Field Magnet",
+  "name": "Mean-field magnet",
+  "line": "Solve Weiss's self-consistency for any spin and compare with Onsager.",
+  "hue": "#b5547a",
+  "part": "magnetism",
+  "partTitle": "Magnetism",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 8 V54 H58' opacity='.4'/><polyline stroke='#b5547a' points='8.0,10.0 8.6,10.0 9.2,10.0 9.8,10.0 10.4,10.1 11.1,10.1 11.7,10.1 12.3,10.2 12.9,10.3 13.5,10.4 14.1,10.4 14.7,10.5 15.3,10.7 15.9,10.8 16.5,10.9 17.2,11.1 17.8,11.3 18.4,11.4 19.0,11.6 19.6,11.9 20.2,12.1 20.8,12.3 21.4,12.6 22.0,12.9 22.6,13.2 23.3,13.5 23.9,13.8 24.5,14.1 25.1,14.5 25.7,14.9 26.3,15.3 26.9,15.7 27.5,16.2 28.1,16.6 28.7,17.1 29.4,17.6 30.0,18.2 30.6,18.8 31.2,19.4 31.8,20.0 32.4,20.6 33.0,21.3 33.6,22.1 34.2,22.8 34.8,23.7 35.5,24.5 36.1,25.4 36.7,26.4 37.3,27.4 37.9,28.5 38.5,29.7 39.1,31.0 39.7,32.3 40.3,33.8 40.9,35.5 41.6,37.4 42.2,39.5 42.8,42.1 43.4,45.5 44.0,54.0'/><circle cx='44.0' cy='54.0' r='2.5' fill='#b5547a' stroke='#b5547a'/><path d='M44 54 L58 54' stroke='#b5547a'/></svg>",
+  "home": {
+   "title": "Ferromagnetism",
+   "url": "/magnetism/ferromagnetism/"
+  },
+  "hosts": [
+   "/magnetism/ferromagnetism/",
+   "/magnetism/diamagnetism-and-paramagnetism/",
+   "/materials/phase-transitions-and-critical-phenomena/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=ferromagnetism#experiment"
+ },
+ {
+  "id": "sw_lab",
+  "title": "Stoner–Wohlfarth Hysteresis",
+  "name": "Hysteresis loops",
+  "line": "Sweep a field across a single-domain particle and trace the astroid.",
+  "hue": "#b5547a",
+  "part": "magnetism",
+  "partTitle": "Magnetism",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><polyline stroke='#b5547a' points='54.0,32.0 53.8,32.0 53.2,32.1 52.2,32.3 50.9,32.6 49.3,33.2 47.6,34.1 45.6,35.1 43.6,36.5 41.7,38.0 39.8,39.8 38.0,41.7 36.5,43.6 35.1,45.6 34.1,47.6 33.2,49.3 32.6,50.9 32.3,52.2 32.1,53.2 32.0,53.8 32.0,54.0 32.0,53.8 31.9,53.2 31.7,52.2 31.4,50.9 30.8,49.3 29.9,47.6 28.9,45.6 27.5,43.6 26.0,41.7 24.2,39.8 22.3,38.0 20.4,36.5 18.4,35.1 16.4,34.1 14.7,33.2 13.1,32.6 11.8,32.3 10.8,32.1 10.2,32.0 10.0,32.0 10.2,32.0 10.8,31.9 11.8,31.7 13.1,31.4 14.7,30.8 16.4,29.9 18.4,28.9 20.4,27.5 22.3,26.0 24.2,24.2 26.0,22.3 27.5,20.4 28.9,18.4 29.9,16.4 30.8,14.7 31.4,13.1 31.7,11.8 31.9,10.8 32.0,10.2 32.0,10.0 32.0,10.2 32.1,10.8 32.3,11.8 32.6,13.1 33.2,14.7 34.1,16.4 35.1,18.4 36.5,20.4 38.0,22.3 39.8,24.2 41.7,26.0 43.6,27.5 45.6,28.9 47.6,29.9 49.3,30.8 50.9,31.4 52.2,31.7 53.2,31.9 53.8,32.0 54.0,32.0'/><path d='M6 32 H58 M32 6 V58' opacity='.35'/><path d='M14 46 L50 18' stroke-dasharray='2 3'/></svg>",
+  "home": {
+   "title": "Micromagnetism, Domains and Hysteresis",
+   "url": "/magnetism/micromagnetism-domains-and-hysteresis/"
+  },
+  "hosts": [
+   "/magnetism/micromagnetism-domains-and-hysteresis/",
+   "/magnetism/magnetic-materials/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=micromagnetism-domains-and-hysteresis#experiment"
+ },
+ {
+  "id": "josephson_lab",
+  "title": "Josephson Junction Lab",
+  "name": "Josephson junction",
+  "line": "Integrate the RSJ model: Shapiro steps and SQUID interference.",
+  "hue": "#a0612b",
+  "part": "supercond",
+  "partTitle": "Superconductivity",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='8' y='20' width='18' height='24' rx='3'/><rect x='38' y='20' width='18' height='24' rx='3'/><path d='M26 26 V38 M38 26 V38' opacity='.5'/><polyline stroke='#a0612b' points='26.0,32.0 26.4,35.7 26.8,37.8 27.2,37.5 27.7,34.8 28.1,31.0 28.5,27.6 28.9,26.0 29.3,27.0 29.7,30.1 30.1,34.0 30.6,37.0 31.0,38.0 31.4,36.4 31.8,32.9 32.2,29.1 32.6,26.5 33.0,26.2 33.4,28.4 33.9,32.1 34.3,35.7 34.7,37.8 35.1,37.5 35.5,34.8 35.9,30.9 36.3,27.5 36.8,26.0 37.2,27.0 37.6,30.2 38.0,34.1'/><path d='M17 14 V8 M47 14 V8'/></svg>",
+  "home": {
+   "title": "Josephson Effects",
+   "url": "/supercond/josephson-effects/"
+  },
+  "hosts": [
+   "/supercond/josephson-effects/",
+   "/supercond/superconducting-qubits/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=josephson-effects#experiment"
+ },
+ {
+  "id": "h2_lab",
+  "title": "Hartree–Fock vs CI for H₂",
+  "name": "H₂ from scratch",
+  "line": "Gaussian integrals, RHF, UHF and full CI: watch Hartree–Fock fail to dissociate.",
+  "hue": "#2f8f9d",
+  "part": "chemistry",
+  "partTitle": "Quantum Chemistry",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 8 V56' opacity='.4'/><polyline stroke='#2f8f9d' points='11.0,81.0 11.8,60.7 12.6,45.9 13.4,35.1 14.2,27.5 15.0,22.4 15.8,19.1 16.6,17.1 17.4,16.2 18.2,16.0 19.0,16.4 19.8,17.1 20.6,18.1 21.4,19.2 22.2,20.4 22.9,21.7 23.7,22.9 24.5,24.1 25.3,25.3 26.1,26.4 26.9,27.4 27.7,28.4 28.5,29.3 29.3,30.1 30.1,30.9 30.9,31.6 31.7,32.2 32.5,32.8 33.3,33.3 34.1,33.8 34.9,34.2 35.7,34.6 36.5,35.0 37.3,35.3 38.1,35.6 38.9,35.8 39.7,36.1 40.5,36.3 41.3,36.4 42.1,36.6 42.9,36.8 43.7,36.9 44.5,37.0 45.3,37.1 46.1,37.2 46.8,37.3 47.6,37.4 48.4,37.4 49.2,37.5 50.0,37.5 50.8,37.6 51.6,37.6 52.4,37.7 53.2,37.7 54.0,37.7 54.8,37.8 55.6,37.8 56.4,37.8 57.2,37.8 58.0,37.9'/><polyline stroke-dasharray='2 3' points='11.0,74.0 11.8,55.7 12.6,42.3 13.4,32.7 14.2,25.9 15.0,21.4 15.8,18.5 16.6,16.8 17.4,16.1 18.2,16.0 19.0,16.5 19.8,17.3 20.6,18.3 21.4,19.4 22.2,20.6 22.9,21.9 23.7,23.1 24.5,24.4 25.3,25.5 26.1,26.7 26.9,27.7 27.7,28.7 28.5,29.7 29.3,30.5 30.1,31.4 30.9,32.1 31.7,32.8 32.5,33.5 33.3,34.1 34.1,34.6 34.9,35.1 35.7,35.6 36.5,36.0 37.3,36.4 38.1,36.8 38.9,37.2 39.7,37.5 40.5,37.8 41.3,38.1 42.1,38.3 42.9,38.6 43.7,38.8 44.5,39.1 45.3,39.3 46.1,39.5 46.8,39.7 47.6,39.9 48.4,40.1 49.2,40.2 50.0,40.4 50.8,40.6 51.6,40.7 52.4,40.9 53.2,41.0 54.0,41.2 54.8,41.3 55.6,41.5 56.4,41.6 57.2,41.7 58.0,41.9'/></svg>",
+  "home": {
+   "title": "Hartree–Fock Theory",
+   "url": "/chemistry/hartree-fock-theory/"
+  },
+  "hosts": [
+   "/chemistry/hartree-fock-theory/",
+   "/chemistry/electron-correlation-methods/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=hartree-fock-theory#experiment"
+ },
+ {
+  "id": "bell_explorer_lab",
+  "title": "Bell Correlations Explorer",
+  "name": "Bell correlations",
+  "line": "Set four axes and a noisy state: CHSH, the Horodecki bound and Hardy's paradox.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='4' y='24' width='12' height='16' rx='3'/><rect x='48' y='24' width='12' height='16' rx='3'/><path d='M16 32 H48' stroke-dasharray='2 3'/><path d='M10 20 L6 10 M10 20 L14 10 M54 20 L50 10 M54 20 L58 10' stroke='#1f6fa8'/><circle cx='32.0' cy='32.0' r='3' fill='#1f6fa8' stroke='#1f6fa8'/></svg>",
+  "home": {
+   "title": "Hardy’s Paradox and Nonlocal Resources",
+   "url": "/foundations/hardy-s-paradox-and-nonlocal-resources/"
+  },
+  "hosts": [
+   "/foundations/hardy-s-paradox-and-nonlocal-resources/",
+   "/foundations/quantum-nonlocality/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=hardy-s-paradox-and-nonlocal-resources#experiment"
+ },
+ {
+  "id": "trotter_lab",
+  "title": "Quantum Simulation: Trotter Steps",
+  "name": "Trotter simulation",
+  "line": "Product formulas for an Ising ring, with r⁻² and r⁻⁴ error scaling.",
+  "hue": "#d1495b",
+  "part": "information",
+  "partTitle": "Quantum Information and Computation",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M6 56 H58' opacity='.4'/><polyline points='6.0,14.0 6.9,14.1 7.8,14.4 8.6,15.0 9.5,15.7 10.4,16.7 11.3,17.8 12.2,19.1 13.1,20.6 13.9,22.1 14.8,23.9 15.7,25.7 16.6,27.6 17.5,29.5 18.3,31.5 19.2,33.5 20.1,35.4 21.0,37.4 21.9,39.2 22.7,41.0 23.6,42.6 24.5,44.2 25.4,45.6 26.3,46.8 27.2,47.8 28.0,48.7 28.9,49.3 29.8,49.7 30.7,50.0 31.6,50.0 32.4,49.8 33.3,49.3 34.2,48.7 35.1,47.8 36.0,46.8 36.8,45.6 37.7,44.2 38.6,42.7 39.5,41.0 40.4,39.3 41.3,37.4 42.1,35.5 43.0,33.5 43.9,31.6 44.8,29.6 45.7,27.6 46.5,25.7 47.4,23.9 48.3,22.2 49.2,20.6 50.1,19.1 50.9,17.8 51.8,16.7 52.7,15.7 53.6,15.0 54.5,14.4 55.4,14.1 56.2,14.0 57.1,14.1 58.0,14.4'/><rect x='6.0' y='12.0' width='4' height='4' fill='#d1495b' stroke='none'/><rect x='12.5' y='17.6' width='4' height='4' fill='#d1495b' stroke='none'/><rect x='19.0' y='31.0' width='4' height='4' fill='#d1495b' stroke='none'/><rect x='25.5' y='43.7' width='4' height='4' fill='#d1495b' stroke='none'/><rect x='32.0' y='47.9' width='4' height='4' fill='#d1495b' stroke='none'/><rect x='38.5' y='40.9' width='4' height='4' fill='#d1495b' stroke='none'/><rect x='45.0' y='27.1' width='4' height='4' fill='#d1495b' stroke='none'/><rect x='51.5' y='15.1' width='4' height='4' fill='#d1495b' stroke='none'/><rect x='58.0' y='12.4' width='4' height='4' fill='#d1495b' stroke='none'/></svg>",
+  "home": {
+   "title": "Quantum Simulation",
+   "url": "/information/quantum-simulation/"
+  },
+  "hosts": [
+   "/information/quantum-simulation/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=quantum-simulation#experiment"
+ },
+ {
+  "id": "amplitude_arrows_lab",
+  "title": "Amplitude Arrows",
+  "name": "Amplitude arrows",
+  "line": "Add two complex arrows and watch interference build and cancel.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 54 H58 M10 56 V8' opacity='.35'/><path d='M10 54 L28 30'/><polyline points='23.6,32.3 28.0,30.0 27.0,34.9'/><path d='M28 30 L50 22'/><polyline points='45.0,21.5 50.0,22.0 46.5,25.6'/><path d='M10 54 L50 22' stroke='#1f6fa8' stroke-width='2.2'/><polyline stroke='#1f6fa8' points='44.2,23.4 50.0,22.0 47.4,27.4'/></svg>",
+  "home": {
+   "title": "Complex Numbers",
+   "url": "/foundations/complex-numbers/"
+  },
+  "hosts": [
+   "/foundations/complex-numbers/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=complex-numbers#experiment"
+ },
+ {
+  "id": "basis_switcher_lab",
+  "title": "Basis Switcher",
+  "name": "Basis switcher",
+  "line": "One state seen from three bases: coordinates as shadows, squares as odds.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 32 H56 M32 56 V8' opacity='.4'/><path d='M15 49 L49 15 M15 15 L49 49' stroke-dasharray='3 3'/><path d='M32 32 L50 18' stroke='#1f6fa8' stroke-width='2.2'/><polyline stroke='#1f6fa8' points='44.1,19.3 50.0,18.0 47.3,23.4'/><path d='M50 18 L50 32' stroke='#1f6fa8' stroke-dasharray='2 2' opacity='.7'/></svg>",
+  "home": {
+   "title": "Vectors and Inner Products",
+   "url": "/foundations/vectors-and-inner-products/"
+  },
+  "hosts": [
+   "/foundations/vectors-and-inner-products/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=vectors-and-inner-products#experiment"
+ },
+ {
+  "id": "functions_as_vectors_lab",
+  "title": "Functions as Vectors",
+  "name": "Functions as vectors",
+  "line": "Build a wavefunction from sine waves and watch sums become integrals.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='8' y='12' width='48' height='40' rx='2'/><polyline points='8.0,44.0 8.8,43.1 9.6,42.2 10.4,41.4 11.3,40.5 12.1,39.6 12.9,38.7 13.7,37.8 14.5,36.9 15.3,36.1 16.1,35.2 16.9,34.3 17.8,33.4 18.6,32.5 19.4,31.7 20.2,30.8 21.0,29.9 21.8,29.0 22.6,28.1 23.5,27.3 24.3,26.4 25.1,25.5 25.9,24.6 26.7,23.7 27.5,22.8 28.3,22.0 29.2,21.1 30.0,20.2 30.8,19.3 31.6,18.4 32.4,18.4 33.2,19.3 34.0,20.2 34.8,21.1 35.7,22.0 36.5,22.8 37.3,23.7 38.1,24.6 38.9,25.5 39.7,26.4 40.5,27.3 41.4,28.1 42.2,29.0 43.0,29.9 43.8,30.8 44.6,31.7 45.4,32.5 46.2,33.4 47.1,34.3 47.9,35.2 48.7,36.1 49.5,36.9 50.3,37.8 51.1,38.7 51.9,39.6 52.7,40.5 53.6,41.4 54.4,42.2 55.2,43.1 56.0,44.0' opacity='.4'/><polyline stroke='#1f6fa8' points='8.0,44.0 8.8,43.3 9.6,42.5 10.4,41.7 11.3,40.9 12.1,40.1 12.9,39.3 13.7,38.4 14.5,37.5 15.3,36.6 16.1,35.6 16.9,34.7 17.8,33.6 18.6,32.6 19.4,31.5 20.2,30.5 21.0,29.4 21.8,28.4 22.6,27.4 23.5,26.4 24.3,25.4 25.1,24.6 25.9,23.7 26.7,23.0 27.5,22.3 28.3,21.8 29.2,21.3 30.0,21.0 30.8,20.7 31.6,20.6 32.4,20.6 33.2,20.7 34.0,21.0 34.8,21.3 35.7,21.8 36.5,22.3 37.3,23.0 38.1,23.7 38.9,24.6 39.7,25.4 40.5,26.4 41.4,27.4 42.2,28.4 43.0,29.4 43.8,30.5 44.6,31.5 45.4,32.6 46.2,33.6 47.1,34.7 47.9,35.6 48.7,36.6 49.5,37.5 50.3,38.4 51.1,39.3 51.9,40.1 52.7,40.9 53.6,41.7 54.4,42.5 55.2,43.3 56.0,44.0'/></svg>",
+  "home": {
+   "title": "Hilbert Space",
+   "url": "/foundations/hilbert-space/"
+  },
+  "hosts": [
+   "/foundations/hilbert-space/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=hilbert-space#experiment"
+ },
+ {
+  "id": "matrix_machine_lab",
+  "title": "Matrix Machine",
+  "name": "Matrix machine",
+  "line": "Bend the plane with a 2×2 matrix and see why the order of operators matters.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='32' cy='32' r='14' stroke-dasharray='3 3' opacity='.6'/><ellipse cx='32' cy='32' rx='24' ry='9' transform='rotate(-30 32 32)' stroke='#1f6fa8' stroke-width='2'/><path d='M32 32 L50 22'/><polyline points='45.0,22.3 50.0,22.0 47.1,26.1'/></svg>",
+  "home": {
+   "title": "Operators and Matrices",
+   "url": "/foundations/operators-and-matrices/"
+  },
+  "hosts": [
+   "/foundations/operators-and-matrices/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=operators-and-matrices#experiment"
+ },
+ {
+  "id": "eigen_explorer_lab",
+  "title": "Eigen-Explorer",
+  "name": "Eigen-explorer",
+  "line": "Find the directions a matrix only stretches, and the equation behind them.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M32 32 L54.0 32.0' opacity='.35'/><path d='M32 32 L51.1 21.0' opacity='.35'/><path d='M32 32 L43.0 12.9' opacity='.35'/><path d='M32 32 L32.0 10.0' opacity='.35'/><path d='M32 32 L21.0 12.9' opacity='.35'/><path d='M32 32 L12.9 21.0' opacity='.35'/><path d='M32 32 L10.0 32.0' opacity='.35'/><path d='M32 32 L12.9 43.0' opacity='.35'/><path d='M32 32 L21.0 51.1' opacity='.35'/><path d='M32 32 L32.0 54.0' opacity='.35'/><path d='M32 32 L43.0 51.1' opacity='.35'/><path d='M32 32 L51.1 43.0' opacity='.35'/><path d='M10 54 L54 10' stroke='#1f6fa8' stroke-width='2.4'/><path d='M10 10 L54 54' stroke='#1f6fa8' stroke-width='1.4' opacity='.6'/></svg>",
+  "home": {
+   "title": "Eigenvalues and Special Operators",
+   "url": "/foundations/eigenvalues-and-special-operators/"
+  },
+  "hosts": [
+   "/foundations/eigenvalues-and-special-operators/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=eigenvalues-and-special-operators#experiment"
+ },
+ {
+  "id": "entanglement_builder_lab",
+  "title": "Entanglement Builder",
+  "name": "Entanglement builder",
+  "line": "Gate two qubits into a Bell pair, test ad − bc, then measure one.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M6 22 H58 M6 44 H58'/><rect x='12' y='14' width='14' height='16' rx='2' fill='#fff'/><text x='19' y='26' font-size='10' text-anchor='middle' fill='#1b1f24' stroke='none' font-family='serif'>H</text><circle cx='40' cy='22' r='3' fill='#1f6fa8' stroke='#1f6fa8'/><path d='M40 22 V50' stroke='#1f6fa8'/><circle cx='40' cy='44' r='6' stroke='#1f6fa8'/></svg>",
+  "home": {
+   "title": "Tensor Products",
+   "url": "/foundations/tensor-products/"
+  },
+  "hosts": [
+   "/foundations/tensor-products/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=tensor-products#experiment"
+ },
+ {
+  "id": "hidden_variable_sandbox",
+  "title": "Hidden-Variable Sandbox",
+  "name": "Hidden-variable sandbox",
+  "line": "Write your own answer sheets and hit the 75% ceiling every time.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='20' width='22' height='16' rx='2'/><path d='M6 20 L17 29 L28 20'/><rect x='36' y='20' width='22' height='16' rx='2'/><path d='M36 20 L47 29 L58 20'/><path d='M17 44 Q32 58 47 44' stroke='#1f6fa8' stroke-dasharray='3 3'/><circle cx='17.0' cy='44.0' r='3' fill='#1f6fa8' stroke='#1f6fa8'/><circle cx='47.0' cy='44.0' r='3' fill='#1f6fa8' stroke='#1f6fa8'/></svg>",
+  "home": {
+   "title": "Probability Basics",
+   "url": "/foundations/probability-basics/"
+  },
+  "hosts": [
+   "/foundations/probability-basics/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=probability-basics#experiment"
+ },
+ {
+  "id": "stern_gerlach_lab",
+  "title": "Stern–Gerlach Sequencer",
+  "name": "Stern–Gerlach magnets",
+  "line": "Chain up to three magnets at any angle and watch atoms forget their spin.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M18 10 H38 V22 L28 27 L18 22 Z' fill='#1b1f24'/><rect x='18' y='38' width='20' height='12' rx='2'/><path d='M4 32 H18' stroke='#1f6fa8' stroke-width='2.4'/><path d='M38 32 C46 32 46 20 58 18' stroke='#1f6fa8' stroke-width='2'/><path d='M38 32 C46 32 46 44 58 46' stroke='#1f6fa8' stroke-width='2'/></svg>",
+  "home": {
+   "title": "Formalism",
+   "url": "/foundations/formalism/"
+  },
+  "hosts": [
+   "/foundations/formalism/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=formalism#experiment"
+ },
+ {
+  "id": "incompatibility_lab",
+  "title": "Noisy Spins and Their Parent",
+  "name": "Noisy spins",
+  "line": "Blur spin-Z and spin-X until one device can do both: exactly where CHSH dies.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='32' cy='32' r='22'/><rect x='18' y='18' width='28' height='28' stroke='#1f6fa8' stroke-dasharray='3 3'/><circle cx='18.0' cy='18.0' r='3' fill='#1f6fa8' stroke='#1f6fa8'/><circle cx='18.0' cy='46.0' r='3' fill='#1f6fa8' stroke='#1f6fa8'/><circle cx='46.0' cy='18.0' r='3' fill='#1f6fa8' stroke='#1f6fa8'/><circle cx='46.0' cy='46.0' r='3' fill='#1f6fa8' stroke='#1f6fa8'/></svg>",
+  "home": {
+   "title": "Measurement Incompatibility",
+   "url": "/foundations/measurement-incompatibility/"
+  },
+  "hosts": [
+   "/foundations/measurement-incompatibility/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=measurement-incompatibility#experiment"
+ },
+ {
+  "id": "hidden_arrow_lab",
+  "title": "Hidden Arrows",
+  "name": "Hidden arrows",
+  "line": "A hidden-variable qubit model with fixed answers and exact Born statistics.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='32' cy='34' r='22'/><ellipse cx='32' cy='34' rx='22' ry='7' opacity='.4'/><path d='M10 34 A22 22 0 0 1 54 34' fill='#1f6fa8' fill-opacity='.15' stroke='none'/><path d='M32 34 L44 16' stroke='#1f6fa8' stroke-width='2.2'/><polyline stroke='#1f6fa8' points='38.8,19.0 44.0,16.0 43.1,21.9'/></svg>",
+  "home": {
+   "title": "Ontological Models",
+   "url": "/foundations/ontological-models/"
+  },
+  "hosts": [
+   "/foundations/ontological-models/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=ontological-models#experiment"
+ },
+ {
+  "id": "ghz_game",
+  "title": "The GHZ Game",
+  "name": "The GHZ game",
+  "line": "Three players who never lose with a GHZ state, and lose a quarter of the time without.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M32 12 L12 48 L52 48 Z' opacity='.4'/><circle cx='32.0' cy='12.0' r='4' fill='#1f6fa8' stroke='#1f6fa8'/><circle cx='12.0' cy='48.0' r='4' fill='#1f6fa8' stroke='#1f6fa8'/><circle cx='52.0' cy='48.0' r='4' fill='#1f6fa8' stroke='#1f6fa8'/><circle cx='32' cy='36' r='5' fill='#1f6fa8' stroke='#1f6fa8'/></svg>",
+  "home": {
+   "title": "Steering and Multipartite Nonlocality",
+   "url": "/foundations/steering-and-multipartite-nonlocality/"
+  },
+  "hosts": [
+   "/foundations/steering-and-multipartite-nonlocality/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=steering-and-multipartite-nonlocality#experiment"
+ },
+ {
+  "id": "loophole_lab",
+  "title": "Cheat a Bell Test",
+  "name": "Cheat a Bell test",
+  "line": "Fake a violation with lost particles or slow stations, then close the loopholes.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='8' y='20' width='18' height='24' rx='3'/><rect x='38' y='20' width='18' height='24' rx='3'/><path d='M26 32 H38' stroke-dasharray='2 3'/><circle cx='17.0' cy='14.0' r='2.5' fill='#1f6fa8' stroke='#1f6fa8'/><circle cx='47' cy='14' r='2.5' fill='none' stroke='#1f6fa8'/><path d='M42 50 L52 58 M52 50 L42 58' stroke='#1f6fa8' stroke-width='2'/></svg>",
+  "home": {
+   "title": "Bell Experiments and Loopholes",
+   "url": "/foundations/bell-experiments-and-loopholes/"
+  },
+  "hosts": [
+   "/foundations/bell-experiments-and-loopholes/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=bell-experiments-and-loopholes#experiment"
+ },
+ {
+  "id": "one_bit_lab",
+  "title": "One Bit Is Enough",
+  "name": "One bit is enough",
+  "line": "Shared random arrows plus a single bit reproduce the singlet's cosine exactly.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='20' width='18' height='24' rx='3'/><rect x='40' y='20' width='18' height='24' rx='3'/><path d='M24 32 H40' stroke='#1f6fa8' stroke-width='2.2'/><polyline stroke='#1f6fa8' points='34.6,29.4 40.0,32.0 34.6,34.6'/><text x='32' y='26' font-size='9' text-anchor='middle' fill='#1b1f24' stroke='none' font-family='monospace'>1</text></svg>",
+  "home": {
+   "title": "Relaxing Bell’s Assumptions",
+   "url": "/foundations/relaxing-bell-s-assumptions/"
+  },
+  "hosts": [
+   "/foundations/relaxing-bell-s-assumptions/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=relaxing-bell-s-assumptions#experiment"
+ },
+ {
+  "id": "bohm_lab",
+  "title": "Bohmian Trajectories",
+  "name": "Bohmian trajectories",
+  "line": "Particles with real paths through a double slit, and the GRW collapse clock.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M6 22 C26 22 34 10.0 58 8.0' opacity='.55'/><path d='M6 26 C26 26 34 18.8 58 17.6' opacity='.55'/><path d='M6 30 C26 30 34 27.6 58 27.2' stroke='#1f6fa8'/><path d='M6 34 C26 34 34 36.4 58 36.8' stroke='#1f6fa8'/><path d='M6 38 C26 38 34 45.2 58 46.4' opacity='.55'/><path d='M6 42 C26 42 34 54.0 58 56.0' opacity='.55'/><path d='M14 8 V22 M14 42 V56' stroke-width='2.4'/></svg>",
+  "home": {
+   "title": "Interpretations",
+   "url": "/foundations/interpretations/"
+  },
+  "hosts": [
+   "/foundations/interpretations/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=interpretations#experiment"
+ },
+ {
+  "id": "kcbs_lab",
+  "title": "KCBS and the 18-Vector Puzzle",
+  "name": "KCBS and 18 vectors",
+  "line": "Beat the pentagram bound with a qutrit, then fail to colour 18 vectors.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><polygon points='32.0,12.0 44.9,51.8 11.1,27.2 52.9,27.2 19.1,51.8' stroke='#1f6fa8'/><circle cx='32.0' cy='12.0' r='3' fill='#1f6fa8' stroke='#1f6fa8'/><circle cx='52.9' cy='27.2' r='3' fill='#1f6fa8' stroke='#1f6fa8'/><circle cx='44.9' cy='51.8' r='3' fill='#1f6fa8' stroke='#1f6fa8'/><circle cx='19.1' cy='51.8' r='3' fill='#1f6fa8' stroke='#1f6fa8'/><circle cx='11.1' cy='27.2' r='3' fill='#1f6fa8' stroke='#1f6fa8'/></svg>",
+  "home": {
+   "title": "Quantum Contextuality",
+   "url": "/foundations/quantum-contextuality/"
+  },
+  "hosts": [
+   "/foundations/quantum-contextuality/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=quantum-contextuality#experiment"
+ },
+ {
+  "id": "usd_lab",
+  "title": "Unambiguous Discrimination",
+  "name": "Unambiguous discrimination",
+  "line": "Tell two overlapping states apart without ever being wrong.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M14 50 L48 14' stroke='#1f6fa8' stroke-width='2'/><path d='M14 50 L54 44' stroke-width='2'/><path d='M28 46 A16 16 0 0 0 24 38' opacity='.6'/><text x='48' y='34' font-size='11' fill='#1b1f24' stroke='none' font-family='serif'>?</text></svg>",
+  "home": {
+   "title": "Generalised Measurements",
+   "url": "/foundations/generalised-measurements/"
+  },
+  "hosts": [
+   "/foundations/generalised-measurements/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=generalised-measurements#experiment"
+ },
+ {
+  "id": "pbr_lab",
+  "title": "The PBR Argument",
+  "name": "The PBR argument",
+  "line": "Four product states and one entangled measurement that forbids overlapping realities.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='10' width='44' height='44' rx='3'/><path d='M32 10 V54 M10 32 H54' opacity='.5'/><path d='M16 16 L26 26 M26 16 L16 26' stroke='#1f6fa8' stroke-width='1.8'/><path d='M38 38 L48 48 M48 38 L38 48' stroke='#1f6fa8' stroke-width='1.8'/></svg>",
+  "home": {
+   "title": "ψ-Ontology",
+   "url": "/foundations/psi-ontology/"
+  },
+  "hosts": [
+   "/foundations/psi-ontology/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=psi-ontology#experiment"
+ },
+ {
+  "id": "wigner_friend_lab",
+  "title": "Wigner's Friend",
+  "name": "Wigner's friend",
+  "line": "Two descriptions of one sealed lab, and how decoherence hides their disagreement.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='18' cy='32' r='10'/><circle cx='46' cy='32' r='10'/><path d='M27 22 V42' stroke='#1f6fa8' opacity='0.9'/><path d='M30 22 V42' stroke='#1f6fa8' opacity='0.35'/><path d='M33 22 V42' stroke='#1f6fa8' opacity='0.9'/><path d='M36 22 V42' stroke='#1f6fa8' opacity='0.35'/></svg>",
+  "home": {
+   "title": "Measurement Problem",
+   "url": "/foundations/measurement-problem/"
+  },
+  "hosts": [
+   "/foundations/measurement-problem/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=measurement-problem#experiment"
+ },
+ {
+  "id": "recipe_mixer_lab",
+  "title": "Recipe Mixer",
+  "name": "Recipe mixer",
+  "line": "Mix pure states two different ways and land on one density matrix.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='32' cy='32' r='22'/><circle cx='32.0' cy='10.0' r='2.8' fill='#1f6fa8' stroke='#1f6fa8'/><circle cx='12.9' cy='43.0' r='2.8' fill='#1f6fa8' stroke='#1f6fa8'/><circle cx='51.1' cy='43.0' r='2.8' fill='#1f6fa8' stroke='#1f6fa8'/><circle cx='32' cy='32' r='4' fill='#1f6fa8' stroke='#1f6fa8'/></svg>",
+  "home": {
+   "title": "Density Matrices and the Bloch Ball",
+   "url": "/foundations/density-matrices-and-the-bloch-ball/"
+  },
+  "hosts": [
+   "/foundations/density-matrices-and-the-bloch-ball/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=density-matrices-and-the-bloch-ball#experiment"
+ },
+ {
+  "id": "randomness_meter_lab",
+  "title": "Certified-Randomness Meter",
+  "name": "Certified randomness",
+  "line": "Turn an observed CHSH value into guaranteed random bits and secret key.",
+  "hue": "#d1495b",
+  "part": "information",
+  "partTitle": "Quantum Information and Computation",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='16' width='30' height='30' rx='4' fill='#1b1f24'/><circle cx='18' cy='24' r='2.2' fill='#fff' stroke='none'/><circle cx='25' cy='31' r='2.2' fill='#fff' stroke='none'/><circle cx='32' cy='38' r='2.2' fill='#fff' stroke='none'/><path d='M40 31 H56' stroke='#d1495b' stroke-width='2'/><text x='52' y='26' font-size='8' fill='#1b1f24' stroke='none' font-family='monospace'>01</text></svg>",
+  "home": {
+   "title": "Device-Independent Quantum Information",
+   "url": "/information/device-independent-quantum-information/"
+  },
+  "hosts": [
+   "/information/device-independent-quantum-information/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=device-independent-quantum-information#experiment"
+ },
+ {
+  "id": "phase_space_lab",
+  "title": "Phase Space and Least Action",
+  "name": "Phase space and least action",
+  "line": "Liouville's flow of a cloud of points, and the action of every bent path.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M6 32 H58 M32 6 V58' opacity='.3'/><ellipse cx='32' cy='32' rx='24' ry='15'/><ellipse cx='32' cy='32' rx='13' ry='8' opacity='.5'/><path d='M40 13 C50 14 56 22 55 30 C52 26 46 22 38 21 Z' fill='#2a8f66' fill-opacity='.35' stroke='#2a8f66'/></svg>",
+  "home": {
+   "title": "Classical Mechanics Toolkit",
+   "url": "/mechanics/classical-mechanics-toolkit/"
+  },
+  "hosts": [
+   "/mechanics/classical-mechanics-toolkit/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=classical-mechanics-toolkit#experiment"
+ },
+ {
+  "id": "wavepacket_sandbox_lab",
+  "title": "Wave-Packet Sandbox",
+  "name": "Wave-packet sandbox",
+  "line": "Fire a packet at barriers, steps and traps, and watch it split and tunnel.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='29' y='12' width='6' height='42' fill='#f1eee6'/><path d='M4 54 H60' opacity='.4'/><polyline stroke='#2a8f66' points='4.0,43.7 4.5,43.7 5.0,43.6 5.5,43.7 6.0,43.8 6.6,43.7 7.1,43.2 7.6,42.4 8.1,41.6 8.6,41.2 9.1,41.7 9.6,42.6 10.1,42.9 10.6,41.9 11.1,39.4 11.7,36.4 12.2,34.7 12.7,35.5 13.2,38.2 13.7,40.9 14.2,41.3 14.7,38.5 15.2,34.0 15.7,30.5 16.2,30.4 16.8,33.8 17.3,38.3 17.8,41.2 18.3,40.9 18.8,38.3 19.3,35.5 19.8,34.7 20.3,36.3 20.8,39.3 21.3,41.8 21.9,42.9 22.4,42.6 22.9,41.7 23.4,41.3 23.9,41.5 24.4,42.3 24.9,43.2 25.4,43.7 25.9,43.8 26.4,43.7 27.0,43.7 27.5,43.7 28.0,43.7 28.5,43.9 29.0,43.9'/><polyline stroke='#2a8f66' opacity='.7' points='35.0,44.0 35.5,43.9 36.0,43.9 36.5,43.8 37.0,43.8 37.6,43.9 38.1,43.9 38.6,43.8 39.1,43.5 39.6,43.0 40.1,42.6 40.6,42.4 41.1,42.7 41.6,43.2 42.1,43.4 42.7,42.8 43.2,41.3 43.7,39.6 44.2,38.7 44.7,39.2 45.2,40.7 45.7,42.3 46.2,42.4 46.7,40.8 47.2,38.2 47.8,36.3 48.3,36.3 48.8,38.3 49.3,40.8 49.8,42.4 50.3,42.2 50.8,40.7 51.3,39.1 51.8,38.7 52.3,39.7 52.9,41.4 53.4,42.8 53.9,43.4 54.4,43.2 54.9,42.7 55.4,42.4 55.9,42.6 56.4,43.1 56.9,43.5 57.4,43.8 58.0,43.9 58.5,43.8 59.0,43.8 59.5,43.8 60.0,43.9'/></svg>",
+  "home": {
+   "title": "Quantum States and the Schrödinger Equation",
+   "url": "/mechanics/quantum-states-and-schrodinger-equation/"
+  },
+  "hosts": [
+   "/mechanics/quantum-states-and-schrodinger-equation/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=quantum-states-and-schrodinger-equation#experiment"
+ },
+ {
+  "id": "shooting_lab",
+  "title": "Shooting for Eigenvalues",
+  "name": "Shooting for eigenvalues",
+  "line": "Integrate at a trial energy and watch the tail blow up unless the level is allowed.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M6 10 Q32 90 58 10' opacity='.45'/><path d='M6 40 H58' stroke-dasharray='2 3' opacity='.6'/><polyline stroke='#2a8f66' points='14.0,40.0 14.7,38.7 15.4,37.5 16.1,36.3 16.8,35.1 17.6,34.1 18.3,33.2 19.0,32.4 19.7,31.8 20.4,31.4 21.1,31.1 21.8,31.0 22.5,31.1 23.3,31.4 24.0,31.8 24.7,32.4 25.4,33.2 26.1,34.1 26.8,35.1 27.5,36.2 28.2,37.4 28.9,38.6 29.7,39.9 30.4,41.2 31.1,42.4 31.8,43.7 32.5,44.8 33.2,45.8 33.9,46.7 34.6,47.5 35.4,48.1 36.1,48.6 36.8,48.9 37.5,49.0 38.2,48.9 38.9,48.7 39.6,48.2 40.3,47.6 41.1,46.9 41.8,46.0 42.5,45.0 43.2,43.9 43.9,42.7 44.6,41.4 45.3,40.2 46.0,38.9 46.7,37.4 47.5,35.3 48.2,32.6 48.9,29.0 49.6,24.7 50.3,19.7 51.0,14.1 51.7,8.1 52.4,2.0 53.2,-3.9 53.9,-9.3 54.6,-13.8 55.3,-17.1 56.0,-18.7'/></svg>",
+  "home": {
+   "title": "One-Dimensional Problems",
+   "url": "/mechanics/one-dimensional-problems/"
+  },
+  "hosts": [
+   "/mechanics/one-dimensional-problems/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=one-dimensional-problems#experiment"
+ },
+ {
+  "id": "oscillator_phase_space_lab",
+  "title": "Oscillator Phase Space",
+  "name": "Oscillator phase space",
+  "line": "Wigner portraits of number, coherent, squeezed and cat states.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='18' cy='32' r='10'/><circle cx='46' cy='32' r='10'/><path d='M27 22 V42' stroke='#2a8f66' opacity='0.9'/><path d='M30 22 V42' stroke='#2a8f66' opacity='0.35'/><path d='M33 22 V42' stroke='#2a8f66' opacity='0.9'/><path d='M36 22 V42' stroke='#2a8f66' opacity='0.35'/></svg>",
+  "home": {
+   "title": "The Harmonic Oscillator",
+   "url": "/mechanics/the-harmonic-oscillator/"
+  },
+  "hosts": [
+   "/mechanics/the-harmonic-oscillator/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=the-harmonic-oscillator#experiment"
+ },
+ {
+  "id": "ehrenfest_lab",
+  "title": "Ehrenfest and the Classical Limit",
+  "name": "Ehrenfest drift",
+  "line": "A packet and a particle start together: shrink ħ and see how long they agree.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><polyline points='6.0,32.0 6.9,29.7 7.8,27.5 8.6,25.4 9.5,23.3 10.4,21.4 11.3,19.7 12.2,18.1 13.1,16.8 13.9,15.7 14.8,14.9 15.7,14.3 16.6,14.0 17.5,14.0 18.3,14.3 19.2,14.9 20.1,15.7 21.0,16.8 21.9,18.2 22.7,19.7 23.6,21.5 24.5,23.4 25.4,25.5 26.3,27.6 27.2,29.8 28.0,32.1 28.9,34.4 29.8,36.6 30.7,38.7 31.6,40.8 32.4,42.7 33.3,44.4 34.2,46.0 35.1,47.3 36.0,48.3 36.8,49.2 37.7,49.7 38.6,50.0 39.5,50.0 40.4,49.6 41.3,49.1 42.1,48.2 43.0,47.1 43.9,45.7 44.8,44.2 45.7,42.4 46.5,40.5 47.4,38.4 48.3,36.3 49.2,34.0 50.1,31.8 50.9,29.5 51.8,27.3 52.7,25.2 53.6,23.1 54.5,21.2 55.4,19.5 56.2,18.0 57.1,16.7 58.0,15.6'/><polyline stroke='#2a8f66' stroke-dasharray='2 3' points='6.0,32.0 6.9,29.7 7.8,27.5 8.6,25.5 9.5,23.6 10.4,21.9 11.3,20.4 12.2,19.1 13.1,18.1 13.9,17.3 14.8,16.7 15.7,16.4 16.6,16.3 17.5,16.5 18.3,16.9 19.2,17.5 20.1,18.3 21.0,19.3 21.9,20.5 22.7,21.8 23.6,23.1 24.5,24.6 25.4,26.2 26.3,27.7 27.2,29.3 28.0,30.8 28.9,32.3 29.8,33.7 30.7,35.0 31.6,36.3 32.4,37.4 33.3,38.3 34.2,39.1 35.1,39.7 36.0,40.2 36.8,40.5 37.7,40.6 38.6,40.6 39.5,40.3 40.4,40.0 41.3,39.4 42.1,38.8 43.0,38.0 43.9,37.1 44.8,36.1 45.7,35.1 46.5,34.0 47.4,32.8 48.3,31.7 49.2,30.5 50.1,29.4 50.9,28.2 51.8,27.2 52.7,26.2 53.6,25.2 54.5,24.4 55.4,23.7 56.2,23.0 57.1,22.5 58.0,22.1'/><polyline stroke='#2a8f66' opacity='.35' points='6.0,32.0 6.9,29.8 7.8,27.7 8.6,25.8 9.5,24.0 10.4,22.4 11.3,21.0 12.2,19.8 13.1,18.9 13.9,18.2 14.8,17.7 15.7,17.5 16.6,17.5 17.5,17.8 18.3,18.3 19.2,19.0 20.1,20.0 21.0,21.1 21.9,22.3 22.7,23.7 23.6,25.2 24.5,26.8 25.4,28.4 26.3,30.0 27.2,31.7 28.0,33.3 28.9,34.9 29.8,36.5 30.7,37.9 31.6,39.2 32.4,40.4 33.3,41.5 34.2,42.4 35.1,43.1 36.0,43.7 36.8,44.0 37.7,44.3 38.6,44.3 39.5,44.2 40.4,43.9 41.3,43.5 42.1,43.0 43.0,42.3 43.9,41.5 44.8,40.6 45.7,39.7 46.5,38.7 47.4,37.6 48.3,36.6 49.2,35.5 50.1,34.4 50.9,33.4 51.8,32.5 52.7,31.6 53.6,30.7 54.5,30.0 55.4,29.4 56.2,28.8 57.1,28.4 58.0,28.1'/></svg>",
+  "home": {
+   "title": "Uncertainty and the Classical Limit",
+   "url": "/mechanics/uncertainty-and-the-classical-limit/"
+  },
+  "hosts": [
+   "/mechanics/uncertainty-and-the-classical-limit/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=uncertainty-and-the-classical-limit#experiment"
+ },
+ {
+  "id": "sum_over_paths_lab",
+  "title": "Sum Over Paths",
+  "name": "Sum over paths",
+  "line": "Every path an arrow: the Cornu spiral, and two slits built from paths.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='8.0' cy='50.0' r='3' fill='#2a8f66' stroke='#2a8f66'/><circle cx='56.0' cy='14.0' r='3' fill='#2a8f66' stroke='#2a8f66'/><path d='M8 50 Q14 8 56 14' opacity='.35'/><path d='M8 50 Q20 20 56 14' opacity='.35'/><path d='M8 50 Q32 44 56 14' opacity='.35'/><path d='M8 50 Q38 56 56 14' opacity='.35'/><path d='M8 50 Q26 32 56 14' stroke='#2a8f66' stroke-width='2.2'/></svg>",
+  "home": {
+   "title": "Path Integrals",
+   "url": "/mechanics/path-integrals/"
+  },
+  "hosts": [
+   "/mechanics/path-integrals/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=path-integrals#experiment"
+ },
+ {
+  "id": "symmetry_lab",
+  "title": "Symmetry and Degeneracy",
+  "name": "Symmetry and degeneracy",
+  "line": "Squash a square box or thread flux through a ring and watch levels split.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='14' y='14' width='36' height='36' rx='2'/><path d='M32 14 V50 M14 32 H50' stroke='#2a8f66' stroke-dasharray='3 2'/><path d='M54 20 A26 26 0 0 1 44 56' opacity='.6'/><path d='M40 54 L44 56 L45 51' opacity='.6'/></svg>",
+  "home": {
+   "title": "Symmetries and Conservation Laws",
+   "url": "/mechanics/symmetries-and-conservation-laws/"
+  },
+  "hosts": [
+   "/mechanics/symmetries-and-conservation-laws/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=symmetries-and-conservation-laws#experiment"
+ },
+ {
+  "id": "zeeman_ab_lab",
+  "title": "Zeeman and Aharonov–Bohm",
+  "name": "Zeeman and Aharonov–Bohm",
+  "line": "Hydrogen 2p from Zeeman to Paschen–Back, and fringes moved by a hidden flux.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M6 32 H22'/><path d='M22 32 L58 14' stroke='#2a8f66' opacity='1'/><path d='M22 32 L58 22' stroke='#1b1f24' opacity='0.5'/><path d='M22 32 L58 26' stroke='#1b1f24' opacity='1'/><path d='M22 32 L58 38' stroke='#1b1f24' opacity='1'/><path d='M22 32 L58 42' stroke='#1b1f24' opacity='0.5'/><path d='M22 32 L58 50' stroke='#2a8f66' opacity='1'/></svg>",
+  "home": {
+   "title": "Charged Particles and Spin in Fields",
+   "url": "/mechanics/charged-particles-and-spin-in-fields/"
+  },
+  "hosts": [
+   "/mechanics/charged-particles-and-spin-in-fields/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=charged-particles-and-spin-in-fields#experiment"
+ },
+ {
+  "id": "periodic_table_lab",
+  "title": "Periodic Table Builder",
+  "name": "Periodic table",
+  "line": "Fill shells electron by electron: aufbau, Hund's rules and the ground term.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='6.0' y='12' width='7' height='7' rx='1' opacity='.55'/><rect x='49.0' y='12' width='7' height='7' rx='1' opacity='.55'/><rect x='6.0' y='21' width='7' height='7' rx='1' opacity='.55'/><rect x='14.6' y='21' width='7' height='7' rx='1' opacity='.55'/><rect x='23.2' y='21' width='7' height='7' rx='1' opacity='.55'/><rect x='31.8' y='21' width='7' height='7' rx='1' opacity='.55'/><rect x='40.4' y='21' width='7' height='7' rx='1' opacity='.55'/><rect x='49.0' y='21' width='7' height='7' rx='1' opacity='.55'/><rect x='6.0' y='30' width='7' height='7' rx='1' opacity='.55'/><rect x='14.6' y='30' width='7' height='7' rx='1' opacity='.55'/><rect x='23.2' y='30' width='7' height='7' rx='1' opacity='.55'/><rect x='31.8' y='30' width='7' height='7' rx='1' opacity='.55'/><rect x='49.0' y='30' width='7' height='7' rx='1' opacity='.55'/><rect x='6.0' y='39' width='7' height='7' rx='1' opacity='.55'/><rect x='14.6' y='39' width='7' height='7' rx='1' opacity='.55'/><rect x='23.2' y='39' width='7' height='7' rx='1' opacity='.55'/><rect x='31.8' y='39' width='7' height='7' rx='1' opacity='.55'/><rect x='40.4' y='39' width='7' height='7' rx='1' opacity='.55'/><rect x='49.0' y='39' width='7' height='7' rx='1' opacity='.55'/><rect x='6.0' y='48' width='7' height='7' rx='1' opacity='.55'/><rect x='14.6' y='48' width='7' height='7' rx='1' opacity='.55'/><rect x='23.2' y='48' width='7' height='7' rx='1' opacity='.55'/><rect x='31.8' y='48' width='7' height='7' rx='1' opacity='.55'/><rect x='40.4' y='48' width='7' height='7' rx='1' opacity='.55'/><rect x='49.0' y='48' width='7' height='7' rx='1' opacity='.55'/><rect x='40.4' y='30' width='7' height='7' rx='1' fill='#2a8f66' stroke='#2a8f66'/></svg>",
+  "home": {
+   "title": "Atoms and Solids",
+   "url": "/mechanics/atoms-and-solids/"
+  },
+  "hosts": [
+   "/mechanics/atoms-and-solids/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=atoms-and-solids#experiment"
+ },
+ {
+  "id": "trial_function_lab",
+  "title": "Trial-Function Tuner",
+  "name": "Trial-function tuner",
+  "line": "Turn a knob on a guessed wavefunction and never beat the true energy.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 56 V8 M8 56 H58' opacity='.4'/><path d='M8 44 H58' stroke-dasharray='3 3' stroke='#c0392b' opacity='.7'/><polyline stroke='#2a8f66' points='10.0,36.0 10.8,34.6 11.6,33.2 12.4,31.9 13.3,30.6 14.1,29.4 14.9,28.3 15.7,27.2 16.5,26.2 17.3,25.2 18.1,24.3 18.9,23.5 19.8,22.7 20.6,22.0 21.4,21.3 22.2,20.7 23.0,20.2 23.8,19.7 24.6,19.3 25.5,18.9 26.3,18.6 27.1,18.4 27.9,18.2 28.7,18.1 29.5,18.0 30.3,18.0 31.2,18.1 32.0,18.2 32.8,18.3 33.6,18.6 34.4,18.9 35.2,19.2 36.0,19.6 36.8,20.1 37.7,20.6 38.5,21.2 39.3,21.9 40.1,22.6 40.9,23.4 41.7,24.2 42.5,25.1 43.4,26.0 44.2,27.0 45.0,28.1 45.8,29.2 46.6,30.4 47.4,31.7 48.2,33.0 49.1,34.3 49.9,35.8 50.7,37.2 51.5,38.8 52.3,40.4 53.1,42.1 53.9,43.8 54.7,45.6 55.6,47.4 56.4,49.3 57.2,51.3 58.0,53.3'/><circle cx='30.0' cy='18.0' r='3' fill='#2a8f66' stroke='#2a8f66'/></svg>",
+  "home": {
+   "title": "The Variational Principle",
+   "url": "/mechanics/the-variational-principle/"
+  },
+  "hosts": [
+   "/mechanics/the-variational-principle/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=the-variational-principle#experiment"
+ },
+ {
+  "id": "berry_lz_lab",
+  "title": "Berry Phase and Landau–Zener",
+  "name": "Berry phase and Landau–Zener",
+  "line": "A geometric phase from a loop, and the chance of jumping an avoided crossing.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='32' cy='34' r='22'/><ellipse cx='32' cy='22' rx='16' ry='5' stroke='#2a8f66' stroke-width='2'/><path d='M16 22 A16 5 0 0 1 48 22 L32 12 Z' fill='#2a8f66' fill-opacity='.25' stroke='none'/><path d='M32 34 L44 20' stroke='#2a8f66'/><circle cx='44.0' cy='20.0' r='2.4' fill='#2a8f66' stroke='#2a8f66'/></svg>",
+  "home": {
+   "title": "Adiabatic Theorem and Berry Phase",
+   "url": "/mechanics/adiabatic-theorem-and-berry-phase/"
+  },
+  "hosts": [
+   "/mechanics/adiabatic-theorem-and-berry-phase/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=adiabatic-theorem-and-berry-phase#experiment"
+ },
+ {
+  "id": "scattering_lab",
+  "title": "Phase Shifts and Resonances",
+  "name": "Phase shifts and resonances",
+  "line": "Partial waves off a spherical well: phase shifts, resonances, the wave itself.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='34' cy='32' r='10' opacity='0.8'/><circle cx='34' cy='32' r='17' opacity='0.55'/><circle cx='34' cy='32' r='24' opacity='0.3'/><circle cx='34' cy='32' r='5' fill='#2a8f66' stroke='#2a8f66'/><path d='M4 24 H18' opacity='.6'/><path d='M4 32 H18' opacity='.6'/><path d='M4 40 H18' opacity='.6'/></svg>",
+  "home": {
+   "title": "Scattering Theory",
+   "url": "/mechanics/scattering-theory/"
+  },
+  "hosts": [
+   "/mechanics/scattering-theory/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=scattering-theory#experiment"
+ },
+ {
+  "id": "dirac_lab",
+  "title": "Klein Paradox and Zitterbewegung",
+  "name": "Klein paradox and Zitterbewegung",
+  "line": "A Dirac electron through a huge step, and the trembling of a narrow packet.",
+  "hue": "#2a8f66",
+  "part": "mechanics",
+  "partTitle": "Quantum Mechanics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M6 26 H30 V12 H58' /><rect x='6' y='34' width='24' height='18' fill='#2a8f66' fill-opacity='.18' stroke='none'/><rect x='30' y='20' width='28' height='32' fill='#2a8f66' fill-opacity='.18' stroke='none'/><path d='M6 30 H58' stroke='#2a8f66' stroke-width='2'/></svg>",
+  "home": {
+   "title": "The Dirac Equation",
+   "url": "/mechanics/the-dirac-equation/"
+  },
+  "hosts": [
+   "/mechanics/the-dirac-equation/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=the-dirac-equation#experiment"
+ },
+ {
+  "id": "causality_lab",
+  "title": "Causality and Light Cones",
+  "name": "Causality and light cones",
+  "line": "A lone particle leaks outside its light cone; field commutators never do.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M32 34 L8 10 M32 34 L56 10 M32 34 L8 58 M32 34 L56 58' opacity='.6'/><path d='M32 34 L12 14 Q32 4 52 14 Z' fill='#7a4fb0' fill-opacity='.18' stroke='none'/><polyline stroke='#7a4fb0' points='14.0,34.0 14.7,34.0 15.5,34.0 16.2,34.0 16.9,33.9 17.7,33.9 18.4,33.7 19.1,33.6 19.9,33.6 20.6,33.7 21.3,33.4 22.1,32.8 22.8,31.9 23.6,31.4 24.3,31.7 25.0,32.1 25.8,31.5 26.5,29.2 27.2,26.6 28.0,25.9 28.7,27.5 29.4,29.5 30.2,29.0 30.9,25.7 31.6,22.5 32.4,22.5 33.1,25.7 33.8,29.0 34.6,29.5 35.3,27.5 36.0,25.9 36.8,26.6 37.5,29.2 38.2,31.5 39.0,32.1 39.7,31.7 40.4,31.4 41.2,31.9 41.9,32.8 42.7,33.4 43.4,33.7 44.1,33.6 44.9,33.6 45.6,33.7 46.3,33.9 47.1,33.9 47.8,34.0 48.5,34.0 49.3,34.0 50.0,34.0'/><circle cx='32.0' cy='34.0' r='2.4' fill='#7a4fb0' stroke='#7a4fb0'/></svg>",
+  "home": {
+   "title": "Why Quantum Fields",
+   "url": "/qft/why-quantum-fields/"
+  },
+  "hosts": [
+   "/qft/why-quantum-fields/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=why-quantum-fields#experiment"
+ },
+ {
+  "id": "chain_to_field_lab",
+  "title": "Chain to Field",
+  "name": "Chain to field",
+  "line": "Beads on springs become a field: waves, dispersion, a cutoff and a mass.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><polyline points='6.0,32.0 6.9,30.7 7.8,29.5 8.6,28.2 9.5,27.0 10.4,25.9 11.3,24.8 12.2,23.9 13.1,23.0 13.9,22.2 14.8,21.5 15.7,20.9 16.6,20.5 17.5,20.2 18.3,20.0 19.2,20.0 20.1,20.1 21.0,20.3 21.9,20.7 22.7,21.2 23.6,21.8 24.5,22.6 25.4,23.4 26.3,24.3 27.2,25.4 28.0,26.5 28.9,27.6 29.8,28.8 30.7,30.1 31.6,31.4 32.4,32.6 33.3,33.9 34.2,35.2 35.1,36.4 36.0,37.5 36.8,38.6 37.7,39.7 38.6,40.6 39.5,41.4 40.4,42.2 41.3,42.8 42.1,43.3 43.0,43.7 43.9,43.9 44.8,44.0 45.7,44.0 46.5,43.8 47.4,43.5 48.3,43.1 49.2,42.5 50.1,41.8 50.9,41.0 51.8,40.1 52.7,39.2 53.6,38.1 54.5,37.0 55.4,35.8 56.2,34.5 57.1,33.3 58.0,32.0' opacity='.35'/><circle cx='6.0' cy='32.0' r='2.6' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='12.5' cy='23.5' r='2.6' fill='#fff' stroke='#1b1f24'/><circle cx='19.0' cy='20.0' r='2.6' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='25.5' cy='23.5' r='2.6' fill='#fff' stroke='#1b1f24'/><circle cx='32.0' cy='32.0' r='2.6' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='38.5' cy='40.5' r='2.6' fill='#fff' stroke='#1b1f24'/><circle cx='45.0' cy='44.0' r='2.6' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='51.5' cy='40.5' r='2.6' fill='#fff' stroke='#1b1f24'/><circle cx='58.0' cy='32.0' r='2.6' fill='#7a4fb0' stroke='#7a4fb0'/></svg>",
+  "home": {
+   "title": "Classical Fields",
+   "url": "/qft/classical-fields/"
+  },
+  "hosts": [
+   "/qft/classical-fields/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=classical-fields#experiment"
+ },
+ {
+  "id": "fock_casimir_lab",
+  "title": "Fock Space and Casimir",
+  "name": "Fock space and Casimir",
+  "line": "Create quanta with a†, then let zero-point energy pull two plates together.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M7 50 H21' opacity='.5'/><path d='M7 40 H21' opacity='.5'/><path d='M7 30 H21' opacity='.5'/><path d='M7 20 H21' opacity='.5'/><path d='M25 50 H39' opacity='.5'/><path d='M25 40 H39' opacity='.5'/><path d='M25 30 H39' opacity='.5'/><path d='M25 20 H39' opacity='.5'/><path d='M43 50 H57' opacity='.5'/><path d='M43 40 H57' opacity='.5'/><path d='M43 30 H57' opacity='.5'/><path d='M43 20 H57' opacity='.5'/><circle cx='14.0' cy='46.0' r='2.6' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='32.0' cy='46.0' r='2.6' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='32.0' cy='36.0' r='2.6' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='32.0' cy='26.0' r='2.6' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='50.0' cy='46.0' r='2.6' fill='#7a4fb0' stroke='#7a4fb0'/></svg>",
+  "home": {
+   "title": "Field Quantization",
+   "url": "/qft/field-quantization/"
+  },
+  "hosts": [
+   "/qft/field-quantization/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=field-quantization#experiment"
+ },
+ {
+  "id": "helicity_lab",
+  "title": "Helicity versus Chirality",
+  "name": "Helicity versus chirality",
+  "line": "Why the pion decays to muons, not electrons: handedness and mass.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 32 H54' stroke='#7a4fb0' stroke-width='2.4'/><polyline stroke='#7a4fb0' points='50.6,29.4 56.0,32.0 50.6,34.6'/><ellipse cx='30' cy='32' rx='7' ry='15'/><polyline points='34.5,19.2 30.0,17.0 34.5,14.8'/></svg>",
+  "home": {
+   "title": "The Dirac Field",
+   "url": "/qft/the-dirac-field/"
+  },
+  "hosts": [
+   "/qft/the-dirac-field/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=the-dirac-field#experiment"
+ },
+ {
+  "id": "mandelstam_lab",
+  "title": "Mandelstam Triangle",
+  "name": "Mandelstam triangle",
+  "line": "Every 2 → 2 process on one plane: s, t, u and crossing.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><polygon points='32,8 56,52 8,52' opacity='.6'/><path d='M32 8 L32 52 M8 52 L44 30 M56 52 L20 30' opacity='.25'/><circle cx='36.0' cy='38.0' r='3.4' fill='#7a4fb0' stroke='#7a4fb0'/></svg>",
+  "home": {
+   "title": "Scattering Amplitudes and Cross Sections",
+   "url": "/qft/scattering-amplitudes-and-cross-sections/"
+  },
+  "hosts": [
+   "/qft/scattering-amplitudes-and-cross-sections/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=scattering-amplitudes-and-cross-sections#experiment"
+ },
+ {
+  "id": "diagram_counter_lab",
+  "title": "Diagram Counter",
+  "name": "Diagram counter",
+  "line": "Enumerate every Wick pairing and read off each diagram's symmetry factor.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M6 14 L20 32 L6 50 M58 14 L44 32 L58 50'/><path d='M20 32 Q32 16 44 32 Q32 48 20 32' stroke='#7a4fb0' stroke-width='2'/><circle cx='20.0' cy='32.0' r='2.6' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='44.0' cy='32.0' r='2.6' fill='#7a4fb0' stroke='#7a4fb0'/></svg>",
+  "home": {
+   "title": "Feynman Diagrams",
+   "url": "/qft/feynman-diagrams/"
+  },
+  "hosts": [
+   "/qft/feynman-diagrams/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=feynman-diagrams#experiment"
+ },
+ {
+  "id": "gauge_freedom_lab",
+  "title": "Gauge Freedom",
+  "name": "Gauge freedom",
+  "line": "Add the gradient of anything to A: the arrows change, B does not.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M10 18 l7 -4' opacity='.75'/><polyline points='14.0,14.2 17.0,14.0 15.3,16.5'/><path d='M10 34 l7 -4' opacity='.75'/><polyline points='14.0,30.2 17.0,30.0 15.3,32.5'/><path d='M10 50 l7 -4' opacity='.75'/><polyline points='14.0,46.2 17.0,46.0 15.3,48.5'/><path d='M26 18 l7 -4' opacity='.75'/><polyline points='30.0,14.2 33.0,14.0 31.3,16.5'/><path d='M26 34 l7 -4' opacity='.75'/><polyline points='30.0,30.2 33.0,30.0 31.3,32.5'/><path d='M26 50 l7 -4' opacity='.75'/><polyline points='30.0,46.2 33.0,46.0 31.3,48.5'/><path d='M42 18 l7 -4' opacity='.75'/><polyline points='46.0,14.2 49.0,14.0 47.3,16.5'/><path d='M42 34 l7 -4' opacity='.75'/><polyline points='46.0,30.2 49.0,30.0 47.3,32.5'/><path d='M42 50 l7 -4' opacity='.75'/><polyline points='46.0,46.2 49.0,46.0 47.3,48.5'/><path d='M6 58 Q32 40 58 58' stroke='#7a4fb0' stroke-dasharray='2 3'/></svg>",
+  "home": {
+   "title": "Photons and Gauge Invariance",
+   "url": "/qft/photons-and-gauge-invariance/"
+  },
+  "hosts": [
+   "/qft/photons-and-gauge-invariance/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=photons-and-gauge-invariance#experiment"
+ },
+ {
+  "id": "qed_processes_lab",
+  "title": "e⁺e⁻ → μ⁺μ⁻ and Compton",
+  "name": "e⁺e⁻ → μ⁺μ⁻ and Compton",
+  "line": "Angular shapes, cross-sections, quark colours from R, and Klein–Nishina.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M6 12 L22 32 L6 52 M58 12 L42 32 L58 52'/><path d='M22 32 l1 3' stroke='#7a4fb0'/><path d='M24 32 l1 -3' stroke='#7a4fb0'/><path d='M26 32 l1 3' stroke='#7a4fb0'/><path d='M28 32 l1 -3' stroke='#7a4fb0'/><path d='M30 32 l1 3' stroke='#7a4fb0'/><path d='M32 32 l1 -3' stroke='#7a4fb0'/><path d='M34 32 l1 3' stroke='#7a4fb0'/><path d='M36 32 l1 -3' stroke='#7a4fb0'/><path d='M38 32 l1 3' stroke='#7a4fb0'/><path d='M40 32 l1 -3' stroke='#7a4fb0'/><path d='M22 32 Q27 26 32 32 T42 32' stroke='#7a4fb0' stroke-width='2'/><circle cx='22.0' cy='32.0' r='2.4' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='42.0' cy='32.0' r='2.4' fill='#7a4fb0' stroke='#7a4fb0'/></svg>",
+  "home": {
+   "title": "Tree-Level QED",
+   "url": "/qft/tree-level-qed/"
+  },
+  "hosts": [
+   "/qft/tree-level-qed/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=tree-level-qed#experiment"
+ },
+ {
+  "id": "lattice_pi_lab",
+  "title": "Lattice Path Integral",
+  "name": "Lattice path integral",
+  "line": "Monte Carlo over imaginary-time paths: ground state, gap and instantons.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 8 V56' opacity='.18'/><path d='M14 8 V56' opacity='.18'/><path d='M20 8 V56' opacity='.18'/><path d='M26 8 V56' opacity='.18'/><path d='M32 8 V56' opacity='.18'/><path d='M38 8 V56' opacity='.18'/><path d='M44 8 V56' opacity='.18'/><path d='M50 8 V56' opacity='.18'/><path d='M56 8 V56' opacity='.18'/><polyline stroke='#7a4fb0' stroke-width='2' points='8,40 14,36 20,42 26,22 32,20 38,26 44,18 50,40 56,44'/><circle cx='8.0' cy='40.0' r='1.8' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='20.0' cy='42.0' r='1.8' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='32.0' cy='20.0' r='1.8' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='44.0' cy='18.0' r='1.8' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='56.0' cy='44.0' r='1.8' fill='#7a4fb0' stroke='#7a4fb0'/></svg>",
+  "home": {
+   "title": "Functional Methods",
+   "url": "/qft/functional-methods/"
+  },
+  "hosts": [
+   "/qft/functional-methods/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=functional-methods#experiment"
+ },
+ {
+  "id": "g2_lab",
+  "title": "g − 2, Order by Order",
+  "name": "g − 2, order by order",
+  "line": "Add QED loops one at a time until theory meets experiment to 10⁻¹².",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 54 L32 30 L56 54'/><path d='M32 30 V8' stroke='#7a4fb0' stroke-dasharray='3 2'/><path d='M18 44 Q32 62 46 44' stroke='#7a4fb0' stroke-width='2'/><circle cx='32.0' cy='30.0' r='2.6' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='18.0' cy='44.0' r='2' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='46.0' cy='44.0' r='2' fill='#7a4fb0' stroke='#7a4fb0'/></svg>",
+  "home": {
+   "title": "Radiative Corrections",
+   "url": "/qft/radiative-corrections/"
+  },
+  "hosts": [
+   "/qft/radiative-corrections/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=radiative-corrections#experiment"
+ },
+ {
+  "id": "counterterm_lab",
+  "title": "Cutoffs and Counterterms",
+  "name": "Cutoffs and counterterms",
+  "line": "A loop that depends on the cutoff, until one measurement fixes the coupling.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M6 10 Q30 10 58 32' opacity='0.35'/><path d='M6 20 Q30 20 58 32' opacity='0.5'/><path d='M6 44 Q30 44 58 32' opacity='0.5'/><path d='M6 54 Q30 54 58 32' opacity='0.35'/><path d='M6 32 H58' stroke='#7a4fb0' stroke-width='2.2'/><circle cx='58.0' cy='32.0' r='3' fill='#7a4fb0' stroke='#7a4fb0'/></svg>",
+  "home": {
+   "title": "Renormalization",
+   "url": "/qft/renormalization/"
+  },
+  "hosts": [
+   "/qft/renormalization/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=renormalization#experiment"
+ },
+ {
+  "id": "block_spin_lab",
+  "title": "Block-Spin Coarse-Graining",
+  "name": "Block-spin coarse-graining",
+  "line": "Majority-rule blocking of an Ising magnet flows to order, disorder or a fixed point.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='8' y='8' width='7' height='7' fill='#1b1f24' stroke='none'/><rect x='8' y='16' width='7' height='7' fill='#fff' stroke='none'/><rect x='8' y='24' width='7' height='7' fill='#fff' stroke='none'/><rect x='16' y='8' width='7' height='7' fill='#fff' stroke='none'/><rect x='16' y='16' width='7' height='7' fill='#1b1f24' stroke='none'/><rect x='16' y='24' width='7' height='7' fill='#fff' stroke='none'/><rect x='24' y='8' width='7' height='7' fill='#fff' stroke='none'/><rect x='24' y='16' width='7' height='7' fill='#fff' stroke='none'/><rect x='24' y='24' width='7' height='7' fill='#1b1f24' stroke='none'/><rect x='7' y='7' width='25' height='25' fill='none' stroke='#7a4fb0' stroke-width='1.6'/><path d='M36 20 H44' opacity='.6'/><polyline points='42.4,18.3 46.0,20.0 42.4,21.7'/><rect x='48' y='12' width='14' height='14' fill='#7a4fb0' stroke='none'/></svg>",
+  "home": {
+   "title": "The Renormalization Group",
+   "url": "/qft/the-renormalization-group/"
+  },
+  "hosts": [
+   "/qft/the-renormalization-group/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=the-renormalization-group#experiment"
+ },
+ {
+  "id": "mexican_hat_lab",
+  "title": "Mexican Hat",
+  "name": "Mexican hat",
+  "line": "Roll into the valley of broken symmetry, heat it back, and give a photon mass.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><polyline points='6.0,26.6 6.9,33.2 7.8,38.5 8.6,42.7 9.5,45.8 10.4,48.0 11.3,49.4 12.2,50.0 13.1,49.9 13.9,49.2 14.8,48.1 15.7,46.5 16.6,44.6 17.5,42.4 18.3,40.0 19.2,37.5 20.1,34.8 21.0,32.2 21.9,29.5 22.7,26.9 23.6,24.4 24.5,22.0 25.4,19.8 26.3,17.9 27.2,16.1 28.0,14.6 28.9,13.4 29.8,12.5 30.7,11.8 31.6,11.5 32.4,11.5 33.3,11.8 34.2,12.5 35.1,13.4 36.0,14.6 36.8,16.1 37.7,17.9 38.6,19.8 39.5,22.0 40.4,24.4 41.3,26.9 42.1,29.5 43.0,32.2 43.9,34.8 44.8,37.5 45.7,40.0 46.5,42.4 47.4,44.6 48.3,46.5 49.2,48.1 50.1,49.2 50.9,49.9 51.8,50.0 52.7,49.4 53.6,48.0 54.5,45.8 55.4,42.7 56.2,38.5 57.1,33.2 58.0,26.6' /><circle cx='51.5' cy='46.5' r='3.4' fill='#7a4fb0' stroke='#7a4fb0'/></svg>",
+  "home": {
+   "title": "Symmetry Breaking and the Higgs Mechanism",
+   "url": "/qft/symmetry-breaking-and-the-higgs-mechanism/"
+  },
+  "hosts": [
+   "/qft/symmetry-breaking-and-the-higgs-mechanism/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=symmetry-breaking-and-the-higgs-mechanism#experiment"
+ },
+ {
+  "id": "neutrino_lab",
+  "title": "Neutrino Oscillations",
+  "name": "Neutrino oscillations",
+  "line": "Three flavours and three masses at T2K, NOvA, DUNE and the reactors.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><polyline stroke='#7a4fb0' opacity='1' points='6.0,18.0 6.9,18.3 7.8,19.0 8.6,20.3 9.5,22.0 10.4,24.1 11.3,26.5 12.2,29.0 13.1,31.7 13.9,34.4 14.8,37.0 15.7,39.5 16.6,41.6 17.5,43.4 18.3,44.7 19.2,45.6 20.1,46.0 21.0,45.8 21.9,45.2 22.7,44.0 23.6,42.4 24.5,40.4 25.4,38.0 26.3,35.5 27.2,32.8 28.0,30.1 28.9,27.5 29.8,25.0 30.7,22.8 31.6,20.9 32.4,19.5 33.3,18.5 34.2,18.0 35.1,18.1 36.0,18.7 36.8,19.7 37.7,21.3 38.6,23.2 39.5,25.5 40.4,28.0 41.3,30.6 42.1,33.3 43.0,36.0 43.9,38.5 44.8,40.8 45.7,42.7 46.5,44.2 47.4,45.3 48.3,45.9 49.2,46.0 50.1,45.5 50.9,44.5 51.8,43.1 52.7,41.2 53.6,39.0 54.5,36.6 55.4,33.9 56.2,31.2 57.1,28.5 58.0,26.0'/><polyline stroke='#1b1f24' opacity='0.55' points='6.0,39.1 6.9,41.3 7.8,43.1 8.6,44.5 9.5,45.5 10.4,46.0 11.3,45.9 12.2,45.3 13.1,44.2 13.9,42.7 14.8,40.7 15.7,38.5 16.6,35.9 17.5,33.3 18.3,30.6 19.2,27.9 20.1,25.4 21.0,23.2 21.9,21.2 22.7,19.7 23.6,18.6 24.5,18.1 25.4,18.0 26.3,18.5 27.2,19.5 28.0,21.0 28.9,22.8 29.8,25.1 30.7,27.5 31.6,30.2 32.4,32.9 33.3,35.6 34.2,38.1 35.1,40.4 36.0,42.4 36.8,44.0 37.7,45.2 38.6,45.8 39.5,46.0 40.4,45.6 41.3,44.7 42.1,43.4 43.0,41.6 43.9,39.4 44.8,37.0 45.7,34.4 46.5,31.7 47.4,29.0 48.3,26.4 49.2,24.0 50.1,22.0 50.9,20.3 51.8,19.0 52.7,18.3 53.6,18.0 54.5,18.3 55.4,19.1 56.2,20.3 57.1,22.0 58.0,24.1'/><polyline stroke='#1b1f24' opacity='0.3' points='6.0,38.9 6.9,36.4 7.8,33.7 8.6,31.0 9.5,28.4 10.4,25.8 11.3,23.5 12.2,21.5 13.1,19.9 13.9,18.8 14.8,18.1 15.7,18.0 16.6,18.4 17.5,19.3 18.3,20.7 19.2,22.5 20.1,24.7 21.0,27.1 21.9,29.7 22.7,32.4 23.6,35.1 24.5,37.7 25.4,40.0 26.3,42.1 27.2,43.8 28.0,45.0 28.9,45.8 29.8,46.0 30.7,45.7 31.6,44.9 32.4,43.6 33.3,41.9 34.2,39.8 35.1,37.4 36.0,34.8 36.8,32.1 37.7,29.4 38.6,26.8 39.5,24.4 40.4,22.3 41.3,20.5 42.1,19.2 43.0,18.3 43.9,18.0 44.8,18.2 45.7,18.9 46.5,20.1 47.4,21.7 48.3,23.8 49.2,26.1 50.1,28.6 50.9,31.3 51.8,34.0 52.7,36.7 53.6,39.1 54.5,41.3 55.4,43.1 56.2,44.6 57.1,45.5 58.0,46.0'/></svg>",
+  "home": {
+   "title": "The Standard Model",
+   "url": "/qft/the-standard-model/"
+  },
+  "hosts": [
+   "/qft/the-standard-model/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=the-standard-model#experiment"
+ },
+ {
+  "id": "spectral_flow_lab",
+  "title": "Spectral Flow and Anomalies",
+  "name": "Spectral flow",
+  "line": "Flux pumps fermions out of the Dirac sea; π⁰ → γγ and anomaly cancellation.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 56 L56 8' stroke='#7a4fb0'/><path d='M8 8 L56 56' opacity='.55'/><path d='M6 32 H58' stroke-dasharray='2 3' opacity='.5'/><circle cx='8.0' cy='56.0' r='2.2' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='16.0' cy='48.0' r='2.2' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='24.0' cy='40.0' r='2.2' fill='#7a4fb0' stroke='#7a4fb0'/><circle cx='32.0' cy='32.0' r='2.2' fill='#fff' stroke='#1b1f24'/><circle cx='40.0' cy='24.0' r='2.2' fill='#fff' stroke='#1b1f24'/><circle cx='48.0' cy='16.0' r='2.2' fill='#fff' stroke='#1b1f24'/><circle cx='56.0' cy='8.0' r='2.2' fill='#fff' stroke='#1b1f24'/></svg>",
+  "home": {
+   "title": "Anomalies",
+   "url": "/qft/anomalies/"
+  },
+  "hosts": [
+   "/qft/anomalies/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=anomalies#experiment"
+ },
+ {
+  "id": "unruh_lab",
+  "title": "Unruh and Hawking Temperatures",
+  "name": "Unruh and Hawking temperatures",
+  "line": "Acceleration and black-hole horizons make the vacuum glow.",
+  "hue": "#7a4fb0",
+  "part": "qft",
+  "partTitle": "Quantum Field Theory",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 56 L56 8 M8 8 L56 56' stroke='#7a4fb0' stroke-dasharray='3 3'/><polyline stroke-width='2' points='57.3,56.0 55.4,54.0 53.5,52.0 51.7,50.0 49.9,48.0 48.1,46.0 46.4,44.0 44.8,42.0 43.3,40.0 42.0,38.0 40.9,36.0 40.2,34.0 40.0,32.0 40.2,30.0 40.9,28.0 42.0,26.0 43.3,24.0 44.8,22.0 46.4,20.0 48.1,18.0 49.9,16.0 51.7,14.0 53.5,12.0 55.4,10.0 57.3,8.0'/></svg>",
+  "home": {
+   "title": "QFT Foundations",
+   "url": "/qft/qft-foundations/"
+  },
+  "hosts": [
+   "/qft/qft-foundations/"
+  ],
+  "classic": "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=qft-foundations#experiment"
+ }
+]

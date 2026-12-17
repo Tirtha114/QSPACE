@@ -1,0 +1,16 @@
+---
+import { getCollection, render } from "astro:content";
+import ChapterLayout from "../../layouts/ChapterLayout.astro";
+
+export async function getStaticPaths() {
+  const all = await getCollection("chapters");
+  return all.map((entry) => ({
+    params: { part: entry.data.part, chapter: entry.id.split("/").pop() },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<ChapterLayout entry={entry} headings={headings}><Content /></ChapterLayout>

@@ -1,0 +1,33 @@
+---
+// A 3d_z² electron cloud drawn at build time: points sampled from |ψ|², projected onto the x–z plane.
+import { orbital, radialCDF } from "../scripts/hydrogen";
+
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const n = 3, l = 2, m = 0;
+const psi = orbital(n, l, m);
+const { r: rt, c: ct } = radialCDF(n, l, 26, 2000);
+const pts: { x: number; z: number; s: number }[] = [];
+const angMax = 1.0; // (3cos²θ − 1)² peaks at 4 on the axis; normalise by that below
+while (pts.length < 1700) {
+  const u = rand();
+  let lo = 0, hi = ct.length - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (ct[mid] < u) lo = mid; else hi = mid; }
+  const r = rt[hi];
+  const cz = 2 * rand() - 1, ph = 2 * Math.PI * rand(), sz = Math.sqrt(1 - cz * cz);
+  const ang = (3 * cz * cz - 1) ** 2 / 4;
+  if (rand() > ang / angMax) continue;
+  const x = r * sz * Math.cos(ph), y = r * sz * Math.sin(ph), z = r * cz;
+  pts.push({ x, z, s: Math.sign(psi(x, y, z)) });
+}
+const S = 100 / 24;
+---
+<svg viewBox="-100 -100 200 200" role="img" aria-label="Electron cloud of the hydrogen 3d z-squared orbital">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff" stop-opacity=".9" /><stop offset="100%" stop-color="#fff" stop-opacity="0" /></radialGradient>
+  </defs>
+  <circle r="98" fill="url(#halo)" />
+  {pts.map((p) => <circle cx={(p.x * S).toFixed(2)} cy={(-p.z * S).toFixed(2)} r="1.05" fill={p.s >= 0 ? "#1f6fa8" : "#d1495b"} opacity=".55" />)}
+  <circle r="2.6" fill="#1b1f24" />
+  <text x="0" y="96" text-anchor="middle" class="svgtext" font-size="8.5">ψ₃d(z²) · 1700 samples of |ψ|²</text>
+</svg>

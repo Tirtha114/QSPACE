@@ -1,0 +1,98 @@
+---
+import Base from "./Base.astro";
+import HeroCloud from "../components/HeroCloud.astro";
+import LabSection from "../components/LabSection.astro";
+import parts from "../data/parts.json";
+import labs from "../data/labs.json";
+import { PORTED } from "../labs/registry";
+
+const { entry, headings = [] } = Astro.props;
+const d = entry.data;
+const part = parts.find((p) => p.key === d.part)!;
+const flat = parts.flatMap((p) => p.chapters.map((c) => ({ ...c, part: p })));
+const at = flat.findIndex((c) => c.key === d.key);
+const prev = at > 0 ? flat[at - 1] : null;
+const next = at < flat.length - 1 ? flat[at + 1] : null;
+const toc = headings.filter((h: { depth: number }) => h.depth === 2);
+const labIds: string[] = d.labs;
+const labInfo = labIds.map((id) => labs.find((l) => l.id === id)).filter(Boolean);
+const live = labIds.filter((id) => PORTED[id]).length;
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const em = (s: string) => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+---
+<Base title={d.title} description={d.summary} hue={part.hue}>
+  <div class="shell">
+    <aside class="nav-left">
+      <a class="partbadge" href={`/${part.key}/`}><i></i><div><small>Part {part.roman}</small>{part.title}</div></a>
+      <ol class="chapters">
+        {part.chapters.map((c) => <li><a class:list={[{ on: c.key === d.key }]} href={c.url}>{c.title}</a></li>)}
+      </ol>
+    </aside>
+
+    <main class="page" id="top">
+      <div class="hero">
+        <div>
+          <div class="eyebrow"><a href={`/${part.key}/`}>Part {part.roman} · {part.title}</a> · Chapter {d.order}</div>
+          <h1>{d.title}</h1>
+          <p class="dek">{d.summary}</p>
+          <div class="chips">
+            <span>{d.minutes} min read</span>
+            <span>{toc.length} sections</span>
+            {labIds.length > 0 && <a class="lab" href="#the-experiment">{labIds.length > 1 ? `${labIds.length} labs inside` : live ? "Interactive lab inside" : "Lab inside"} ↓</a>}
+          </div>
+        </div>
+        <div class="hero-art">
+          {d.handmade ? <HeroCloud /> : labInfo.length ? <div class="hero-glyph" set:html={labInfo[0]!.icon} /> : <div class="hero-roman">{part.roman}</div>}
+        </div>
+      </div>
+      {d.plain && <div class="plain"><h6>In plain words</h6><p>{d.plain}</p></div>}
+
+      <article class="prose"><slot /></article>
+
+      {labIds.length > 0 && (
+        <>
+          <div class="prose"><h2 id="the-experiment">{labIds.length > 1 ? "The experiments" : "The experiment"}</h2>
+            <p>{live ? "Everything in this chapter in one place, computed live in your browser." : "Try the ideas of this chapter for yourself."}</p></div>
+          <LabSection ids={labIds} />
+        </>
+      )}
+
+      {d.refs.length > 0 && (
+        <div class="prose"><h2 id="further-reading">Further reading</h2>
+          <ul class="refs">{d.refs.map((r: string) => <li set:html={em(r)} />)}</ul></div>
+      )}
+
+      <nav class="pager">
+        {prev ? <a href={prev.url}><small>← Previous</small>{prev.title}</a> : <span></span>}
+        {next ? <a class="nx" href={next.url}><small>Next →</small>{next.title}</a> : <span></span>}
+      </nav>
+    </main>
+
+    <aside class="toc">
+      <h6>On this page</h6>
+      <ol>
+        {toc.map((h: { slug: string; text: string }) => <li><a href={`#${h.slug}`} data-id={h.slug}>{h.text}</a></li>)}
+        {labIds.length > 0 && <li><a href="#the-experiment" data-id="the-experiment">{labIds.length > 1 ? "The experiments" : "The experiment"}</a></li>}
+        {d.refs.length > 0 && <li><a href="#further-reading" data-id="further-reading">Further reading</a></li>}
+      </ol>
+      {labInfo.length > 0 && (
+        <a class="labjump" href="#the-experiment">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3" /></svg>
+          {labInfo[0]!.name}
+        </a>
+      )}
+    </aside>
+  </div>
+
+  <script>
+    const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a[data-id]")];
+    const heads = links.map((a) => document.getElementById(a.dataset.id!)).filter(Boolean) as HTMLElement[];
+    function spy() {
+      let cur = heads[0]?.id;
+      for (const el of heads) if (el.getBoundingClientRect().top < 140) cur = el.id;
+      links.forEach((a) => a.classList.toggle("on", a.dataset.id === cur));
+    }
+    addEventListener("scroll", spy, { passive: true });
+    spy();
+  </script>
+</Base>

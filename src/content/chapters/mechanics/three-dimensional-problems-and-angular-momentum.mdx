@@ -1,0 +1,217 @@
+---
+title: "Three-Dimensional Problems and Angular Momentum"
+key: "Three Dimensional problems and Angular Momentum"
+part: "mechanics"
+order: 8
+summary: "Separating the Schrödinger equation in spherical coordinates, the angular-momentum ladder derived step by step, spherical harmonics, the hydrogen atom in full, spin one-half, and adding angular momenta."
+plain: "In three dimensions, any force that points straight toward a centre conserves angular momentum, and quantum mechanics allows angular momentum only in fixed steps. That single fact shapes the orbitals of every atom. For hydrogen the full solution can be written down exactly, and its energies match the observed spectral lines to many digits. Particles also carry an intrinsic angular momentum, spin, which has no classical counterpart and can come in half-integer steps."
+refs: ["D. J. Griffiths and D. F. Schroeter, *Introduction to Quantum Mechanics*, 3rd ed. (Cambridge, 2018), ch. 4", "R. Shankar, *Principles of Quantum Mechanics*, 2nd ed. (Springer, 1994), ch. 12–15"]
+labs: ["hydrogen_lab"]
+minutes: 22
+handmade: true
+---
+import Callout from "../../../components/Callout.astro";
+import Figure from "../../../components/Figure.astro";
+import Term from "../../../components/Term.astro";
+import SphericalCoords from "../../../components/figures/SphericalCoords.astro";
+import EffectivePotential from "../../../components/figures/EffectivePotential.astro";
+import VectorModel from "../../../components/figures/VectorModel.astro";
+import HarmonicsGallery from "../../../components/figures/HarmonicsGallery.astro";
+import EnergyLadder from "../../../components/figures/EnergyLadder.astro";
+
+## Separating the variables
+
+For a <Term tip="A potential that depends only on the distance r from a centre, not on direction. Gravity around a star and the Coulomb pull of a nucleus are both central.">central potential</Term> $V(r)$, the natural coordinates are not $x, y, z$ but the distance $r$ and two angles $\theta$ and $\phi$, shown in Figure 1. Try a wavefunction that splits into a radial piece times an angular piece, $\psi = R(r)\,Y(\theta,\phi)$.
+
+<Figure label="Figure 1" caption="Spherical coordinates. A point is fixed by its distance <i>r</i> from the nucleus, the angle <i>θ</i> down from the <i>z</i> axis, and the angle <i>φ</i> round it. A central potential depends on <i>r</i> alone.">
+  <SphericalCoords />
+</Figure>
+
+The kinetic-energy operator splits cleanly into a radial part and an angular part:
+
+$$
+-\frac{\hbar^2}{2m}\nabla^2 = -\frac{\hbar^2}{2m}\frac{1}{r^2}\frac{\partial}{\partial r}\Big(r^2\frac{\partial}{\partial r}\Big) + \frac{\hat L^2}{2mr^2}
+$$
+
+The angular part involves only the angular-momentum operator $\hat L^2$. So the angular functions $Y$ must be eigenfunctions of $\hat L^2$, and the radial function, written as $u(r) = rR(r)$, obeys a **one-dimensional** equation.
+
+<Callout kind="result" title="The radial equation">
+
+$$
+-\frac{\hbar^2}{2m}u'' + \Big[V(r) + \frac{\hbar^2\,l(l+1)}{2mr^2}\Big]u = Eu,\qquad u(0) = 0
+$$
+
+Everything learned in one dimension now applies to $u$, in an effective potential that has one extra term.
+
+</Callout>
+
+That extra term is the <Term tip="The positive energy ħ²l(l+1)/2mr² that grows steeply near r = 0. It is the quantum version of the outward 'push' felt by anything that circles a centre.">centrifugal barrier</Term>: rotation pushes particles with $l > 0$ away from the centre. Figure 2 shows how it reshapes the Coulomb well. Switch between $l = 0$ and $l = 3$ and watch the electron get shut out of the region near the nucleus.
+
+<Figure label="Figure 2 · interactive" caption="The effective potential (green) is the Coulomb attraction plus the centrifugal barrier. Coloured lines are the allowed energies, drawn only where the electron is classically allowed, with the radial probability <i>P</i>(<i>r</i>) sketched on top of each. For <i>l</i> = 0 there is no barrier, and s electrons reach right into the nucleus.">
+  <EffectivePotential />
+</Figure>
+
+(In Cartesian coordinates, the 3D box and the isotropic oscillator separate instead. The oscillator has $E = \hbar\omega(n + \frac32)$, with $(n+1)(n+2)/2$ states at each level.)
+
+## The angular-momentum ladder
+
+From $\mathbf L = \mathbf r\times\mathbf p$ and $[x_i,p_j] = i\hbar\delta_{ij}$ one finds:
+
+$$
+[L_x,L_y] = i\hbar L_z\ \ \text{(and cyclic)},\qquad [L^2,L_i] = 0
+$$
+
+The components don't commute with each other, but $L^2$ commutes with each one. So a state can have a definite $L^2$ **and** one component, say $L_z$, but never two components at once.
+
+**Ladder operators.** Define $L_\pm = L_x\pm iL_y$. A short calculation gives $[L_z,L_\pm] = \pm\hbar L_\pm$. So, exactly as for the oscillator, $L_+$ raises the $L_z$ value by $\hbar$ and $L_-$ lowers it by $\hbar$, without changing $L^2$.
+
+**The ladder must stop.** In a state with fixed $L^2$, we have $L_z^2\le L^2$, since $L^2 - L_z^2 = L_x^2 + L_y^2\ge0$. So there is a top rung and a bottom rung. Use the identity $L^2 = L_\mp L_\pm + L_z^2\pm\hbar L_z$ at the top, where $L_+$ gives zero, and at the bottom, where $L_-$ gives zero. Requiring both to hold gives the central result of the chapter.
+
+<Callout kind="result" title="Quantised angular momentum">
+
+$$
+L^2|l,m\rangle = \hbar^2\,l(l+1)\,|l,m\rangle,\qquad L_z|l,m\rangle = \hbar m\,|l,m\rangle,\qquad m = -l,\,-l+1,\,\dots,\,l
+$$
+
+Here $l$ is a whole or half-whole number, and $L_\pm|l,m\rangle = \hbar\sqrt{l(l+1) - m(m\pm1)}\;|l,m\pm1\rangle$.
+
+</Callout>
+
+**Integer or half-integer?** The algebra alone allows $l = 0,\frac12,1,\frac32,\dots$ For **orbital** angular momentum the wavefunction contains $e^{im\phi}$, which must return to itself after a full turn. So $m$ and $l$ are integers, and the half-integers are left for spin.
+
+<Figure label="Figure 3" caption="The vector model for <i>l</i> = 2. The arrow always has length √6 ħ, but only its <i>z</i>-component is sharp, taking five values from −2ħ to +2ħ. Each arrow is smeared around its cone.">
+  <VectorModel />
+</Figure>
+
+<Callout kind="check" title="Why L can never point straight up">
+
+$|\mathbf L| = \hbar\sqrt{l(l+1)}$ is always bigger than the largest $L_z$, which is $\hbar l$. For $l = 2$ that is $\sqrt6\,\hbar\approx2.45\hbar$ against $2\hbar$. If $\mathbf L$ pointed exactly along $z$, then $L_x$ and $L_y$ would both be exactly zero, and the commutator $[L_x,L_y] = i\hbar L_z$ forbids that.
+
+</Callout>
+
+## Spherical harmonics
+
+In position space $L_z = -i\hbar\,\partial/\partial\phi$, and the eigenfunctions of $L^2$ and $L_z$ are the **spherical harmonics**:
+
+$$
+Y_l^m(\theta,\phi)\propto e^{im\phi}\,P_l^m(\cos\theta),\qquad \int Y_l^{m*}Y_{l'}^{m'}\,d\Omega = \delta_{ll'}\delta_{mm'}
+$$
+
+Here $P_l^m$ are associated Legendre functions and $d\Omega$ is the element of solid angle. The first few:
+
+$$
+Y_0^0 = \frac{1}{\sqrt{4\pi}},\qquad Y_1^0 = \sqrt{\frac{3}{4\pi}}\cos\theta,\qquad Y_1^{\pm1} = \mp\sqrt{\frac{3}{8\pi}}\sin\theta\,e^{\pm i\phi}
+$$
+
+Their parity is $(-1)^l$. Real combinations of $m$ and $-m$ give the familiar orbitals of chemistry: $p_z\propto\cos\theta$, $p_x\propto\sin\theta\cos\phi$, $p_y\propto\sin\theta\sin\phi$, and the five $d$ orbitals, drawn in Figure 4.
+
+<Figure label="Figure 4" caption="Real spherical harmonics as polar plots: distance from the centre is |<i>Y</i>|, blue where <i>Y</i> &gt; 0 and pink where <i>Y</i> &lt; 0. The number of angular nodes, where the colour flips, is always <i>l</i>.">
+  <HarmonicsGallery />
+</Figure>
+
+Spherical harmonics form an orthonormal basis on the sphere. They reappear in multipole expansions, partial-wave scattering and the angular patterns of radiation.
+
+## The hydrogen atom
+
+**The potential** is the Coulomb attraction $V = -\frac{e^2}{4\pi\epsilon_0r}$. The natural length is the <Term tip="a₀ = 4πε₀ħ²/mₑe² ≈ 0.529 Å: the most probable distance of the electron from the proton in the ground state of hydrogen.">Bohr radius</Term> $a_0 = \frac{4\pi\epsilon_0\hbar^2}{m_ee^2}\approx0.529$ Å.
+
+**Solving the radial equation.** Peel off the behaviour near the centre ($u\sim r^{l+1}$) and far away ($u\sim e^{-\kappa r}$, with $\kappa = \sqrt{-2m_eE}/\hbar$), and write what is left as a power series. As for the oscillator, the series grows too fast to be normalisable **unless it stops**. It stops only for particular energies.
+
+<Callout kind="result" title="The energy levels of hydrogen">
+
+$$
+E_n = -\frac{m_e}{2\hbar^2}\Big(\frac{e^2}{4\pi\epsilon_0}\Big)^2\frac{1}{n^2} = -\frac{13.6\ \text{eV}}{n^2},\qquad n = 1,2,3,\dots,\qquad l = 0,1,\dots,n-1
+$$
+
+</Callout>
+
+**The radial functions** are Laguerre polynomials times exponentials:
+
+$$
+R_{10} = 2a_0^{-3/2}e^{-r/a_0},\qquad R_{20} = \tfrac{1}{\sqrt2}a_0^{-3/2}\Big(1 - \frac{r}{2a_0}\Big)e^{-r/2a_0},\qquad R_{21} = \tfrac{1}{\sqrt{24}}a_0^{-3/2}\frac{r}{a_0}e^{-r/2a_0}
+$$
+
+<Callout kind="check" title="The most probable distance is exactly a₀">
+
+The probability of finding the electron between $r$ and $r + dr$ is $P(r)\,dr = r^2R_{10}^2\,dr\propto r^2e^{-2r/a_0}\,dr$. Set the derivative to zero: $\frac{d}{dr}\big(r^2e^{-2r/a_0}\big) = \big(2r - \frac{2r^2}{a_0}\big)e^{-2r/a_0} = 0$, so $r = a_0$. The average is further out, $\langle r\rangle = \frac32a_0$, because the tail is long. The lab below plots $P(r)$ for every orbital up to $n = 4$.
+
+</Callout>
+
+**Degeneracy.** For each $n$ there are $n^2$ states, or $2n^2$ with spin, because states with different $l$ share the same energy. That is the hidden $SO(4)$ symmetry of the Coulomb problem. Pauli solved hydrogen in 1926 using that symmetry alone.
+
+<Figure label="Figure 5" caption="The levels of hydrogen, to scale, sorted by <i>l</i>. Small squares count the 2<i>l</i> + 1 orientations at each level, so each row holds <i>n</i>² states. Light is emitted only when <i>l</i> changes by one (arrows): the selection rule Δ<i>l</i> = ±1.">
+  <EnergyLadder />
+</Figure>
+
+**The spectrum.** A jump from $n_i$ to $n_f$ emits a photon with $h\nu = 13.6\ \text{eV}\,\big(\frac{1}{n_f^2} - \frac{1}{n_i^2}\big)$, the **Rydberg formula**. The jumps form three series:
+
+- **Lyman**, ending on $n = 1$: ultraviolet.
+- **Balmer**, ending on $n = 2$: visible light. The red H$\alpha$ line at 656 nm is $3\to2$.
+- **Paschen**, ending on $n = 3$: infrared.
+
+Smaller corrections, namely fine structure, the Lamb shift and the 21 cm hyperfine line, are in *Time-Independent Perturbation Theory*.
+
+## Spin one-half
+
+Electrons carry an intrinsic angular momentum with $s = \frac12$. It was discovered through the Stern–Gerlach experiment and the doubling of spectral lines. It is described by $\mathbf S = \frac\hbar2\vec\sigma$ acting on two-component <Term tip="A two-component complex vector (a, b) describing a spin-½ state: a is the amplitude for spin up along z, b for spin down.">spinors</Term> $\chi = a\chi_+ + b\chi_-$, where $\vec\sigma$ are the Pauli matrices. Spin obeys the same algebra as orbital angular momentum, with $S^2 = s(s+1)\hbar^2 = \frac34\hbar^2$.
+
+Along any direction $\hat n$ at polar angle $\theta$ and azimuth $\phi$, $\mathbf S\cdot\hat n$ has eigenvalues $\pm\hbar/2$, with eigenspinors:
+
+$$
+\chi_+^{(\hat n)} = \begin{pmatrix}\cos\frac\theta2\\ e^{i\phi}\sin\frac\theta2\end{pmatrix},\qquad \chi_-^{(\hat n)} = \begin{pmatrix}-\sin\frac\theta2\\ e^{i\phi}\cos\frac\theta2\end{pmatrix}
+$$
+
+<Callout kind="note" title="The 4π surprise">
+
+A rotation by $2\pi$ multiplies a spinor by $-1$, since $e^{-i2\pi\sigma_z/2} = -\mathbb 1$. Only a $4\pi$ rotation brings it back. This sign was observed directly with neutrons in an interferometer in 1975.
+
+</Callout>
+
+**Spin in a field** precesses at the Larmor frequency $\omega = \gamma B$. For the electron $\gamma\approx-2\times\frac{e}{2m_e}$, the "2" being the g-factor 2.0023.
+
+## Adding angular momenta
+
+Two angular momenta $j_1$ and $j_2$ combine into a total $\mathbf J = \mathbf J_1 + \mathbf J_2$, which can take the values
+
+$$
+j = |j_1 - j_2|,\ |j_1 - j_2| + 1,\ \dots,\ j_1 + j_2
+$$
+
+each with $2j + 1$ states.
+
+<Callout kind="check" title="Count the states">
+
+The sum of $(2j + 1)$ over these values must equal $(2j_1 + 1)(2j_2 + 1)$. For two spin-½ particles: $j = 0$ and $1$ give $1 + 3 = 4 = 2\times2$. For $j_1 = 1$, $j_2 = \frac12$: $j = \frac12, \frac32$ give $2 + 4 = 6 = 3\times2$.
+
+</Callout>
+
+**Two spin-½ particles** give a **triplet** ($s = 1$, three states) and a **singlet** ($s = 0$, one state):
+
+$$
+|1,1\rangle = |{\uparrow\uparrow}\rangle,\quad |1,0\rangle = \tfrac{1}{\sqrt2}\big(|{\uparrow\downarrow}\rangle + |{\downarrow\uparrow}\rangle\big),\quad |1,-1\rangle = |{\downarrow\downarrow}\rangle,\qquad |0,0\rangle = \tfrac{1}{\sqrt2}\big(|{\uparrow\downarrow}\rangle - |{\downarrow\uparrow}\rangle\big)
+$$
+
+**How these are found.** Start from the top state $|{\uparrow\uparrow}\rangle$ and apply the total lowering operator $J_- = J_{1-} + J_{2-}$ to step down through the triplet. The singlet is the state orthogonal to $|1,0\rangle$. The coefficients in such expansions are the <Term tip="The numbers ⟨j₁m₁; j₂m₂|jm⟩ that express a state of definite total angular momentum as a combination of products of the individual states.">Clebsch–Gordan coefficients</Term>.
+
+<Callout kind="result" title="A useful identity">
+
+From $S^2 = (\mathbf S_1 + \mathbf S_2)^2$:
+
+$$
+\mathbf S_1\cdot\mathbf S_2 = \tfrac12\big(S^2 - S_1^2 - S_2^2\big) = \begin{cases}+\frac14\hbar^2 & \text{triplet}\\ -\frac34\hbar^2 & \text{singlet}\end{cases}
+$$
+
+This is the origin of hyperfine splitting and of the Heisenberg exchange interaction in magnets. The singlet is the Bell state $|\Psi^-\rangle$ of quantum information.
+
+</Callout>
+
+<div class="takeaways">
+<h6>Key takeaways</h6>
+
+1. Central potentials: $\psi = R(r)Y_l^m$, and $u = rR$ feels an extra centrifugal barrier $\hbar^2l(l+1)/2mr^2$.
+2. Angular momentum comes in steps: $L^2 = \hbar^2l(l+1)$, $L_z = \hbar m$, $m = -l\dots l$. Orbital $l$ is an integer; spin can be half-integer.
+3. Hydrogen: $E_n = -13.6\,\text{eV}/n^2$ with $l < n$, and $n^2$-fold degeneracy from a hidden SO(4) symmetry.
+4. Spin-½: $\mathbf S = \frac\hbar2\vec\sigma$, and a $2\pi$ rotation gives a minus sign.
+5. Adding $j_1$ and $j_2$ gives $j$ from $|j_1 - j_2|$ to $j_1 + j_2$; two spins make a triplet and a singlet.
+
+</div>

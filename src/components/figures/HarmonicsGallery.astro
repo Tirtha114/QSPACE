@@ -1,0 +1,58 @@
+---
+// Polar plots of real spherical harmonics: distance from the centre = |Y|, colour = sign. Built at build time.
+import { realY } from "../../scripts/hydrogen";
+
+type Tile = { l: number; m: number; plane: "xz" | "xy"; name: string; sub: string };
+const tiles: Tile[] = [
+  { l: 0, m: 0, plane: "xz", name: "s", sub: "" },
+  { l: 1, m: 0, plane: "xz", name: "p", sub: "z" },
+  { l: 1, m: 1, plane: "xz", name: "p", sub: "x" },
+  { l: 2, m: 0, plane: "xz", name: "d", sub: "z²" },
+  { l: 2, m: 1, plane: "xz", name: "d", sub: "xz" },
+  { l: 2, m: 2, plane: "xy", name: "d", sub: "x²−y²" },
+  { l: 2, m: -2, plane: "xy", name: "d", sub: "xy" },
+  { l: 3, m: 0, plane: "xz", name: "f", sub: "z³" },
+];
+const N = 720, RAD = 46;
+function lobes(t: Tile) {
+  const Y = realY(t.l, t.m);
+  const pts: { x: number; y: number; s: number }[] = [];
+  let vmax = 0;
+  const vals: number[] = [];
+  for (let i = 0; i < N; i++) {
+    const a = (2 * Math.PI * i) / N;
+    const [x, y, z] = t.plane === "xz" ? [Math.sin(a), 0, Math.cos(a)] : [Math.cos(a), Math.sin(a), 0];
+    const v = Y(x, y, z, 1);
+    vals.push(v);
+    vmax = Math.max(vmax, Math.abs(v));
+  }
+  for (let i = 0; i < N; i++) {
+    const a = (2 * Math.PI * i) / N, rr = (RAD * Math.abs(vals[i])) / vmax;
+    const [h, v] = t.plane === "xz" ? [Math.sin(a), -Math.cos(a)] : [Math.cos(a), -Math.sin(a)];
+    pts.push({ x: rr * h, y: rr * v, s: vals[i] >= 0 ? 1 : -1 });
+  }
+  // split into runs of equal sign, merging the wrap-around run
+  const runs: { s: number; p: typeof pts }[] = [];
+  for (const p of pts) {
+    if (!runs.length || runs[runs.length - 1].s !== p.s) runs.push({ s: p.s, p: [] });
+    runs[runs.length - 1].p.push(p);
+  }
+  if (runs.length > 1 && runs[0].s === runs[runs.length - 1].s) { runs[0].p = runs.pop()!.p.concat(runs[0].p); }
+  return runs.map((r) => ({ s: r.s, d: (runs.length > 1 ? "M0,0 " : "M") + r.p.map((q) => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(" L") + "Z" }));
+}
+const shapes = tiles.map((t) => ({ t, runs: lobes(t) }));
+---
+<svg viewBox="0 0 640 300" role="img" aria-label="Gallery of real spherical harmonics">
+  {shapes.map(({ t, runs }, i) => {
+    const cx = 80 + (i % 4) * 160, cy = 72 + Math.floor(i / 4) * 150;
+    return (
+      <g transform={`translate(${cx},${cy})`}>
+        <line x1="-56" y1="0" x2="56" y2="0" stroke="#e6e2d8" />
+        <line x1="0" y1="-56" x2="0" y2="56" stroke="#e6e2d8" />
+        {runs.map((r) => <path d={r.d} fill={r.s > 0 ? "#1f6fa8" : "#d1495b"} fill-opacity=".2" stroke={r.s > 0 ? "#1f6fa8" : "#d1495b"} stroke-width="1.8" stroke-linejoin="round" />)}
+        <text y="68" text-anchor="middle" class="svgmath" font-size="15">{t.name}<tspan class="svgtext" font-style="normal" font-size="10.5" dy="3">{t.sub}</tspan></text>
+        <text y="84" text-anchor="middle" class="svgtext" font-size="10.5" fill="#7d838c">l = {t.l}, m = {t.m} · {t.plane === "xz" ? "x–z" : "x–y"} slice</text>
+      </g>
+    );
+  })}
+</svg>

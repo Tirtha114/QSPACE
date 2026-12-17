@@ -1,0 +1,8 @@
+---
+interface Props { caption?: string; bleed?: boolean; label?: string }
+const { caption, bleed = false, label } = Astro.props;
+---
+<figure class={`fig${bleed ? " bleed" : ""}`}>
+  <div class="frame"><slot /></div>
+  {caption && <figcaption>{label && <b>{label}. </b>}<Fragment set:html={caption} /></figcaption>}
+</figure>

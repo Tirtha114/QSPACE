@@ -1,0 +1,44 @@
+---
+import Base from "../../layouts/Base.astro";
+import parts from "../../data/parts.json";
+import labs from "../../data/labs.json";
+import { PORTED } from "../../labs/registry";
+
+export function getStaticPaths() {
+  return parts.map((p) => ({ params: { part: p.key }, props: { part: p } }));
+}
+const { part } = Astro.props;
+const labName = Object.fromEntries(labs.map((l) => [l.id, l.name]));
+const nLabs = new Set(part.chapters.flatMap((c) => c.labs)).size;
+const i = parts.findIndex((p) => p.key === part.key);
+const prev = parts[i - 1], next = parts[i + 1];
+---
+<Base title={part.title} description={part.blurb} hue={part.hue}>
+  <main class="wrap">
+    <header class="parthead">
+      <div class="no">Part {part.roman}</div>
+      <h1>{part.title}</h1>
+      <p>{part.blurb}</p>
+      <div class="chips"><span>{part.chapters.length} chapters</span><span>{nLabs} labs</span>
+        <a class="lab" href={part.chapters[0].url}>Start with chapter 1 →</a></div>
+    </header>
+    <ol class="toclist">
+      {part.chapters.map((c, k) => (
+        <li>
+          <a href={c.url}>
+            <span class="n">{String(k + 1).padStart(2, "0")}</span>
+            <span class="b">
+              <span class="t">{c.title}</span>
+              <span class="s">{c.summary}</span>
+              {c.labs.length > 0 && <span class="labtags">{c.labs.map((id) => <i class:list={[{ live: PORTED[id] }]}>{PORTED[id] ? "● " : ""}{labName[id]}</i>)}</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <nav class="pager">
+      {prev ? <a href={`/${prev.key}/`}><small>← Part {prev.roman}</small>{prev.title}</a> : <span></span>}
+      {next ? <a class="nx" href={`/${next.key}/`}><small>Part {next.roman} →</small>{next.title}</a> : <span></span>}
+    </nav>
+  </main>
+</Base>

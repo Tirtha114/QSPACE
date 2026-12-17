@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import parts from "../data/parts.json";
+import labs from "../data/labs.json";
+const n = parts.reduce((s, p) => s + p.chapters.length, 0);
+---
+<Base title="About" nav="about">
+  <main class="wrap narrow">
+    <header class="parthead">
+      <div class="no">About</div>
+      <h1>How QSpace is built</h1>
+    </header>
+    <div class="prose">
+      <p>QSpace is a free library and laboratory for quantum physics. Its {n} chapters start from zero, with complex numbers, vectors and matrices, and climb through quantum mechanics, field theory and quantum information to solids, magnetism, superconductivity, quantum materials and chemistry. Every symbol is explained when it first appears, and every step of the maths is written out.</p>
+      <p>Its {labs.length} labs let you change the parameters of an idea and watch what happens: orbitals you can turn in 3D, Bell tests you can try to cheat, spectra, band structures, Feynman diagrams and more.</p>
+      <h2 id="the-stack">The stack</h2>
+      <p>The site is built with <strong>Astro</strong>, so every page is plain, fast HTML. Equations are typeset with <strong>KaTeX</strong> when the site is built, so they appear instantly and print sharply. Labs are written in TypeScript and run in your browser, with <strong>three.js</strong> (WebGL) for 3D. No data leaves your device.</p>
+      <h2 id="the-move">Moving from classic QSpace</h2>
+      <p>QSpace began as a Python (Streamlit) app. All of its chapters now live here; the labs are being rebuilt for the browser one part at a time. Until a lab is rebuilt, its chapter links to the classic version.</p>
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,28 @@
+---
+import labs from "../data/labs.json";
+import { PORTED } from "../labs/registry";
+
+interface Props { ids: string[] }
+const { ids } = Astro.props;
+const byId = Object.fromEntries(labs.map((l) => [l.id, l]));
+---
+{ids.map((id) => {
+  const L = byId[id];
+  const Comp = PORTED[id];
+  return (
+    <div class="labslot" id={`lab-${id}`}>
+      {Comp ? <Comp /> : L && (
+        <div class="labcard" style={`--h:${L.hue}`}>
+          <div class="gl" set:html={L.icon} />
+          <div class="tx">
+            <div class="k">Lab</div>
+            <h3>{L.title}</h3>
+            <p>{L.line}</p>
+            <p class="sub">This lab is being rebuilt to run in your browser. Until then it opens in classic QSpace.</p>
+          </div>
+          <a class="go" href={L.classic} target="_blank" rel="noopener">Open in classic QSpace ↗</a>
+        </div>
+      )}
+    </div>
+  );
+})}

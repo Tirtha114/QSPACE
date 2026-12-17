@@ -1,0 +1,52 @@
+---
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/literata";
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/jetbrains-mono";
+import "katex/dist/katex.min.css";
+import "../styles/global.css";
+
+interface Props { title: string; description?: string; hue?: string; nav?: "library" | "labs" | "about" | "" }
+const { title, description = "QSpace: a library and laboratory for quantum physics, from complex numbers to quantum materials.", hue = "#1f6fa8", nav = "library" } = Astro.props;
+const fullTitle = title === "QSpace" ? "QSpace · quantum physics, from zero" : `${title} · QSpace`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body style={`--part:${hue}`}>
+    <div class="progress"><span id="progress"></span></div>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="3" fill="#1b1f24" /><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#1f6fa8" stroke-width="1.8" /><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#d1495b" stroke-width="1.8" transform="rotate(60 16 16)" /><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#2a8f66" stroke-width="1.8" transform="rotate(-60 16 16)" /></svg>
+        QSpace
+      </a>
+      <nav class="topnav">
+        <a class:list={[{ on: nav === "library" }]} href="/">Library</a>
+        <a class:list={[{ on: nav === "labs" }]} href="/labs/">Lab bench</a>
+        <a class:list={[{ on: nav === "about" }]} href="/about/">About</a>
+      </nav>
+    </header>
+    <slot />
+    <footer>
+      <div class="foot">
+        <span>QSpace · a library and laboratory for quantum physics</span>
+        <span><a href="/">Library</a> · <a href="/labs/">Lab bench</a> · <a href="/about/">About</a></span>
+      </div>
+    </footer>
+    <script>
+      const bar = document.getElementById("progress");
+      const tick = () => {
+        const h = document.documentElement;
+        if (bar) bar.style.width = `${(100 * h.scrollTop) / Math.max(1, h.scrollHeight - h.clientHeight)}%`;
+      };
+      addEventListener("scroll", tick, { passive: true });
+      tick();
+    </script>
+  </body>
+</html>
