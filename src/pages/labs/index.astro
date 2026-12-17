@@ -11,7 +11,7 @@ const live = labs.filter((l) => PORTED[l.id]).length;
     <header class="parthead">
       <div class="no">Lab bench</div>
       <h1>Every experiment, in one place</h1>
-      <p>{labs.length} labs across the nine parts. Each one lives inside the chapter that explains it. {live} already run in your browser; the rest open in classic QSpace while they are rebuilt.</p>
+      <p>{labs.length} labs across the nine parts. Each one lives inside the chapter that explains it{live === labs.length ? ", and every one runs right here in your browser." : `. ${live} already run in your browser; the rest open in classic QSpace while they are rebuilt.`}</p>
     </header>
     <div class="filters" id="filters">
       <button class="on" data-p="all">All</button>
