@@ -1,6 +1,7 @@
 ---
 import labs from "../data/labs.json";
 import { PORTED } from "../labs/registry";
+import LiveLab from "./LiveLab.astro";
 
 interface Props { ids: string[] }
 const { ids } = Astro.props;
@@ -11,7 +12,7 @@ const byId = Object.fromEntries(labs.map((l) => [l.id, l]));
   const Comp = PORTED[id];
   return (
     <div class="labslot" id={`lab-${id}`}>
-      {Comp ? <Comp /> : L && (
+      {Comp === "live" ? <LiveLab lab={L} /> : Comp ? <Comp /> : L && (
         <div class="labcard" style={`--h:${L.hue}`}>
           <div class="gl" set:html={L.icon} />
           <div class="tx">

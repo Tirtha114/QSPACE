@@ -1,0 +1,27 @@
+---
+// A lab that runs in the browser. Its code is src/labs/live/<id>.ts (exporting `mount(root)`),
+// loaded only on pages that show it.
+interface Props { lab: { id: string; title: string; line: string; icon: string; hue: string } }
+const { lab } = Astro.props;
+---
+<section class="lab bleed live-lab" data-live-lab={lab.id} style={`--h:${lab.hue}`}>
+  <div class="lab-head">
+    <div class="ic ic-glyph" set:html={lab.icon} />
+    <div><h3>{lab.title}</h3><p>{lab.line}</p></div>
+    <span class="live"><i></i>Runs locally · instant</span>
+  </div>
+  <div class="lab-body"><p class="labnote" style="padding:0 24px 20px">Loading the lab…</p></div>
+</section>
+
+<script>
+  const loaders = import.meta.glob("../labs/live/*.ts");
+  for (const box of document.querySelectorAll<HTMLElement>("[data-live-lab]")) {
+    const id = box.dataset.liveLab!;
+    const key = Object.keys(loaders).find((k) => k.endsWith(`/${id}.ts`));
+    const body = box.querySelector<HTMLElement>(".lab-body")!;
+    if (!key) continue;
+    loaders[key]()
+      .then((m: any) => { body.innerHTML = ""; m.mount(body); })
+      .catch((e) => { body.innerHTML = `<p class="labnote" style="padding:0 24px 20px">This lab failed to load: ${String(e)}</p>`; console.error(e); });
+  }
+</script>
