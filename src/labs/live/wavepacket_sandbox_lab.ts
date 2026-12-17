@@ -1,7 +1,7 @@
 // Wave-packet sandbox: fire a Gaussian packet at a potential and watch the Schrödinger equation split, trap or bend it.
 // Split-step Fourier method on 1024 points, absorbing edges, and a transfer-matrix cross-check.
 import { C, Plot, cols, controls, el, fft, linspace, note, player, select, slider, stats, tabs, verdict } from "../kit";
-import { phaseColor, transmission, trapz } from "../qm";
+import { inkColor, phaseColor, transmission, trapz } from "../qm";
 
 const POTS = ["Barrier", "Double barrier", "Step", "Free space", "Harmonic trap", "Uniform force"];
 function regions(pot: string, V0: number, w: number): [number[], number[]] | null {
@@ -107,7 +107,7 @@ export function mount(root: HTMLElement) {
     for (let k = 0; k < N; k += 2) if (Math.abs(res.x[k]) <= 66) { xsub.push(res.x[k]); idx.push(k); }
     const Z = res.frames.map((f) => idx.map((k) => Math.sqrt(f[2 * k] ** 2 + f[2 * k + 1] ** 2)));
     carpet.setRange([-66, 66], [0, res.times[res.times.length - 1]]); carpet.clear();
-    carpet.heat(xsub, res.times, Z, (u) => { const st2 = [[255, 255, 255], [238, 244, 249], [156, 192, 222], [31, 111, 168], [15, 43, 69]], pos = [0, 0.08, 0.3, 0.6, 1]; let j = 0; while (j < 3 && u > pos[j + 1]) j++; const t = (u - pos[j]) / (pos[j + 1] - pos[j]); return st2[j].map((c, q) => c + (st2[j + 1][q] - c) * t) as [number, number, number]; });
+    carpet.heat(xsub, res.times, Z, inkColor);
     const reg = regions(s.pot, s.V0, s.w);
     if (reg && s.V0 > 0) { const edges = [-80, ...reg[0], 80]; reg[1].forEach((v, j) => { if (v > 0) carpet.poly([edges[j], edges[j + 1], edges[j + 1], edges[j]], [0, 0, res.times[res.times.length - 1], res.times[res.times.length - 1]], { fill: "rgba(217,142,43,0.18)" }); }); }
     // side panel

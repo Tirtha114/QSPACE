@@ -1,6 +1,6 @@
 // Oscillator phase space: Wigner portraits of number, coherent, squeezed and cat states, turning like a clock hand.
 import { C, Plot, type V3, View3D, cols, controls, el, linspace, note, select, slider, stats, tabs, verdict } from "../kit";
-import { hermiteFunctions, trapz } from "../qm";
+import { hermiteFunctions, signedColor, trapz } from "../qm";
 
 const STATES = ["Number state |n⟩", "Coherent state |α⟩", "Squeezed state", "Cat state |α⟩ + |−α⟩"];
 const NMAX = 60;
@@ -51,8 +51,6 @@ function wigner(c: [Float64Array, Float64Array], theta: number, lim = 5.5, n = 1
   for (const row of W) for (let i = 0; i < n; i++) row[i] *= h / Math.PI;
   return { xs, ps, W };
 }
-const DIV = [[143, 34, 50], [209, 73, 91], [255, 255, 255], [31, 111, 168], [18, 63, 97]];
-const divColor = (u: number) => { const f = Math.max(0, Math.min(1, u)) * 4, i = Math.min(3, Math.floor(f)), t = f - i; return DIV[i].map((c, k) => c + (DIV[i + 1][k] - c) * t) as [number, number, number]; };
 
 export function mount(root: HTMLElement) {
   const s = { kind: STATES[3], n: 1, amp: 2, ang: 0, r: 0.7, t: 0 };
@@ -104,7 +102,7 @@ export function mount(root: HTMLElement) {
     if (t2.classList.contains("on")) {
       v3.clear();
       const S = 1 / 5.5, step = 3;
-      const col = (w: number) => { const [r, g, b] = divColor(0.5 + w / (2 * zl)); return `rgb(${r | 0},${g | 0},${b | 0})`; };
+      const col = (w: number) => { const [r, g, b] = signedColor(0.5 + w / (2 * zl)); return `rgb(${r | 0},${g | 0},${b | 0})`; };
       for (let i = 0; i < ps.length; i += step) for (let j = 0; j + step < xs.length; j += step) v3.line([[xs[j] * S, ps[i] * S, (W[i][j] / zl) * 0.8], [xs[j + step] * S, ps[i] * S, (W[i][j + step] / zl) * 0.8]] as V3[], col(W[i][j]), 1.3);
       for (let j = 0; j < xs.length; j += step) for (let i = 0; i + step < ps.length; i += step) v3.line([[xs[j] * S, ps[i] * S, (W[i][j] / zl) * 0.8], [xs[j] * S, ps[i + step] * S, (W[i + step][j] / zl) * 0.8]] as V3[], col(W[i][j]), 1.3);
       v3.text([1.1, 0, 0], "x"); v3.text([0, 1.1, 0], "p"); v3.text([0, 0, 0.95], "W");
@@ -116,7 +114,7 @@ export function mount(root: HTMLElement) {
     const sx = Math.sqrt(Math.max(trapz(xs.map((x, j) => (x - mx) ** 2 * Px[j]), xs), 0)), sp = Math.sqrt(Math.max(trapz(ps.map((p, i) => (p - mp) ** 2 * Pp[i]), ps), 0));
     const neg = -W.flat().filter((v) => v < 0).reduce((a, v) => a + v, 0) * dx * dx;
     map.clear();
-    map.heat(xs, ps, W.map((r) => r.map((v) => 0.5 + v / (2 * zl))), divColor, 1);
+    map.heat(xs, ps, W.map((r) => r.map((v) => 0.5 + v / (2 * zl))), signedColor, 1);
     const Rr = Math.hypot(mx, mp);
     if (Rr > 0.3) map.circle(0, 0, Rr, { color: C.amber, dash: "2 3", width: 1.4 });
     top.setRange([-5.5, 5.5], [0, Math.max(...Px) * 1.1]); top.clear(); top.line(xs, Px, { color: C.cyan, width: 2.4, fill: "rgba(31,111,168,0.14)" });

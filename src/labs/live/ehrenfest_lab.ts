@@ -1,5 +1,6 @@
 // Ehrenfest and the classical limit: a quantum packet and a Newtonian particle start together; shrink ħ to keep them together longer.
 import { C, Plot, cols, controls, el, fft, note, seg, select, slider, stats, tabs } from "../kit";
+import { inkColor } from "../qm";
 
 const POTS: Record<string, [(x: number) => number, (x: number) => number]> = {
   "Harmonic  V = x²/2": [(x) => 0.5 * x * x, (x) => -x],
@@ -59,7 +60,7 @@ export function mount(root: HTMLElement) {
     const lim = Math.max(3.2, s.x0 + 1.3);
     cp.setRange([-lim, lim], [0, 25]); cp.clear();
     const sel = r.xs.map((x, j) => [x, j] as [number, number]).filter(([x]) => Math.abs(x) <= lim);
-    cp.heat(sel.map((a) => a[0]), r.t, r.carpet.map((row) => sel.map(([, j]) => Math.sqrt(row[j]))), (u) => { const st2 = [[255, 255, 255], [238, 244, 249], [156, 192, 222], [31, 111, 168], [15, 43, 69]], pos = [0, 0.08, 0.3, 0.6, 1]; let j = 0; while (j < 3 && u > pos[j + 1]) j++; const t = (u - pos[j]) / (pos[j + 1] - pos[j]); return st2[j].map((c, q) => c + (st2[j + 1][q] - c) * t) as [number, number, number]; });
+    cp.heat(sel.map((a) => a[0]), r.t, r.carpet.map((row) => sel.map(([, j]) => Math.sqrt(row[j]))), inkColor);
     cp.line(r.cl, r.t, { color: C.amber, width: 2.4 }); cp.line(r.mx, r.t, { color: C.pink, width: 1.6, dash: "2 3" });
     if (tE) cp.hline(tE, { color: C.red, width: 1.2, label: "they part ways" });
     cp.legend([{ label: "classical", color: C.amber }, { label: "⟨x⟩", color: C.pink, dash: "2 3" }]);
