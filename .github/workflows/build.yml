@@ -1,5 +1,5 @@
-# Builds the site on every push to main and puts the finished pages on the "build" branch.
-# If the build fails, its log goes to the "build-log" branch instead and "build" keeps the last good site.
+# Builds the site on every push to main and puts the finished pages on the "gh-pages" branch, which GitHub Pages serves.
+# If the build fails, its log goes to the "build-log" branch instead and "gh-pages" keeps the last good site.
 name: Build site
 
 on:
@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 15
     env:
       ASTRO_TELEMETRY_DISABLED: 1
+      SITE_BASE: /${{ github.event.repository.name }}   # the site lives at <user>.github.io/<repo>/
       REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
     steps:
       - uses: actions/checkout@v7
@@ -38,12 +39,12 @@ jobs:
         run: |
           cd dist
           touch .nojekyll   # GitHub Pages would otherwise skip the _astro folder
-          git init -q -b build
+          git init -q -b gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "Site built from ${GITHUB_SHA::7}"
-          git push -q -f "$REPO_URL" build
+          git push -q -f "$REPO_URL" gh-pages
 
       - name: Save the log if something failed
         if: failure()

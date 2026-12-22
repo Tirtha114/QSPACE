@@ -3,6 +3,9 @@
 QSpace is a library and laboratory for quantum physics: 129 chapters from complex numbers to quantum
 materials, and 83 hands-on labs. This repository is its web version, built with
 [Astro](https://astro.build), [KaTeX](https://katex.org) and [three.js](https://threejs.org).
+
+**Read it here: https://tirtha114.github.io/QSPACE/**
+
 It replaces the original Streamlit app, which stays live until every lab has been moved here.
 
 ## Run it
