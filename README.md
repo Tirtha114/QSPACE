@@ -16,6 +16,11 @@ npm run dev        # http://localhost:4321
 npm run build      # static site in dist/
 ```
 
+## Publish it
+
+Push to `main`. GitHub builds the site, puts the finished pages on the `gh-pages` branch and publishes them
+within a few minutes. If a build fails, the live site stays as it was and the log is on the `build-log` branch.
+
 ## How it is organised
 
 | Path | What lives there |
