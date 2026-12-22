@@ -38,7 +38,7 @@ const em = (s: string) => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
           <div class="chips">
             <span>{d.minutes} min read</span>
             <span>{toc.length} sections</span>
-            {labIds.length > 0 && <a class="lab" href="#the-experiment">{labIds.length > 1 ? `${labIds.length} labs inside` : live ? "Interactive lab inside" : "Lab inside"} ↓</a>}
+            {labIds.length > 0 && <a class="go" href="#the-experiment">{labIds.length > 1 ? `${labIds.length} labs inside` : live ? "Interactive lab inside" : "Lab inside"} ↓</a>}
           </div>
         </div>
         <div class="hero-art">
@@ -90,9 +90,29 @@ const em = (s: string) => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
     function spy() {
       let cur = heads[0]?.id;
       for (const el of heads) if (el.getBoundingClientRect().top < 140) cur = el.id;
+      // the last section is too short to reach the top of the window, so reaching the end of the page counts
+      const h = document.documentElement;
+      if (h.scrollTop + h.clientHeight >= h.scrollHeight - 2) cur = heads[heads.length - 1]?.id;
       links.forEach((a) => a.classList.toggle("on", a.dataset.id === cur));
+      // the labs are wide enough to run under this menu: step aside while they would overlap
+      const t = toc.getBoundingClientRect();
+      toc.classList.toggle("away", wide.some((el) => { const r = el.getBoundingClientRect(); return r.top < t.bottom && r.bottom > t.top && r.right > t.left; }));
+    }
+    const toc = document.querySelector<HTMLElement>(".toc")!, wide = [...document.querySelectorAll<HTMLElement>(".bleed")];
+    // definitions are centred on their word: slide any that would stick out of the window back inside
+    const tips = [...document.querySelectorAll<HTMLElement>(".term .tip")];
+    function placeTips() {
+      const w = document.documentElement.clientWidth;
+      for (const el of tips) {
+        el.style.setProperty("--dx", "0px");
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--dx", `${r.left < 8 ? 8 - r.left : Math.min(0, w - 8 - r.right)}px`);
+      }
     }
     addEventListener("scroll", spy, { passive: true });
+    addEventListener("resize", () => { placeTips(); spy(); });
+    document.fonts.ready.then(placeTips);
+    placeTips();
     spy();
   </script>
 </Base>

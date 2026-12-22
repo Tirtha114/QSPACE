@@ -29,5 +29,5 @@ const S = 100 / 24;
   <circle r="98" fill="url(#halo)" />
   {pts.map((p) => <circle cx={(p.x * S).toFixed(2)} cy={(-p.z * S).toFixed(2)} r="1.05" fill={p.s >= 0 ? "#1f6fa8" : "#d1495b"} opacity=".55" />)}
   <circle r="2.6" fill="#1b1f24" />
-  <text x="0" y="96" text-anchor="middle" class="svgtext" font-size="8.5">ψ₃d(z²) · 1700 samples of |ψ|²</text>
+  <text x="0" y="96" text-anchor="middle" class="svgtext" font-size="8.5">3d<tspan font-size="6.5" dy="2">z²</tspan><tspan dy="-2"> · 1700 samples</tspan> of |ψ|²</text>
 </svg>

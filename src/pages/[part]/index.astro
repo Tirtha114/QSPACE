@@ -20,7 +20,7 @@ const prev = parts[i - 1], next = parts[i + 1];
       <h1>{part.title}</h1>
       <p>{part.blurb}</p>
       <div class="chips"><span>{part.chapters.length} chapters</span><span>{nLabs} labs</span>
-        <a class="lab" href={part.chapters[0].url}>Start with chapter 1 →</a></div>
+        <a class="go" href={part.chapters[0].url}>Start with chapter 1 →</a></div>
     </header>
     <ol class="toclist">
       {part.chapters.map((c, k) => (

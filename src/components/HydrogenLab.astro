@@ -8,10 +8,10 @@
     <span class="live"><i></i>Runs locally · instant</span>
   </div>
   <div class="lab-tabs" role="tablist">
-    <button class="on" data-tab="orb">3D orbital</button>
-    <button data-tab="rad">Radial probability</button>
-    <button data-tab="slice">Cross-section</button>
-    <button data-tab="spec">Spectral lines</button>
+    <button role="tab" aria-selected="true" class="on" data-tab="orb">3D orbital</button>
+    <button role="tab" aria-selected="false" data-tab="rad">Radial probability</button>
+    <button role="tab" aria-selected="false" data-tab="slice">Cross-section</button>
+    <button role="tab" aria-selected="false" data-tab="spec">Spectral lines</button>
   </div>
 
   <!-- 3D -->
@@ -26,13 +26,14 @@
         </div>
         <div class="hint">Drag to rotate · scroll to zoom</div>
         <div class="busy" id="h3busy">computing…</div>
+        <p class="no3d" id="h3no3d" hidden>3D graphics (WebGL) are switched off or missing in this browser, so the orbital can't be drawn here. The other three tabs still work.</p>
       </div>
       <div class="ctrl">
         <div class="picker"></div>
         <h6>Show</h6>
         <div class="seg" id="h3mode"><button data-v="cloud">Electron cloud</button><button data-v="surface">Surface</button><button class="on" data-v="both">Both</button></div>
-        <h6>Surface drawn where |ψ| = <span id="h3isov">18</span>% of its peak</h6>
-        <input type="range" id="h3iso" min="4" max="60" value="18" style="width:100%" />
+        <h6>Surface drawn where <span class="sym">|ψ|</span> = <span id="h3isov">18</span>% of its peak</h6>
+        <input type="range" id="h3iso" min="2" max="60" aria-label="Surface level, percent of the peak of |ψ|" value="18" style="width:100%" />
         <div class="legend"><span><i style="background:#1f6fa8"></i>ψ &gt; 0</span><span><i style="background:#d1495b"></i>ψ &lt; 0</span><span><i style="background:#1b1f24"></i>nucleus</span></div>
         <div class="stats" id="h3stats"></div>
         <p class="labnote" id="h3note"></p>
@@ -43,8 +44,8 @@
   <!-- radial -->
   <div class="lab-panel" data-panel="rad">
     <div class="chipset" id="radchips"></div>
-    <svg class="chart" id="radchart" viewBox="0 0 900 380" style="margin-top:12px"></svg>
-    <div id="radtable" style="margin-top:6px"></div>
+    <div class="scrollx" style="margin-top:12px"><svg class="chart" id="radchart" viewBox="0 0 900 380"></svg></div>
+    <div class="scrollx" id="radtable" style="margin-top:6px"></div>
     <p class="labnote">The 1s curve peaks at exactly one Bohr radius. Orbitals with the same n but larger l have fewer radial nodes (n − l − 1 of them), and the 2s and 3s curves have small inner humps that reach in close to the nucleus. That penetration is why s electrons are bound more tightly in atoms with many electrons.</p>
   </div>
 
@@ -68,7 +69,7 @@
   <!-- spectra -->
   <div class="lab-panel" data-panel="spec">
     <div class="lab-grid">
-      <svg class="chart" id="levels" viewBox="0 0 520 460"></svg>
+      <div class="scrollx"><svg class="chart" id="levels" viewBox="0 0 520 460"></svg></div>
       <div class="ctrl">
         <h6>Electron jumps from</h6>
         <div class="seg" id="spni"></div>
@@ -93,7 +94,7 @@
   import { MarchingCubes } from "three/examples/jsm/objects/MarchingCubes.js";
   import katex from "katex";
   import {
-    orbital, radial, realY, radialCDF, radiusContaining, energyEV, orbitalLabel, LETTERS, lineNm, SERIES, wavelengthRGB, RYDBERG_EV,
+    orbital, radial, realY, radialCDF, radiusContaining, energyEV, orbitalLabel, LETTERS, lineNm, SERIES, wavelengthRGB, RYDBERG_EV, fmtEV,
   } from "../scripts/hydrogen";
 
   const lab = document.getElementById("hlab")!;
@@ -105,7 +106,7 @@
   lab.querySelectorAll<HTMLButtonElement>(".lab-tabs button").forEach((b) =>
     b.addEventListener("click", () => {
       state.tab = b.dataset.tab!;
-      lab.querySelectorAll(".lab-tabs button").forEach((x) => x.classList.toggle("on", x === b));
+      lab.querySelectorAll(".lab-tabs button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", String(x === b)); });
       lab.querySelectorAll<HTMLElement>(".lab-panel").forEach((p) => p.classList.toggle("on", p.dataset.panel === state.tab));
       if (state.tab === "rad") drawRadial();
       if (state.tab === "slice") drawSlice();
@@ -123,8 +124,8 @@
   function renderPickers() {
     const { n, l, m } = state;
     const html = `
-      <h6>Shell n</h6><div class="seg" data-k="n">${[1, 2, 3, 4].map((v) => `<button data-v="${v}" class="${v === n ? "on" : ""}">n = ${v}</button>`).join("")}</div>
-      <h6>Shape l</h6><div class="seg" data-k="l">${[0, 1, 2, 3].map((v) => `<button data-v="${v}" class="${v === l ? "on" : ""}" ${v >= n ? "disabled" : ""}>${LETTERS[v]}</button>`).join("")}</div>
+      <h6>Shell <span class="sym">n</span></h6><div class="seg" data-k="n">${[1, 2, 3, 4].map((v) => `<button data-v="${v}" class="${v === n ? "on" : ""}">n = ${v}</button>`).join("")}</div>
+      <h6>Shape <span class="sym">l</span></h6><div class="seg" data-k="l">${[0, 1, 2, 3].map((v) => `<button data-v="${v}" class="${v === l ? "on" : ""}" ${v >= n ? "disabled" : ""}>${LETTERS[v]}</button>`).join("")}</div>
       <h6>Orientation</h6><div class="seg" data-k="m">${Array.from({ length: 2 * l + 1 }, (_, i) => i - l)
         .sort((a, b) => Math.abs(a) - Math.abs(b) || b - a)
         .map((v) => `<button data-v="${v}" class="${v === m ? "on" : ""}">${labelHTML(n, l, v)}</button>`).join("")}</div>`;
@@ -145,8 +146,15 @@
 
   // ---------------- 3D scene ----------------
   const vp = q("#vp"), canvas = q<HTMLCanvasElement>("#h3d");
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // without WebGL only the 3D view is lost: the radial, cross-section and spectrum tabs must keep working
+  let renderer: THREE.WebGLRenderer | null = null;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  } catch {
+    vp.classList.add("flat");
+    q("#h3no3d").hidden = false;
+  }
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
   camera.position.set(3.4, 2.3, 2.9);
@@ -183,7 +191,20 @@
   const cloud = new THREE.Points(cloudGeo, cloudMat);
   world.add(cloud);
 
-  let ext = 10;
+  let ext = 10;      // radius holding 99.5% of the cloud: one unit in the scene
+  const ISO_MIN = 0.02;                       // lowest surface level on the slider
+  /** Shape of |R(r)|: how big its outermost lobe is next to its peak, and how far out |R| still reaches ISO_MIN of that peak. */
+  function lobes(n: number, l: number) {
+    const R = radial(n, l), rmax = 1.6 * radiusContaining(n, l, 0.995), N = 4000;
+    let peak = Math.abs(R(0)), outer = 0, prev = R(1e-6), reach = 0;
+    for (let i = 1; i <= N; i++) {
+      const v = R((rmax * i) / N);
+      if (v !== 0) { if (Math.sign(v) !== Math.sign(prev)) outer = 0; prev = v; }   // passed a node: a new lobe begins
+      outer = Math.max(outer, Math.abs(v)); peak = Math.max(peak, Math.abs(v));
+    }
+    for (let i = N; i > 0 && !reach; i--) if (Math.abs(R((rmax * i) / N)) >= ISO_MIN * peak) reach = (rmax * i) / N;
+    return { outer: outer / peak, reach };
+  }
   // mulberry32: a 32-bit generator that stays exact in JavaScript (Math.imul), so the cloud never repeats itself
   let seed = 12345;
   const rand = () => {
@@ -197,12 +218,19 @@
     const { n, l, m } = state;
     const psi = orbital(n, l, m);
     ext = radiusContaining(n, l, 0.995);
-    const h = RES / 2;
+    const { outer, reach } = lobes(n, l);
+    // s orbitals peak so sharply at the nucleus that an 18% surface would be a dot: drop the level until the outer lobe shows
+    state.iso = Math.max(ISO_MIN, Math.min(0.18, Math.round(60 * outer) / 100));
+    q<HTMLInputElement>("#h3iso").value = String(Math.round(state.iso * 100));
+    q("#h3isov").textContent = String(Math.round(state.iso * 100));
+    // the grid must hold the lowest surface completely (marching cubes stops two cells short of the edge), or lobes are cut open
+    const box = reach / 0.92, h = RES / 2;
+    mcPos.scale.setScalar(box / ext); mcNeg.scale.setScalar(box / ext);
     let mx = 0;
     for (let k = 0; k < RES; k++) for (let j = 0; j < RES; j++) for (let i = 0; i < RES; i++) {
       // marching-cubes local (fx, fy, fz) = three (x, y, z) = physics (x, z, −y)
       const fx = (i - h) / h, fy = (j - h) / h, fz = (k - h) / h;
-      const v = psi(fx * ext, -fz * ext, fy * ext);
+      const v = psi(fx * box, -fz * box, fy * box);
       grid[i + j * RES + k * RES * RES] = v;
       if (Math.abs(v) > mx) mx = Math.abs(v);
     }
@@ -266,15 +294,17 @@
     q("#h3name").innerHTML = labelHTML(n, l, m);
     const radialNodes = n - l - 1;
     q("#h3stats").innerHTML = [
-      ["Energy", `${energyEV(n).toFixed(2)} eV`, "depends only on n"],
+      ["Energy", fmtEV(energyEV(n)), "depends only on n"],
       ["Radial nodes", `${radialNodes}`, "spheres where ψ = 0"],
       ["Angular nodes", `${l}`, "planes or cones"],
       ["|L|", l ? `√${l * (l + 1)} ħ` : "0", `l = ${l}`],
     ].map(([a, b, c]) => `<div class="stat"><b>${a}</b><span>${b}</span><small>${c}</small></div>`).join("");
-    const shapes = ["a single sphere", "two lobes of opposite sign", "four lobes (or two lobes and a ring)", "six or eight lobes"];
-    const what = l === 0 ? "the only state with l = 0" : m === 0 ? "the m = 0 state itself"
-      : `a real mix of the m = +${Math.abs(m)} and m = −${Math.abs(m)} states`;
-    q("#h3note").innerHTML = `This is the real orbital chemists draw: ${what}. Its angular part gives ${shapes[l]}; ` +
+    const am = Math.abs(m), words: Record<number, string> = { 4: "four", 6: "six", 8: "eight" };
+    const shape = l === 0 ? "a single sphere" : l === 1 ? "two lobes of opposite sign"
+      : m === 0 ? `two lobes and ${l === 2 ? "a ring" : "two rings"}` : `${words[2 * am * (l - am + 1)]} lobes`;
+    const what = l === 0 ? "the only orientation an s state has" : m === 0 ? "the m = 0 state itself"
+      : `a real mix of the m = +${am} and m = −${am} states`;
+    q("#h3note").innerHTML = `This is the real orbital chemists draw: ${what}. Its angular part gives ${shape}; ` +
       `${radialNodes ? `${radialNodes} spherical node${radialNodes > 1 ? "s" : ""} hide${radialNodes > 1 ? "" : "s"} inside, so the colour flips as you go outwards` : "there is no radial node"}. ` +
       `Blue and pink mark the sign of ψ: bonds form where lobes of the same sign overlap.`;
   }
@@ -290,7 +320,7 @@
 
   function resize() {
     const w = vp.clientWidth, h = vp.clientHeight;
-    if (!w || !h) return;
+    if (!renderer || !w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
   }
@@ -299,6 +329,7 @@
   new IntersectionObserver((es) => (visible = es[0].isIntersecting)).observe(vp);
   const tmp = new THREE.Vector3();
   function loop() {
+    if (!renderer) return;
     requestAnimationFrame(loop);
     if (!visible || state.tab !== "orb") return;
     if (pop < 1) { pop = Math.min(1, pop + 0.06); const s = 0.9 + 0.1 * (1 - (1 - pop) ** 3); world.scale.setScalar(s); }
@@ -371,16 +402,18 @@
     }
     if (hoverR !== undefined) g += `<line x1="${X(hoverR)}" y1="${RT}" x2="${X(hoverR)}" y2="${RB}" stroke="#1b1f24" stroke-dasharray="3 3"/><text x="${X(hoverR) + 6}" y="${RT + 14}" font-size="12" fill="#1b1f24">r = ${hoverR.toFixed(2)} a₀</text>`;
     svg.innerHTML = g;
-    q("#radtable").innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:.84rem" class="rt"><thead><tr style="color:var(--muted);text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase"><th>Orbital</th><th>Most likely r</th><th>Average ⟨r⟩</th><th>Radial nodes</th><th>P at cursor</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+    q("#radtable").innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:.84rem" class="rt"><thead><tr style="color:var(--muted);text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase"><th>Orbital</th><th>Most likely <span class="sym">r</span></th><th>Average <span class="sym">⟨r⟩</span></th><th>Radial nodes</th><th><span class="sym">P</span> at cursor</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
     lab.querySelectorAll<HTMLElement>(".rt td, .rt th").forEach((c) => { c.style.padding = "6px 8px"; c.style.borderBottom = "1px solid var(--line)"; });
   }
-  svg.addEventListener("mousemove", (e) => {
+  const readAt = (e: PointerEvent) => {
     const b = svg.getBoundingClientRect();
     const x = ((e.clientX - b.left) / b.width) * RW;
     if (x < RL || x > RR) return;
     drawRadial(((x - RL) / (RR - RL)) * radScale.rmax);
-  });
-  svg.addEventListener("mouseleave", () => drawRadial());
+  };
+  svg.addEventListener("pointermove", readAt);
+  svg.addEventListener("pointerdown", readAt);       // a tap on a touch screen
+  svg.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") drawRadial(); });
 
   // ---------------- slice ----------------
   const sl = { plane: "xz", mode: "psi" };
@@ -398,6 +431,10 @@
       const v = sl.plane === "xz" ? psi(a, 0, b) : sl.plane === "xy" ? psi(a, b, 0) : psi(0, a, b);
       vals[j * N + i] = v; mx = Math.max(mx, Math.abs(v));
     }
+    // In a nodal plane ψ is exactly zero, but sin(π) and cos(π/2) leave rounding noise of about 1e-17.
+    // Real orbitals peak above 1e-4, so anything this small is zero and must not be scaled up to full colour.
+    const nodal = mx < 1e-9;
+    if (nodal) { vals.fill(0); mx = 0; }
     const paper = [251, 250, 246], cyan = [31, 111, 168], pink = [209, 73, 91], ink = [27, 31, 36], vio = [122, 79, 176];
     for (let k = 0; k < N * N; k++) {
       const v = vals[k] / (mx || 1);
@@ -418,7 +455,9 @@
     const [hA, vA] = { xz: ["x", "z"], xy: ["x", "y"], yz: ["y", "z"] }[sl.plane]!;
     q("#slh").textContent = hA; q("#slv").textContent = vA;
     q("#slscale").textContent = `box half-width ${E.toFixed(0)} a₀`;
-    q("#slnote").innerHTML = sl.mode === "psi"
+    q("#slnote").innerHTML = nodal
+      ? `The whole ${hA}–${vA} plane is a <b>node</b> of ${labelHTML(n, l, m)}: ψ = 0 everywhere in it, so there is nothing to draw. Try another plane.`
+      : sl.mode === "psi"
       ? `White curves are <b>nodes</b>, where ψ = 0 and the electron is never found. ${labelHTML(n, l, m)} has ${n - l - 1} radial (circles) and ${l} angular (lines or cones) nodes in all. Some angular nodes lie in the slice and some cut across it, so try all three planes.`
       : `The log scale shows the faint outer regions too. Probability falls off exponentially, as e<sup>−2r/n a₀</sup>, so bigger n means a bigger, more diffuse atom.`;
   }
@@ -434,15 +473,24 @@
     q("#spni").innerHTML = [2, 3, 4, 5, 6, 7].map((v) => `<button data-v="${v}" class="${v === sp.ni ? "on" : ""}">${v}</button>`).join("");
     q("#spnf").innerHTML = [1, 2, 3, 4, 5, 6].map((v) => `<button data-v="${v}" class="${v === sp.nf ? "on" : ""}" ${v >= sp.ni ? "disabled" : ""}>${v}</button>`).join("");
     const nm = lineNm(sp.ni, sp.nf), col = colorOf(nm), E = RYDBERG_EV * (1 / sp.nf ** 2 - 1 / sp.ni ** 2);
-    let g = `<line x1="40" y1="${EY(0)}" x2="500" y2="${EY(0)}" stroke="#d4cfc2" stroke-dasharray="4 4"/><text x="500" y="${EY(0) - 6}" text-anchor="end" font-size="11" fill="#7d838c">0 eV · ionised</text>`;
+    let g = `<line x1="40" y1="${EY(0)}" x2="500" y2="${EY(0)}" stroke="#d4cfc2" stroke-dasharray="4 4"/><text x="40" y="${EY(0) - 6}" font-size="11" fill="#7d838c">0 eV · ionised</text>`;
+    let labelY = Infinity;
     for (let n = 1; n <= 7; n++) {
-      const on = n === sp.ni || n === sp.nf;
+      const on = n === sp.ni || n === sp.nf, ly = EY(energyEV(n));
       g += `<g class="lvl" data-n="${n}" style="cursor:pointer"><rect x="40" y="${EY(energyEV(n)) - 6}" width="330" height="12" fill="transparent"/><line x1="60" x2="360" y1="${EY(energyEV(n))}" y2="${EY(energyEV(n))}" stroke="${on ? "#1b1f24" : "#c9c3b5"}" stroke-width="${on ? 3 : 1.6}" stroke-linecap="round"/></g>`;
-      if (n <= 4 || on) g += `<text x="372" y="${EY(energyEV(n)) + 4}" font-size="12" fill="${on ? "#1b1f24" : "#7d838c"}" font-weight="${on ? 600 : 400}">n = ${n} · ${energyEV(n).toFixed(2)} eV</text>`;
+      if (n <= 4 || on) {
+        // the upper levels crowd together: move a label up until it clears the one below, and tie it to its level
+        labelY = Math.min(ly, labelY - 15);
+        if (ly - labelY > 1) g += `<path d="M364 ${ly}L376 ${labelY}" stroke="#c9c3b5" fill="none"/>`;
+        g += `<text x="380" y="${labelY + 4}" font-size="12" fill="${on ? "#1b1f24" : "#7d838c"}" font-weight="${on ? 600 : 400}">n = ${n} · ${fmtEV(energyEV(n))}</text>`;
+      }
     }
     const x = 210, y1 = EY(energyEV(sp.ni)), y2 = EY(energyEV(sp.nf));
-    g += `<defs><marker id="sparr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker><filter id="glow"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
-    g += `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2 - 6}" stroke="${col}" stroke-width="8" opacity=".35" filter="url(#glow)"/><line x1="${x}" y1="${y1}" x2="${x}" y2="${y2 - 4}" stroke="${col}" stroke-width="4" marker-end="url(#sparr)"/>`;
+    // the arrowhead shrinks with the gap, so that even 7 → 6, under 3 px tall, still points down
+    const head = Math.max(6, Math.min(20, 0.7 * (y2 - y1))), neck = Math.max(y1, y2 - head);
+    g += `<defs><filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="520" height="460"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
+    g += `<line x1="${x}" y1="${y1}" x2="${x}" y2="${neck}" stroke="${col}" stroke-width="8" opacity=".35" filter="url(#glow)"/><line x1="${x}" y1="${y1}" x2="${x}" y2="${neck}" stroke="${col}" stroke-width="${0.2 * head}"/>`;
+    g += `<path class="jump" d="M${x - head / 2} ${y2 - head}H${x + head / 2}L${x} ${y2}Z" fill="${col}"/>`;
     // the emitted photon as a little wave
     let w = "";
     for (let i = 0; i <= 60; i++) { const t = i / 60; w += `${i ? "L" : "M"}${(x + 14 + 120 * t).toFixed(1)},${((y1 + y2) / 2 + 9 * Math.sin(t * 2 * Math.PI * 4)).toFixed(1)}`; }

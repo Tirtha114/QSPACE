@@ -5,7 +5,7 @@ const ex = [-0.56, 0.4], ey = [0.96, 0.1], ez = [0, -1];
 const P = (x: number, y: number, z: number) => [O[0] + S * (x * ex[0] + y * ey[0] + z * ez[0]), O[1] + S * (x * ex[1] + y * ey[1] + z * ez[1])];
 const pts = (f: (t: number) => number[], a: number, b: number, n = 60) =>
   Array.from({ length: n + 1 }, (_, i) => { const t = a + ((b - a) * i) / n; const [x, y, z] = f(t); return P(x, y, z).map((v) => v.toFixed(1)).join(","); }).join(" ");
-const th = (52 * Math.PI) / 180, ph = (38 * Math.PI) / 180, r = 1;
+const th = (52 * Math.PI) / 180, ph = (62 * Math.PI) / 180, r = 1;
 const tip = P(r * Math.sin(th) * Math.cos(ph), r * Math.sin(th) * Math.sin(ph), r * Math.cos(th));
 const foot = P(r * Math.sin(th) * Math.cos(ph), r * Math.sin(th) * Math.sin(ph), 0);
 const thArc = pts((t) => [0.33 * Math.sin(t) * Math.cos(ph), 0.33 * Math.sin(t) * Math.sin(ph), 0.33 * Math.cos(t)], 0, th, 30);
@@ -35,7 +35,7 @@ const mid = P(0.5 * Math.sin(th) * Math.cos(ph), 0.5 * Math.sin(th) * Math.sin(p
   <line x1={O[0]} y1={O[1]} x2={tip[0]} y2={tip[1]} stroke="#2a8f66" stroke-width="2.6" marker-end="url(#sc-p)" />
   <circle cx={tip[0]} cy={tip[1]} r="5" fill="#2a8f66" />
   <circle cx={O[0]} cy={O[1]} r="3.5" fill="#1b1f24" />
-  <text x={mid[0] - 22} y={mid[1] - 4} class="svgmath" font-size="18" fill="#2a8f66">r</text>
+  <text x={mid[0] + 8} y={mid[1] + 15} class="svgmath" font-size="18" fill="#2a8f66">r</text>
   <text x={thLab[0] + 2} y={thLab[1] - 4} class="svgmath" font-size="17" fill="#7a4fb0">θ</text>
   <text x={phLab[0] - 4} y={phLab[1] + 18} class="svgmath" font-size="17" fill="#d98e2b">φ</text>
   <text x={tip[0] + 10} y={tip[1] - 8} class="svgtext" font-size="13">(r, θ, φ)</text>

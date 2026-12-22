@@ -1,8 +1,11 @@
 // Hydrogen atom: exact radial functions, real spherical harmonics, energies and spectral lines.
 // Atomic units throughout: lengths in Bohr radii a0, energies in eV where stated.
 
-export const RYDBERG_EV = 13.6057;
-export const R_H = 1.0967758e7; // Rydberg constant for hydrogen, 1/m
+export const R_H = 1.0967758e7; // Rydberg constant for hydrogen (nucleus free to move), 1/m
+export const RYDBERG_EV = 1.239841984e-6 * R_H; // the same constant as an energy, hc·R_H = 13.598 eV, so energies and wavelengths agree
+
+/** An energy as text, with a proper minus sign. */
+export const fmtEV = (e: number, digits = 2) => `${e.toFixed(digits).replace("-", "−")} eV`;
 
 function factorial(n: number): number {
   let f = 1;

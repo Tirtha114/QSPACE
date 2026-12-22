@@ -62,11 +62,16 @@ a { color: inherit; }
 .chapters span { color: #a5a9af; cursor: default; }
 .chapters a.on { background: var(--card); color: var(--ink); box-shadow: var(--shadow); font-weight: 600; }
 .chapters a.on::before { color: var(--part); }
+.toc { transition: opacity .2s, visibility .2s; }
+.toc.away { opacity: 0; visibility: hidden; }
 .toc h6 { margin: 0 0 10px; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
 .toc a { display: block; padding: 5px 0 5px 14px; margin-left: -1px; border-left: 2px solid transparent; font-size: .84rem; line-height: 1.35; color: var(--muted); text-decoration: none; transition: color .2s, border-color .2s; }
 .toc a.on { color: var(--ink); border-color: var(--part); }
 .toc .labjump { margin-top: 18px; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--ink); color: #fff; text-decoration: none; font-size: .84rem; }
+
+/* symbols inside capitalised labels: n is not N, and ψ is not Ψ */
+.sym { text-transform: none; }
 
 /* ---------- hero ---------- */
 .page { min-width: 0; padding: 34px 0 80px; }
@@ -76,7 +81,7 @@ a { color: inherit; }
 .hero .dek { font-style: italic; color: var(--ink-2); font-size: 1.08rem; margin: 0 0 18px; max-width: 60ch; }
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--sans); font-size: .8rem; line-height: 1.4; }
 .chips span, .chips a { padding: 4px 11px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); border: 1px solid var(--line); }
-.chips a.lab { background: var(--ink); color: #fff; border-color: var(--ink); text-decoration: none; }
+.chips a.go { background: var(--ink); color: #fff; border-color: var(--ink); text-decoration: none; }
 .hero-art svg { width: 100%; height: auto; display: block; }
 
 .plain { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; margin: 8px 0 34px; box-shadow: var(--shadow); max-width: var(--measure); }
@@ -105,10 +110,10 @@ a { color: inherit; }
 
 /* glossary terms with hover definitions */
 .term { position: relative; border-bottom: 1.5px dotted var(--part); cursor: help; }
-.term .tip { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%) translateY(4px); width: min(270px, 72vw);
+.term .tip { position: absolute; left: calc(50% + var(--dx, 0px)); bottom: calc(100% + 10px); transform: translateX(-50%) translateY(4px); width: min(270px, 72vw);
   background: var(--ink); color: #f3f1ea; font-family: var(--sans); font-size: .8rem; line-height: 1.45; padding: 10px 12px;
   border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 30; box-shadow: 0 12px 30px -10px rgba(0,0,0,.35); }
-.term .tip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--ink); }
+.term .tip::after { content: ""; position: absolute; top: 100%; left: calc(50% - var(--dx, 0px)); margin-left: -6px; border: 6px solid transparent; border-top-color: var(--ink); }
 .term:hover .tip, .term:focus .tip { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* ---------- callouts ---------- */
@@ -131,8 +136,11 @@ a { color: inherit; }
 .fig figcaption { font-family: var(--sans); font-size: .84rem; line-height: 1.5; color: var(--ink-2); margin-top: 10px; padding: 0 4px; }
 .fig figcaption b { color: var(--ink); }
 .fig svg { display: block; width: 100%; height: auto; }
-.svgtext { font-family: var(--sans); fill: var(--ink-2); }
-.svgmath { font-family: "KaTeX_Math", var(--serif); font-style: italic; fill: var(--ink); }
+.svgtext { font-family: var(--sans); }
+.svgmath { font-family: "KaTeX_Math", var(--serif); font-style: italic; }
+/* only a default: a CSS fill would beat the fill="…" that the figures set on their coloured labels */
+.svgtext:not([fill]) { fill: var(--ink-2); }
+.svgmath:not([fill]) { fill: var(--ink); }
 
 /* small interactive widgets inside the text */
 .widget-row { display: flex; align-items: center; gap: 14px; font-family: var(--sans); font-size: .86rem; color: var(--ink-2); margin-top: 10px; flex-wrap: wrap; }
@@ -178,6 +186,8 @@ input[type="range"] { accent-color: var(--ink); width: 160px; }
 .viewport .tools { position: absolute; right: 12px; top: 12px; display: flex; gap: 8px; }
 .viewport .busy { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(251,250,246,.5); font-size: .85rem; color: var(--ink-2); opacity: 0; transition: opacity .15s; pointer-events: none; }
 .viewport .busy.on { opacity: 1; }
+.viewport .no3d { position: absolute; inset: 0; margin: auto; height: fit-content; max-width: 34ch; text-align: center; font-size: .9rem; line-height: 1.5; color: var(--ink-2); }
+.viewport .no3d[hidden], .viewport.flat :is(.axl, .tools, .hint) { display: none; }
 .ctrl h6 { margin: 16px 0 7px; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .ctrl h6:first-child { margin-top: 0; }
 .ctrl .seg { flex-wrap: wrap; }
@@ -226,6 +236,14 @@ footer { border-top: 1px solid var(--line); padding: 26px 32px 40px; font-family
   .lab-head .live { display: none; }
   .lab-tabs { overflow-x: auto; scrollbar-width: none; }
   .lab-tabs button { white-space: nowrap; }
+}
+/* on a phone, drawings keep a readable size and scroll sideways instead of shrinking their text to 5 px */
+@media (max-width: 620px) {
+  .scrollx, .fig .frame { overflow-x: auto; }
+  .fig .frame > svg, .scrollx > svg { width: 560px; max-width: none; }
+  .scrollx > #radchart { width: 760px; }
+  .fig .frame:has(> .veff) { overflow-x: visible; }
+  .viewport .hint { display: none; }
 }
 
 /* =================== site pages =================== */
