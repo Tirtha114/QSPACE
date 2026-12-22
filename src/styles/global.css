@@ -244,6 +244,9 @@ footer { border-top: 1px solid var(--line); padding: 26px 32px 40px; font-family
   .scrollx > #radchart { width: 760px; }
   .fig .frame:has(> .veff) { overflow-x: visible; }
   .viewport .hint { display: none; }
+  .prose table { display: block; overflow-x: auto; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { overflow-wrap: break-word; hyphens: auto; }
 }
 
 /* =================== site pages =================== */
