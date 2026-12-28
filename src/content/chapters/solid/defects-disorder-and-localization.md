@@ -6,7 +6,7 @@ order: 17
 summary: "Point defects and why they exist at every temperature, colour centres and the NV centre, diffusion, dislocations and why metals bend, alloys and order–disorder, glasses, and Anderson localisation."
 plain: "No real crystal is perfect. Missing atoms, extra atoms and impurities are present at every temperature, and they make salt crystals coloured, let atoms diffuse, and make semiconductors useful. Lines of misfit called dislocations explain why metals bend instead of shattering. Enough disorder can even trap electrons in place, turning a would-be metal into an insulator."
 refs: ["N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Harcourt, 1976), ch. 30", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 19–22", "P. W. Anderson, 'Absence of diffusion in certain random lattices', Phys. Rev. 109, 1492 (1958)"]
-labs: []
+labs: ["disorder_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=defects-disorder-and-localization"
 ---

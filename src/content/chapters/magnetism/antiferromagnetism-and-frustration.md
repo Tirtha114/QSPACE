@@ -6,7 +6,7 @@ order: 5
 summary: "Néel's two-sublattice theory, parallel and perpendicular susceptibility, spin flop, ferrimagnets (magnetite, ferrites, garnets), geometric frustration, spin ice and its Pauling entropy, spin glasses, and the map of magnetic models."
 plain: "When neighbouring spins prefer to point opposite ways, the crystal splits into interlocking sublattices with opposite magnetisation, and the total moment cancels. If the two sublattices are unequal, a net moment survives: ferrites. On triangular arrangements the spins cannot all be antiparallel, and this frustration can stop order altogether, giving exotic states like spin ice, whose disorder mimics the hydrogen arrangement in water ice."
 refs: ["J. M. D. Coey, *Magnetism and Magnetic Materials* (Cambridge, 2010), ch. 6", "N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Harcourt, 1976), ch. 33", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 12"]
-labs: []
+labs: ["afm_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=antiferromagnetism-and-frustration"
 ---

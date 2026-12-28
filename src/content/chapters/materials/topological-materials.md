@@ -6,7 +6,7 @@ order: 3
 summary: "From Chern insulators to time-reversal-invariant topological insulators: the Haldane and Kane–Mele models, the Z₂ invariant, HgTe quantum wells, 3D topological insulators with Dirac surface states, Weyl and Dirac semimetals with Fermi arcs, crystalline and higher-order topology, and the tenfold way."
 plain: "Some insulators are insulating only inside: their surfaces are forced to conduct, with electrons whose spin is locked to their direction of motion so that ordinary impurities cannot turn them back. The difference between these and ordinary insulators is a topological number of the bulk bands, like the number of holes in a doughnut. Related metals, called Weyl semimetals, contain points that act as sources of a fictitious magnetic field in momentum space, and leave open arcs of states on their surfaces."
 refs: ["R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 27–28", "M. Z. Hasan and C. L. Kane, 'Colloquium: Topological insulators', Rev. Mod. Phys. 82, 3045 (2010)", "X.-L. Qi and S.-C. Zhang, 'Topological insulators and superconductors', Rev. Mod. Phys. 83, 1057 (2011)", "N. P. Armitage, E. J. Mele and A. Vishwanath, 'Weyl and Dirac semimetals in three-dimensional solids', Rev. Mod. Phys. 90, 015001 (2018)"]
-labs: ["ssh_lab"]
+labs: ["haldane_lab", "ssh_lab"]
 minutes: 6
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=topological-materials"
 ---

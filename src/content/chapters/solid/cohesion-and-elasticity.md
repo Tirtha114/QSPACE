@@ -6,7 +6,7 @@ order: 10
 summary: "Why solids hold together: van der Waals, ionic, covalent, metallic and hydrogen bonding, Lennard-Jones lattice sums, Madelung constants and Born–Mayer repulsion; then strain, stress, elastic constants and sound."
 plain: "Atoms stick together in solids for different reasons. Noble gases cling through fleeting fluctuating dipoles, salts through the attraction of oppositely charged ions, diamond through shared electron pairs, metals through a sea of shared electrons. Each kind of glue gives a typical binding energy and stiffness. Squeeze or shear a crystal and it pushes back according to a small table of elastic constants, which also sets the speed of sound."
 refs: ["N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Harcourt, 1976), ch. 19–20 and 22", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 3", "R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 2 and Appendix F"]
-labs: []
+labs: ["cohesion_lab"]
 minutes: 6
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=cohesion-and-elasticity"
 ---

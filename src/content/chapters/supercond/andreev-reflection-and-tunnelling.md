@@ -6,7 +6,7 @@ order: 4
 summary: "Tunnelling spectroscopy of the gap, Andreev reflection at normal–superconductor interfaces and the BTK picture, measuring spin polarisation, Andreev bound states in SNS junctions, and the proximity effect."
 plain: "If an electron from a normal metal hits a superconductor with too little energy to enter, it can still get in by grabbing a partner and entering as a pair, sending back a hole along its own path. This Andreev reflection doubles the conductance of a clean contact and lets superconductivity leak into neighbouring metals. Tunnelling through a thin insulator instead maps out the energy gap directly."
 refs: ["N. B. Kopnin, *Introduction to the Theory of Superconductivity* (lecture notes, Cryocourse, Helsinki, 2009), ch. 3", "M. Tinkham, *Introduction to Superconductivity*, 2nd ed. (McGraw-Hill, 1996), ch. 3 and 11", "G. E. Blonder, M. Tinkham and T. M. Klapwijk, Phys. Rev. B 25, 4515 (1982)"]
-labs: []
+labs: ["andreev_lab"]
 minutes: 4
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=andreev-reflection-and-tunnelling"
 ---

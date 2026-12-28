@@ -6,7 +6,7 @@ order: 4
 summary: "Dirac electrons in graphene with pseudospin and Berry phase π, Klein tunnelling and minimal conductivity, bilayer graphene, transition-metal dichalcogenides with valley physics and strong excitons, van der Waals heterostructures, moiré superlattices and magic-angle graphene, and 2D magnets."
 plain: "Graphene is a single sheet of carbon atoms, and its electrons move as if they had no mass, behaving like light rather than like ordinary particles. Stacking such atom-thin sheets, like Lego, creates materials that never existed before. Twisting two layers by about one degree slows the electrons almost to a halt, and their mutual repulsion then produces insulators, magnets and superconductors that can be switched with a gate voltage."
 refs: ["C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 18", "R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 2, 14 and 22", "A. H. Castro Neto et al., 'The electronic properties of graphene', Rev. Mod. Phys. 81, 109 (2009)", "E. Y. Andrei and A. H. MacDonald, 'Graphene bilayers with a twist', Nat. Mater. 19, 1265 (2020)"]
-labs: ["band_lab"]
+labs: ["graphene_lab", "band_lab"]
 minutes: 6
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=graphene-and-two-dimensional-materials"
 ---

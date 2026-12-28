@@ -817,7 +817,9 @@
     "title": "Free Electrons in Metals",
     "key": "Free Electrons in Metals",
     "summary": "The Drude model and what it gets right (Ohm's law, why metals shine, the Hall effect), the Sommerfeld gas with Fermi–Dirac statistics, heat capacity, Wiedemann–Franz, and the failures that force us to include the lattice.",
-    "labs": [],
+    "labs": [
+     "free_electron_lab"
+    ],
     "url": "/solid/free-electrons-in-metals/"
    },
    {
@@ -825,7 +827,9 @@
     "title": "Crystal Lattices and Symmetry",
     "key": "Crystal Lattices and Symmetry",
     "summary": "Bravais lattices and primitive cells, lattices with a basis and the common crystal structures, Miller indices, why only 1-, 2-, 3-, 4- and 6-fold rotations are allowed, the counting of symmetry groups, and quasicrystals.",
-    "labs": [],
+    "labs": [
+     "crystal_lab"
+    ],
     "url": "/solid/crystal-lattices-and-symmetry/"
    },
    {
@@ -833,7 +837,9 @@
     "title": "Reciprocal Lattice and Diffraction",
     "key": "Reciprocal Lattice and Diffraction",
     "summary": "The reciprocal lattice and Brillouin zones, the Bragg and von Laue conditions and why they agree, the Ewald sphere, structure factors and extinction rules, thermal vibrations, and X-ray, neutron and electron diffraction.",
-    "labs": [],
+    "labs": [
+     "diffraction_lab"
+    ],
     "url": "/solid/reciprocal-lattice-and-diffraction/"
    },
    {
@@ -871,7 +877,9 @@
     "title": "Transport and the Boltzmann Equation",
     "key": "Transport and the Boltzmann Equation",
     "summary": "The Boltzmann equation, the relaxation-time solution, conductivity as a Fermi-surface property, thermoelectric effects and the Mott formula, Matthiessen's rule, umklapp, and why resistance goes as T⁵ and then T.",
-    "labs": [],
+    "labs": [
+     "transport_lab"
+    ],
     "url": "/solid/transport-and-the-boltzmann-equation/"
    },
    {
@@ -880,6 +888,7 @@
     "key": "Fermi Surfaces and Quantum Oscillations",
     "summary": "Landau levels and Onsager's rule, the de Haas–van Alphen and Shubnikov–de Haas effects, the Lifshitz–Kosevich formula, the Fermi surfaces of real metals, and photoemission.",
     "labs": [
+     "fermi_surface_lab",
      "qhall_lab"
     ],
     "url": "/solid/fermi-surfaces-and-quantum-oscillations/"
@@ -889,7 +898,9 @@
     "title": "Electron Interactions and Screening",
     "key": "Electron Interactions and Screening",
     "summary": "Hartree and Hartree–Fock for the electron gas, exchange and correlation energies, Thomas–Fermi and Lindhard screening, Friedel oscillations, plasmons, the Wigner crystal, and Landau's Fermi liquid.",
-    "labs": [],
+    "labs": [
+     "screening_lab"
+    ],
     "url": "/solid/electron-interactions-and-screening/"
    },
    {
@@ -897,7 +908,9 @@
     "title": "Cohesion and Elasticity",
     "key": "Cohesion and Elasticity",
     "summary": "Why solids hold together: van der Waals, ionic, covalent, metallic and hydrogen bonding, Lennard-Jones lattice sums, Madelung constants and Born–Mayer repulsion; then strain, stress, elastic constants and sound.",
-    "labs": [],
+    "labs": [
+     "cohesion_lab"
+    ],
     "url": "/solid/cohesion-and-elasticity/"
    },
    {
@@ -945,7 +958,9 @@
     "title": "Dielectrics, Optics and Ferroelectrics",
     "key": "Dielectrics, Optics and Ferroelectrics",
     "summary": "Local fields and Clausius–Mossotti, electronic, ionic and orientational polarisability, the Lyddane–Sachs–Teller relation and polaritons, Kramers–Kronig, excitons, Raman scattering, and Landau theory of ferroelectrics.",
-    "labs": [],
+    "labs": [
+     "dielectric_lab"
+    ],
     "url": "/solid/dielectrics-optics-and-ferroelectrics/"
    },
    {
@@ -963,7 +978,9 @@
     "title": "Defects, Disorder and Localization",
     "key": "Defects, Disorder and Localization",
     "summary": "Point defects and why they exist at every temperature, colour centres and the NV centre, diffusion, dislocations and why metals bend, alloys and order–disorder, glasses, and Anderson localisation.",
-    "labs": [],
+    "labs": [
+     "disorder_lab"
+    ],
     "url": "/solid/defects-disorder-and-localization/"
    }
   ]
@@ -981,7 +998,9 @@
     "title": "Magnetostatics and Magnetic Units",
     "key": "Magnetostatics and Magnetic Units",
     "summary": "Magnetic moments and the Bohr magneton, the fields B, H and M, demagnetising fields and shape anisotropy, energy, forces and torques, hysteresis loops, units, and why classical physics predicts no magnetism at all.",
-    "labs": [],
+    "labs": [
+     "demag_lab"
+    ],
     "url": "/magnetism/magnetostatics-and-magnetic-units/"
    },
    {
@@ -1019,7 +1038,9 @@
     "title": "Antiferromagnetism and Frustration",
     "key": "Antiferromagnetism and Frustration",
     "summary": "Néel's two-sublattice theory, parallel and perpendicular susceptibility, spin flop, ferrimagnets (magnetite, ferrites, garnets), geometric frustration, spin ice and its Pauling entropy, spin glasses, and the map of magnetic models.",
-    "labs": [],
+    "labs": [
+     "afm_lab"
+    ],
     "url": "/magnetism/antiferromagnetism-and-frustration/"
    },
    {
@@ -1028,6 +1049,7 @@
     "key": "Spin Waves and Magnetic Resonance",
     "summary": "Magnons in ferro- and antiferromagnets, Bloch's T^{3/2} law, the Bloch equations, NMR and MRI, EPR, ferromagnetic resonance with the Kittel formula and Gilbert damping, and local probes.",
     "labs": [
+     "magnon_lab",
      "bloch_sphere"
     ],
     "url": "/magnetism/spin-waves-and-magnetic-resonance/"
@@ -1057,7 +1079,9 @@
     "title": "Spintronics and Magnetic Recording",
     "key": "Spintronics and Magnetic Recording",
     "summary": "Spin-polarised currents, giant and tunnelling magnetoresistance, spin-transfer and spin–orbit torques, MRAM, spin Hall effects, skyrmions, antiferromagnetic spintronics, and how hard disks work.",
-    "labs": [],
+    "labs": [
+     "spintronics_lab"
+    ],
     "url": "/magnetism/spintronics-and-magnetic-recording/"
    },
    {
@@ -1095,7 +1119,9 @@
     "title": "Ginzburg–Landau Theory and Vortices",
     "key": "Ginzburg–Landau Theory and Vortices",
     "summary": "The Ginzburg–Landau free energy and equations, the coherence length and penetration depth, κ and the sign of the interface energy, Abrikosov vortices and their lattice, H_c1 and H_c2, pinning and critical currents, and fluctuations.",
-    "labs": [],
+    "labs": [
+     "vortex_lab"
+    ],
     "url": "/supercond/ginzburg-landau-theory-and-vortices/"
    },
    {
@@ -1113,7 +1139,9 @@
     "title": "Andreev Reflection and Tunnelling",
     "key": "Andreev Reflection and Tunnelling",
     "summary": "Tunnelling spectroscopy of the gap, Andreev reflection at normal–superconductor interfaces and the BTK picture, measuring spin polarisation, Andreev bound states in SNS junctions, and the proximity effect.",
-    "labs": [],
+    "labs": [
+     "andreev_lab"
+    ],
     "url": "/supercond/andreev-reflection-and-tunnelling/"
    },
    {
@@ -1132,6 +1160,7 @@
     "key": "Superconducting Qubits",
     "summary": "Quantising a circuit: charging energy and Coulomb blockade, charge and phase as conjugate variables, Bloch bands of a junction, macroscopic quantum tunnelling and dissipation, parity effects, and the charge qubit, transmon, flux qubit and fluxonium with circuit QED readout.",
     "labs": [
+     "transmon_lab",
      "josephson_lab"
     ],
     "url": "/supercond/superconducting-qubits/"
@@ -1141,7 +1170,9 @@
     "title": "Unconventional and High-Temperature Superconductors",
     "key": "Unconventional and High-Temperature Superconductors",
     "summary": "Pairing symmetry beyond s-wave; cuprates, their phase diagram and the d-wave proof; iron-based, heavy-fermion, ruthenate and other families; MgB₂ and hydrides under pressure; topological superconductors and Majorana modes; applications.",
-    "labs": [],
+    "labs": [
+     "pairing_lab"
+    ],
     "url": "/supercond/unconventional-and-high-temperature-superconductors/"
    }
   ]
@@ -1180,6 +1211,7 @@
     "key": "Topological Materials",
     "summary": "From Chern insulators to time-reversal-invariant topological insulators: the Haldane and Kane–Mele models, the Z₂ invariant, HgTe quantum wells, 3D topological insulators with Dirac surface states, Weyl and Dirac semimetals with Fermi arcs, crystalline and higher-order topology, and the tenfold way.",
     "labs": [
+     "haldane_lab",
      "ssh_lab"
     ],
     "url": "/materials/topological-materials/"
@@ -1190,6 +1222,7 @@
     "key": "Graphene and Two-Dimensional Materials",
     "summary": "Dirac electrons in graphene with pseudospin and Berry phase π, Klein tunnelling and minimal conductivity, bilayer graphene, transition-metal dichalcogenides with valley physics and strong excitons, van der Waals heterostructures, moiré superlattices and magic-angle graphene, and 2D magnets.",
     "labs": [
+     "graphene_lab",
      "band_lab"
     ],
     "url": "/materials/graphene-and-two-dimensional-materials/"
@@ -1240,7 +1273,8 @@
     "key": "Atomic Structure",
     "summary": "Many-electron atoms in the central-field approximation: atomic units, screening and orbital ordering, the periodic table and its trends, term symbols and LS versus jj coupling, the Zeeman effect, X-ray spectra and Moseley's law, relativistic chemistry, and the Thomas–Fermi atom.",
     "labs": [
-     "hydrogen_lab"
+     "hydrogen_lab",
+     "kohn_sham_lab"
     ],
     "url": "/chemistry/atomic-structure/"
    },
@@ -1249,7 +1283,9 @@
     "title": "The Many-Electron Problem",
     "key": "The Many-Electron Problem",
     "summary": "The full Hamiltonian of electrons and nuclei, the Born–Oppenheimer approximation and its breakdown, exact theorems (variational, Hellmann–Feynman, virial, cusp), density matrices and the exchange–correlation hole, the exponential wall, and the map of approximation methods.",
-    "labs": [],
+    "labs": [
+     "two_electron_lab"
+    ],
     "url": "/chemistry/the-many-electron-problem/"
    },
    {
@@ -1268,7 +1304,8 @@
     "key": "Molecular Orbitals",
     "summary": "LCAO molecular orbitals: H₂⁺ and the secular equations, bonding and antibonding with overlap, diatomic MO diagrams and bond order, paramagnetic O₂, heteronuclear molecules, Hückel theory and aromaticity, Walsh diagrams, frontier orbitals and the Woodward–Hoffmann rules.",
     "labs": [
-     "lcao_lab"
+     "lcao_lab",
+     "huckel_lab"
     ],
     "url": "/chemistry/molecular-orbitals/"
    },
@@ -1297,7 +1334,9 @@
     "title": "Density Functional Theory",
     "key": "Density Functional Theory",
     "summary": "From Thomas–Fermi to the Hohenberg–Kohn theorems and Levy's constrained search; the Kohn–Sham system and self-consistency; what the eigenvalues mean and the band-gap problem; LDA, GGA, meta-GGA, hybrids, DFT+U and van der Waals functionals; successes and failures.",
-    "labs": [],
+    "labs": [
+     "kohn_sham_lab"
+    ],
     "url": "/chemistry/density-functional-theory/"
    },
    {
@@ -1305,7 +1344,9 @@
     "title": "Pseudopotentials and Basis Sets",
     "key": "Pseudopotentials and Basis Sets",
     "summary": "Choosing a basis: plane waves, Gaussians, numerical orbitals, grids; pseudopotentials from OPW to norm-conserving, ultrasoft and PAW; augmented methods (APW, LAPW, KKR, LMTO); Brillouin-zone sampling; iterative eigensolvers and linear scaling.",
-    "labs": [],
+    "labs": [
+     "basis_lab"
+    ],
     "url": "/chemistry/pseudopotentials-and-basis-sets/"
    },
    {
@@ -1313,7 +1354,9 @@
     "title": "Excited States: GW and TDDFT",
     "key": "Excited States: GW and TDDFT",
     "summary": "Quasiparticles and the one-particle Green's function, the Dyson equation and Hedin's equations, the GW approximation and band gaps, Bethe–Salpeter excitons and optical spectra, and time-dependent DFT from Runge–Gross to Casida and real-time propagation.",
-    "labs": [],
+    "labs": [
+     "quasiparticle_lab"
+    ],
     "url": "/chemistry/excited-states-gw-and-tddft/"
    },
    {
@@ -1321,7 +1364,9 @@
     "title": "Forces, Dynamics and Response",
     "key": "Forces, Dynamics and Response",
     "summary": "Hellmann–Feynman forces and Pulay corrections, the stress theorem, structure optimisation and prediction, Born–Oppenheimer and Car–Parrinello molecular dynamics, machine-learned potentials, phonons by frozen phonons and perturbation theory, Born charges, and free energies.",
-    "labs": [],
+    "labs": [
+     "molecular_dynamics_lab"
+    ],
     "url": "/chemistry/forces-dynamics-and-response/"
    },
    {
@@ -1329,7 +1374,9 @@
     "title": "Wannier Functions and Polarization",
     "key": "Wannier Functions and Polarization",
     "summary": "Wannier functions and their gauge freedom, maximally localised Wannier functions, disentanglement, Wannier interpolation and tight-binding models, the Berry-phase theory of polarisation, the quantum of polarisation, the localisation tensor and orbital magnetisation.",
-    "labs": [],
+    "labs": [
+     "wannier_lab"
+    ],
     "url": "/chemistry/wannier-functions-and-polarization/"
    },
    {
@@ -1337,7 +1384,9 @@
     "title": "Computational Chemistry",
     "key": "Computational Chemistry",
     "summary": "Computational chemistry in practice: potential energy surfaces, optimisation and transition states, vibrational frequencies and thermochemistry, reaction rates and transition-state theory, Marcus electron-transfer theory, solvation and QM/MM, semiempirical methods, accuracy versus cost, and machine learning.",
-    "labs": [],
+    "labs": [
+     "reaction_lab"
+    ],
     "url": "/chemistry/computational-chemistry/"
    }
   ]

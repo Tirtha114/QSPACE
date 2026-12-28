@@ -6,7 +6,7 @@ order: 6
 summary: "Quantising a circuit: charging energy and Coulomb blockade, charge and phase as conjugate variables, Bloch bands of a junction, macroscopic quantum tunnelling and dissipation, parity effects, and the charge qubit, transmon, flux qubit and fluxonium with circuit QED readout."
 plain: "An electrical circuit made of superconductors is a single quantum object, even though it is big enough to see. Its current and voltage can be in superposition, its energy comes in discrete levels, and its phase can tunnel through a barrier. Engineers use these facts to make artificial atoms, the qubits of today's leading quantum processors. The 2025 Nobel Prize in Physics recognised the experiments that first showed this."
 refs: ["N. B. Kopnin, *Introduction to the Theory of Superconductivity* (lecture notes, Cryocourse, Helsinki, 2009), ch. 5–6", "J. Koch et al., 'Charge-insensitive qubit design derived from the Cooper pair box', Phys. Rev. A 76, 042319 (2007)", "A. Blais, A. L. Grimsmo, S. M. Girvin and A. Wallraff, 'Circuit quantum electrodynamics', Rev. Mod. Phys. 93, 025005 (2021)"]
-labs: ["josephson_lab"]
+labs: ["transmon_lab", "josephson_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=superconducting-qubits"
 ---

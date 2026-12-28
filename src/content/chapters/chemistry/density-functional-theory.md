@@ -6,7 +6,7 @@ order: 7
 summary: "From Thomas–Fermi to the Hohenberg–Kohn theorems and Levy's constrained search; the Kohn–Sham system and self-consistency; what the eigenvalues mean and the band-gap problem; LDA, GGA, meta-GGA, hybrids, DFT+U and van der Waals functionals; successes and failures."
 plain: "Instead of the impossibly complicated many-electron wavefunction, density functional theory works with the electron density, a function of just three coordinates. A theorem guarantees that the density alone fixes everything about the ground state. Kohn and Sham turned this into a practical recipe: solve for imaginary non-interacting electrons that have the same density, and put all the hard many-body physics into one term that must be approximated. It is the most used method in physics and chemistry, accurate enough for structures and energies, with known blind spots."
 refs: ["R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 6–9 and Appendices A–B", "W. Kohn, 'Nobel lecture: Electronic structure of matter', Rev. Mod. Phys. 71, 1253 (1999)"]
-labs: []
+labs: ["kohn_sham_lab"]
 minutes: 7
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=density-functional-theory"
 ---

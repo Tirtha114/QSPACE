@@ -6,7 +6,7 @@ order: 2
 summary: "The full Hamiltonian of electrons and nuclei, the Born–Oppenheimer approximation and its breakdown, exact theorems (variational, Hellmann–Feynman, virial, cusp), density matrices and the exchange–correlation hole, the exponential wall, and the map of approximation methods."
 plain: "Chemistry and materials science are, in principle, solved: the equation is known. In practice the wavefunction of N electrons lives in 3N dimensions, and storing it for even a modest molecule would need more numbers than there are atoms in the universe. Everything in this part of the site is a way around that wall: separating slow nuclei from fast electrons, using exact theorems, and replacing the wavefunction by simpler objects such as orbitals or the electron density."
 refs: ["R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 1 and 3 and Appendix C", "A. Szabo and N. S. Ostlund, *Modern Quantum Chemistry* (Dover, 1996), ch. 1–2", "T. Helgaker, P. Jørgensen and J. Olsen, *Molecular Electronic-Structure Theory* (Wiley, 2000), ch. 1"]
-labs: []
+labs: ["two_electron_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=the-many-electron-problem"
 ---

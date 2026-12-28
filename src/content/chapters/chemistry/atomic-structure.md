@@ -6,7 +6,7 @@ order: 1
 summary: "Many-electron atoms in the central-field approximation: atomic units, screening and orbital ordering, the periodic table and its trends, term symbols and LS versus jj coupling, the Zeeman effect, X-ray spectra and Moseley's law, relativistic chemistry, and the Thomas–Fermi atom."
 plain: "Hydrogen can be solved exactly; every other atom cannot, because its electrons repel each other. The workable picture is that each electron moves in the average field of the nucleus and the other electrons, which screen part of the nuclear charge. That simple picture explains the shape of the periodic table, why atoms get smaller across a row, and why gold is yellow and mercury is a liquid: near heavy nuclei electrons move fast enough for relativity to matter."
 refs: ["R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 10", "P. Atkins and R. Friedman, *Molecular Quantum Mechanics*, 5th ed. (Oxford, 2011), ch. 7", "G. W. F. Drake (ed.), *Springer Handbook of Atomic, Molecular, and Optical Physics* (2006)"]
-labs: ["hydrogen_lab"]
+labs: ["hydrogen_lab", "kohn_sham_lab"]
 minutes: 8
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=atomic-structure"
 ---

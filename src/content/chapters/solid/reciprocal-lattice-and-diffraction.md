@@ -6,7 +6,7 @@ order: 3
 summary: "The reciprocal lattice and Brillouin zones, the Bragg and von Laue conditions and why they agree, the Ewald sphere, structure factors and extinction rules, thermal vibrations, and X-ray, neutron and electron diffraction."
 plain: "Shine X-rays on a crystal and they come out only in certain sharp directions, because waves scattered from the regularly spaced atoms add up in some directions and cancel in all others. The set of allowed directions forms a second lattice, the reciprocal lattice, which is the natural home of wavevectors. The brightness of each spot tells you what sits inside the unit cell. This is how almost every crystal structure, from salt to DNA, has been solved."
 refs: ["N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Harcourt, 1976), ch. 5–6", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 2", "R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 4"]
-labs: []
+labs: ["diffraction_lab"]
 minutes: 7
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=reciprocal-lattice-and-diffraction"
 ---

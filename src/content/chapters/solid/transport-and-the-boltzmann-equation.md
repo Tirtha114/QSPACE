@@ -6,7 +6,7 @@ order: 7
 summary: "The Boltzmann equation, the relaxation-time solution, conductivity as a Fermi-surface property, thermoelectric effects and the Mott formula, Matthiessen's rule, umklapp, and why resistance goes as T⁵ and then T."
 plain: "Electrons in a metal are pushed by fields and knocked about by impurities and vibrating atoms. The Boltzmann equation keeps track of how many electrons are moving with each momentum, balancing pushing against scattering. From it come electrical and thermal conductivity, thermoelectric voltages, and the familiar rule that a metal's resistance rises with temperature, steeply at low temperature and linearly near room temperature."
 refs: ["N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Harcourt, 1976), ch. 13, 16 and 26", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 6"]
-labs: []
+labs: ["transport_lab"]
 minutes: 6
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=transport-and-the-boltzmann-equation"
 ---

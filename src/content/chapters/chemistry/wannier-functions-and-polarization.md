@@ -6,7 +6,7 @@ order: 11
 summary: "Wannier functions and their gauge freedom, maximally localised Wannier functions, disentanglement, Wannier interpolation and tight-binding models, the Berry-phase theory of polarisation, the quantum of polarisation, the localisation tensor and orbital magnetisation."
 plain: "Electrons in a crystal are spread over the whole solid, which hides the chemistry of bonds. Wannier functions repackage them into localised orbitals sitting on bonds and atoms. Their centres answer a question that puzzled physicists for decades: how to define the electric polarisation of an infinite crystal. The answer is a Berry phase, the same geometry that underlies topological materials."
 refs: ["R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 23–24", "N. Marzari, A. A. Mostofi, J. R. Yates, I. Souza and D. Vanderbilt, 'Maximally localized Wannier functions: Theory and applications', Rev. Mod. Phys. 84, 1419 (2012)", "R. Resta, 'Macroscopic polarization in crystalline dielectrics: the geometric phase approach', Rev. Mod. Phys. 66, 899 (1994)"]
-labs: []
+labs: ["wannier_lab"]
 minutes: 4
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=wannier-functions-and-polarization"
 ---

@@ -1,7 +1,7 @@
 # QSpace (web)
 
 QSpace is a library and laboratory for quantum physics: 129 chapters from complex numbers to quantum
-materials, and 83 hands-on labs. This repository is its web version, built with
+materials, and 110 hands-on labs. This repository is its web version, built with
 [Astro](https://astro.build), [KaTeX](https://katex.org) and [three.js](https://threejs.org).
 
 **Read it here: https://tirtha114.github.io/QSPACE/**
@@ -49,3 +49,10 @@ and leaves hand-made `.mdx` chapters alone.
 2. Add it to `PORTED` in `src/labs/registry.ts` under the lab's id (see `src/data/labs.json`).
 
 The chapter that hosts it, the lab bench and the home page pick it up automatically.
+
+## Adding a lab that exists only here
+
+1. Write `src/labs/live/<id>.ts`, exporting `mount(root)`. The building blocks are in `src/labs/kit.ts`; shared physics is
+   in `solid.ts`, `chem.ts`, `qm.ts` and `qft.ts` next to it.
+2. Describe it in `src/data/web-labs.json` (title, one line, icon, host chapters).
+3. Run `python tools/add_web_labs.py`. Regenerating the chapters keeps these labs.

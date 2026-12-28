@@ -353,7 +353,9 @@ type Item3 =
   | { k: "pts"; p: V3[]; colors: string[]; size: number }
   | { k: "line"; p: V3[]; color: string; width: number; dash?: number[] }
   | { k: "arrow"; a: V3; b: V3; color: string; width: number; label?: string }
-  | { k: "text"; p: V3; s: string; color: string; size: number };
+  | { k: "text"; p: V3; s: string; color: string; size: number }
+  | { k: "balls"; p: V3[]; colors: string[]; r: number[]; bonds: [number, number][] }
+  | { k: "face"; p: V3[]; color: string; opacity: number };
 
 /** A light orthographic 3D view: physics axes (z up), a unit sphere, points, curves, arrows and labels. */
 export class View3D {
@@ -388,6 +390,10 @@ export class View3D {
   line(p: V3[], color: string, width = 2, dash?: number[]) { this.items.push({ k: "line", p, color, width, dash }); }
   arrow(a: V3, b: V3, color: string, width = 3, label?: string) { this.items.push({ k: "arrow", a, b, color, width, label }); }
   text(p: V3, s: string, color = C.ink2, size = 13) { this.items.push({ k: "text", p, s, color, size }); }
+  /** Shaded spheres (radii in the same units as the positions) joined by bonds, drawn back to front. */
+  balls(p: V3[], colors: string[], r: number[], bonds: [number, number][] = []) { this.items.push({ k: "balls", p, colors, r, bonds }); }
+  /** A flat see-through polygon. */
+  face(p: V3[], color: string, opacity = 0.3) { this.items.push({ k: "face", p, color, opacity }); }
   draw() {
     const g = this.g, S = this.size;
     g.clearRect(0, 0, S, S);
@@ -420,6 +426,19 @@ export class View3D {
         g.strokeStyle = g.fillStyle = it.color; g.lineWidth = it.width; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke();
         if (L > 4) { const ux = (c - a) / L, uy = (d - b) / L, h = 9 + it.width; g.beginPath(); g.moveTo(c, d); g.lineTo(c - ux * h - uy * h * 0.5, d - uy * h + ux * h * 0.5); g.lineTo(c - ux * h + uy * h * 0.5, d - uy * h - ux * h * 0.5); g.fill(); }
         if (it.label) { g.font = "600 13px 'Instrument Sans Variable', sans-serif"; g.fillText(it.label, c + 6, d - 6); }
+      } else if (it.k === "balls") {
+        const Q = it.p.map((p) => this.P(p)), u = S * 0.33;
+        const parts = [...Q.map((q, i) => ({ d: q[2], i, b: -1 })), ...it.bonds.map(([a, b], j) => ({ d: (Q[a][2] + Q[b][2]) / 2 - 1e-6, i: -1, b: j }))].sort((a, b) => a.d - b.d);
+        for (const { i, b } of parts) {
+          if (b >= 0) { const [a, c] = it.bonds[b]; g.strokeStyle = "#a9a392"; g.lineWidth = 3; g.beginPath(); g.moveTo(Q[a][0], Q[a][1]); g.lineTo(Q[c][0], Q[c][1]); g.stroke(); continue; }
+          const [x, y] = Q[i], r = it.r[i] * u, sh = g.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.05, x, y, r);
+          sh.addColorStop(0, "#ffffff"); sh.addColorStop(0.35, it.colors[i]); sh.addColorStop(1, it.colors[i]);
+          g.fillStyle = sh; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.strokeStyle = "rgba(27,31,36,.45)"; g.lineWidth = 0.8; g.stroke();
+        }
+      } else if (it.k === "face") {
+        g.globalAlpha = it.opacity; g.fillStyle = it.color; g.beginPath();
+        it.p.forEach((p, i) => { const [x, y] = this.P(p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill();
+        g.globalAlpha = 1; g.strokeStyle = it.color; g.lineWidth = 1.4; g.stroke();
       } else {
         const [x, y] = this.P(it.p); g.fillStyle = it.color; g.font = `${it.size}px 'Instrument Sans Variable', sans-serif`; g.fillText(it.s, x, y);
       }

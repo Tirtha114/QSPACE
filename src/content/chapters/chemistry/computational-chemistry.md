@@ -6,7 +6,7 @@ order: 12
 summary: "Computational chemistry in practice: potential energy surfaces, optimisation and transition states, vibrational frequencies and thermochemistry, reaction rates and transition-state theory, Marcus electron-transfer theory, solvation and QM/MM, semiempirical methods, accuracy versus cost, and machine learning."
 plain: "Computers now predict molecular shapes, reaction rates, colours and spectra routinely, and guide the design of drugs, catalysts and batteries. A working chemist chooses a method by balancing accuracy against cost, finds the lowest-energy structures and the mountain passes between them, adds vibrational and thermal corrections, and accounts for the surrounding solvent. This chapter is the practical toolkit built on the theory of the previous chapters."
 refs: ["F. Jensen, *Introduction to Computational Chemistry*, 3rd ed. (Wiley, 2017)", "C. J. Cramer, *Essentials of Computational Chemistry*, 2nd ed. (Wiley, 2004)", "R. A. Marcus, 'Electron transfer reactions in chemistry: theory and experiment', Rev. Mod. Phys. 65, 599 (1993)"]
-labs: []
+labs: ["reaction_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=computational-chemistry"
 ---

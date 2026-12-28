@@ -6,7 +6,7 @@ order: 2
 summary: "The Ginzburg–Landau free energy and equations, the coherence length and penetration depth, κ and the sign of the interface energy, Abrikosov vortices and their lattice, H_c1 and H_c2, pinning and critical currents, and fluctuations."
 plain: "Ginzburg and Landau described a superconductor by a single complex number at each point, measuring how strongly it is superconducting and with what phase. Writing down the simplest energy allowed by symmetry explains almost all large-scale behaviour. In many superconductors it predicts that magnetic field enters as tiny whirlpools of current, each carrying exactly one flux quantum, which arrange into a regular lattice and must be pinned in place for the material to carry big currents."
 refs: ["N. B. Kopnin, *Introduction to the Theory of Superconductivity* (lecture notes, Cryocourse, Helsinki, 2009), ch. 1", "M. Tinkham, *Introduction to Superconductivity*, 2nd ed. (McGraw-Hill, 1996), ch. 4–5", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 10"]
-labs: []
+labs: ["vortex_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=ginzburg-landau-theory-and-vortices"
 ---

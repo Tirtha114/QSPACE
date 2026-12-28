@@ -6,7 +6,7 @@ order: 15
 summary: "Local fields and Clausius–Mossotti, electronic, ionic and orientational polarisability, the Lyddane–Sachs–Teller relation and polaritons, Kramers–Kronig, excitons, Raman scattering, and Landau theory of ferroelectrics."
 plain: "An electric field pulls the electron clouds and ions of an insulator slightly apart, so the material becomes polarised and weakens the field inside. How strongly, and at which frequencies, decides its colour, transparency and refractive index. Light and lattice vibrations can merge into mixed waves. In some crystals the ions shift spontaneously, giving a built-in polarisation that can be flipped: ferroelectrics, used in memories, sensors and actuators."
 refs: ["N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Harcourt, 1976), ch. 27", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 14–16", "R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 21"]
-labs: []
+labs: ["dielectric_lab"]
 minutes: 6
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=dielectrics-optics-and-ferroelectrics"
 ---

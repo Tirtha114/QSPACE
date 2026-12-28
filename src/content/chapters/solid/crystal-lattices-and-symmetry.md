@@ -6,7 +6,7 @@ order: 2
 summary: "Bravais lattices and primitive cells, lattices with a basis and the common crystal structures, Miller indices, why only 1-, 2-, 3-, 4- and 6-fold rotations are allowed, the counting of symmetry groups, and quasicrystals."
 plain: "In a crystal the same arrangement of atoms repeats endlessly, like wallpaper in three dimensions. The repeating pattern is described by a lattice of points plus a small group of atoms attached to each point. Only a handful of lattice types are possible, and symmetry restricts the allowed rotations to two-, three-, four- and six-fold. Knowing the lattice is the first step to knowing how electrons and vibrations move through the solid."
 refs: ["N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Harcourt, 1976), ch. 4 and 7", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 1", "R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 4"]
-labs: []
+labs: ["crystal_lab"]
 minutes: 7
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=crystal-lattices-and-symmetry"
 ---

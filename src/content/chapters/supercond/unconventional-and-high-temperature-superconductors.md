@@ -6,7 +6,7 @@ order: 7
 summary: "Pairing symmetry beyond s-wave; cuprates, their phase diagram and the d-wave proof; iron-based, heavy-fermion, ruthenate and other families; MgB₂ and hydrides under pressure; topological superconductors and Majorana modes; applications."
 plain: "Since 1986 superconductors have been found that BCS phonon theory cannot easily explain, working up to about 130 K at ambient pressure. In many of them the electron pairs have a more complicated shape, changing sign around the Fermi surface, and magnetism seems to provide the glue. Under huge pressures hydrogen-rich compounds superconduct near room temperature through ordinary phonons. Some superconductors may host exotic Majorana particles useful for fault-tolerant quantum computing."
 refs: ["M. Tinkham, *Introduction to Superconductivity*, 2nd ed. (McGraw-Hill, 1996), ch. 9", "B. Keimer, S. A. Kivelson, M. R. Norman, S. Uchida and J. Zaanen, 'From quantum matter to high-temperature superconductivity in copper oxides', Nature 518, 179 (2015)", "C. C. Tsuei and J. R. Kirtley, 'Pairing symmetry in cuprate superconductors', Rev. Mod. Phys. 72, 969 (2000)", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 10"]
-labs: []
+labs: ["pairing_lab"]
 minutes: 6
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=unconventional-and-high-temperature-superconductors"
 ---

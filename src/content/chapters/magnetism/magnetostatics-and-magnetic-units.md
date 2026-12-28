@@ -6,7 +6,7 @@ order: 1
 summary: "Magnetic moments and the Bohr magneton, the fields B, H and M, demagnetising fields and shape anisotropy, energy, forces and torques, hysteresis loops, units, and why classical physics predicts no magnetism at all."
 plain: "Every magnet is made of tiny circulating currents and spinning electrons, each acting as a small compass needle. Adding them up gives the magnetisation of a material. Magnets also make fields that act back on themselves, which is why the shape of a magnet matters as much as what it is made of. A surprising theorem says classical physics predicts no magnetism whatsoever; every magnet is a quantum object."
 refs: ["J. M. D. Coey, *Magnetism and Magnetic Materials* (Cambridge, 2010), ch. 1–2", "N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Harcourt, 1976), ch. 31"]
-labs: []
+labs: ["demag_lab"]
 minutes: 6
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=magnetostatics-and-magnetic-units"
 ---

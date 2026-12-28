@@ -6,7 +6,7 @@ order: 8
 summary: "Landau levels and Onsager's rule, the de Haas–van Alphen and Shubnikov–de Haas effects, the Lifshitz–Kosevich formula, the Fermi surfaces of real metals, and photoemission."
 plain: "Electrons circling in a magnetic field can only take orbits of certain sizes. As the field is turned up, these allowed orbits sweep through the Fermi surface one by one, and the magnetisation and resistance of a pure metal wobble periodically. The rhythm of the wobbles measures cross-sections of the Fermi surface with astonishing precision. Today photoemission experiments also photograph the bands directly."
 refs: ["N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Harcourt, 1976), ch. 14–15", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 9"]
-labs: ["qhall_lab"]
+labs: ["fermi_surface_lab", "qhall_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=fermi-surfaces-and-quantum-oscillations"
 ---

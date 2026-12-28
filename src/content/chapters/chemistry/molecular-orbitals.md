@@ -6,7 +6,7 @@ order: 4
 summary: "LCAO molecular orbitals: H₂⁺ and the secular equations, bonding and antibonding with overlap, diatomic MO diagrams and bond order, paramagnetic O₂, heteronuclear molecules, Hückel theory and aromaticity, Walsh diagrams, frontier orbitals and the Woodward–Hoffmann rules."
 plain: "In a molecule electrons are not owned by single atoms but spread over the whole molecule in molecular orbitals, built by adding and subtracting atomic orbitals. Adding piles electrons between the nuclei and glues them; subtracting pushes electrons out and weakens the bond. Filling these orbitals explains why oxygen is magnetic, why benzene is unusually stable, and which chemical reactions are allowed when a molecule is heated or lit."
 refs: ["P. Atkins and R. Friedman, *Molecular Quantum Mechanics*, 5th ed. (Oxford, 2011), ch. 8", "A. Szabo and N. S. Ostlund, *Modern Quantum Chemistry* (Dover, 1996), ch. 3", "R. Hoffmann, 'Building bridges between inorganic and organic chemistry', Nobel lecture (1981)"]
-labs: ["lcao_lab"]
+labs: ["lcao_lab", "huckel_lab"]
 minutes: 6
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=molecular-orbitals"
 ---

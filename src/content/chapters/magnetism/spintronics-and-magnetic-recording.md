@@ -6,7 +6,7 @@ order: 9
 summary: "Spin-polarised currents, giant and tunnelling magnetoresistance, spin-transfer and spin–orbit torques, MRAM, spin Hall effects, skyrmions, antiferromagnetic spintronics, and how hard disks work."
 plain: "Electrons carry spin as well as charge. In a magnet, spin-up and spin-down electrons flow differently, so the resistance of a stack of magnetic layers depends on whether their magnetisations point the same way. That effect made hard-disk read heads sensitive enough for the data explosion. Run the idea backwards and a spin-polarised current can flip a magnet without any magnetic field: the basis of magnetic memory chips."
 refs: ["J. M. D. Coey, *Magnetism and Magnetic Materials* (Cambridge, 2010), ch. 14", "I. Žutić, J. Fabian and S. Das Sarma, 'Spintronics: fundamentals and applications', Rev. Mod. Phys. 76, 323 (2004)"]
-labs: []
+labs: ["spintronics_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=spintronics-and-magnetic-recording"
 ---

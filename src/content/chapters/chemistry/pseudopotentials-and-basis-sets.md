@@ -6,7 +6,7 @@ order: 8
 summary: "Choosing a basis: plane waves, Gaussians, numerical orbitals, grids; pseudopotentials from OPW to norm-conserving, ultrasoft and PAW; augmented methods (APW, LAPW, KKR, LMTO); Brillouin-zone sampling; iterative eigensolvers and linear scaling."
 plain: "To solve the electronic equations on a computer, wavefunctions must be written in terms of building blocks: waves, bells or numbers on a grid. Electrons near the nucleus wiggle fiercely and would need enormous numbers of building blocks, so one replaces the nucleus and its tightly bound core electrons by a smooth effective potential that the chemically active electrons cannot tell apart from the real thing. Choosing these ingredients well decides whether a calculation takes seconds or years."
 refs: ["R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 11–18 and Appendices L–M", "N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Harcourt, 1976), ch. 11", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 9"]
-labs: []
+labs: ["basis_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=pseudopotentials-and-basis-sets"
 ---

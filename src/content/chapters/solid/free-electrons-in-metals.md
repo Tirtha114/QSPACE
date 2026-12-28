@@ -6,7 +6,7 @@ order: 1
 summary: "The Drude model and what it gets right (Ohm's law, why metals shine, the Hall effect), the Sommerfeld gas with Fermi–Dirac statistics, heat capacity, Wiedemann–Franz, and the failures that force us to include the lattice."
 plain: "A metal conducts because some of its electrons are not tied to any atom. Treating them as a gas of tiny balls that bounce off the ions explains Ohm's law and why metals shine. But it gets heat capacity badly wrong, until one remembers that electrons obey the exclusion principle: almost all of them are frozen deep in a sea of filled states, and only those near the top can do anything. That single idea, due to Sommerfeld, fixes most of the puzzles. The rest need the crystal lattice."
 refs: ["N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Harcourt, 1976), ch. 1–3", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 6"]
-labs: []
+labs: ["free_electron_lab"]
 minutes: 8
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=free-electrons-in-metals"
 ---

@@ -6,7 +6,7 @@ order: 9
 summary: "Quasiparticles and the one-particle Green's function, the Dyson equation and Hedin's equations, the GW approximation and band gaps, Bethe–Salpeter excitons and optical spectra, and time-dependent DFT from Runge–Gross to Casida and real-time propagation."
 plain: "Ground-state methods tell you where atoms sit and how much energy holds them. Spectroscopy asks something else: what does it cost to add or remove an electron, or to lift one into an excited state while it stays bound to its hole? Green's-function methods answer the first question accurately, fixing the band-gap problem of ordinary density functional theory. Excitons and optical spectra need a further step, and time-dependent DFT offers a cheaper route that works well for molecules."
 refs: ["R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 7 and 21, Appendices D–E", "G. Onida, L. Reining and A. Rubio, 'Electronic excitations: density-functional versus many-body Green's-function approaches', Rev. Mod. Phys. 74, 601 (2002)"]
-labs: []
+labs: ["quasiparticle_lab"]
 minutes: 4
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=excited-states-gw-and-tddft"
 ---

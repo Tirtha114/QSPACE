@@ -6,7 +6,7 @@ order: 9
 summary: "Hartree and Hartree–Fock for the electron gas, exchange and correlation energies, Thomas–Fermi and Lindhard screening, Friedel oscillations, plasmons, the Wigner crystal, and Landau's Fermi liquid."
 plain: "Electrons repel each other strongly, so why does treating them as independent work so well? Two reasons. Each electron is surrounded by a hole where other electrons avoid it, which screens its charge over a short distance. And Landau showed that the low-energy excitations of an interacting metal still behave like electrons, only with altered mass and magnetism. Where these ideas break down, in one dimension, in very dilute gases and in strange metals, new physics appears."
 refs: ["N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Harcourt, 1976), ch. 17", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 14", "R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 5"]
-labs: []
+labs: ["screening_lab"]
 minutes: 6
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=electron-interactions-and-screening"
 ---
