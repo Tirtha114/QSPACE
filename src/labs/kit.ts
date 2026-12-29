@@ -602,7 +602,7 @@ export function bench<S extends object>(parent: HTMLElement, load: () => Promise
     if (view) { view.show(on); return; }
     if (!on || asked) return;
     asked = true;
-    loadGL().then(() => Promise.all([import("./bench"), load()])).then(([B, m]) => { view = new B.BenchView(host, cv, tools, m, s); host.classList.remove("wait"); })
+    loadGL().then(() => Promise.all([import("./bench"), load()])).then(([B, m]) => { view = new B.BenchView(host, cv, tools, m, s); })
       .catch((e) => { host.classList.add("none"); console.warn("3D bench not shown:", e); });
   }, { rootMargin: "200px" }).observe(host);
   return { el: host, set: (p) => { Object.assign(s, p); view?.set(s); }, foot: (h) => { if (ft.innerHTML !== h) ft.innerHTML = h; } };

@@ -2,7 +2,7 @@
 // A scene (src/labs/scenes/*.ts) exports build(bench, state) and returns { update(state), tick(t, dt) }.
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { dispose, dropShadow, env, frame, paint, rim, span } from "./gl";
+import { dispose, dropShadow, env, frame, paint, renderer, rim, span } from "./gl";
 import type { Rig, RigModule } from "./kit";
 
 export { THREE, dispose, span, rim };
@@ -239,7 +239,7 @@ export class Bench {
 /** Runs one bench: camera, frame loop, labels and buttons. */
 export class BenchView<S extends object> {
   b = new Bench(); rig: Rig<S>; private host: HTMLElement; private cv: HTMLCanvasElement; private g: CanvasRenderingContext2D; private s: S; private seen = true; private dirty = true; private raf = 0; private t0 = 0; private t = 0;
-  private want: { az: number; el: number; zoom: number }; private now: { az: number; el: number; zoom: number }; private names: boolean; private q = Math.min(1.5, devicePixelRatio || 1); private caps: HTMLElement[]; private slow = 0; private still = matchMedia("(prefers-reduced-motion: reduce)").matches; private touched = false;
+  private want: { az: number; el: number; zoom: number }; private now: { az: number; el: number; zoom: number }; private names: boolean; private q = Math.min(1.5, devicePixelRatio || 1); private caps: HTMLElement[]; private slow = 0; private still = matchMedia("(prefers-reduced-motion: reduce)").matches; private touched = false; private ready = false; private shown = false;
   constructor(host: HTMLElement, cv: HTMLCanvasElement, tools: HTMLElement, m: RigModule<S>, s: S) {
     this.host = host; this.cv = cv; this.caps = [...host.querySelectorAll<HTMLElement>(".bench-cap b, .bench-cap span"), tools]; this.g = cv.getContext("2d")!; this.s = s;
     this.rig = m.build(this.b, s); this.rig.update?.(s);
@@ -256,7 +256,8 @@ export class BenchView<S extends object> {
     cv.addEventListener("pointermove", (e) => { if (!drag) return; this.want.az -= (e.clientX - drag[0]) * 0.006; this.want.el = Math.max(this.b.lo, Math.min(this.b.hi, this.want.el + (e.clientY - drag[1]) * 0.005)); drag = [e.clientX, e.clientY]; this.poke(); });
     for (const n of ["pointerup", "pointercancel"]) cv.addEventListener(n, () => (drag = null));
     new ResizeObserver(() => this.poke()).observe(host);
-    this.poke();
+    // let the graphics card prepare its programs in the background first, so the page keeps scrolling smoothly
+    renderer().compileAsync(this.b.scene, this.b.cam).catch(() => {}).then(() => { this.ready = true; this.poke(); });
   }
   set(s: S) { this.s = s; this.dirty = true; this.poke(); }
   show(v: boolean) {
@@ -267,7 +268,7 @@ export class BenchView<S extends object> {
   private poke() { if (!this.raf && this.seen) { this.t0 = 0; this.raf = requestAnimationFrame(this.frame); } }
   private frame = (ts: number) => {
     this.raf = 0;
-    if (!this.seen || !this.cv.isConnected || !this.cv.offsetParent) return;
+    if (!this.ready || !this.seen || !this.cv.isConnected || !this.cv.offsetParent) return;
     const raw = this.t0 ? (ts - this.t0) / 1000 : 1 / 60, dt = Math.min(0.05, raw); this.t0 = ts; this.t += dt;
     // fewer pixels on a slow computer, never a slower experiment
     this.slow = raw > 0.045 && raw < 0.4 ? this.slow + 1 : Math.max(0, this.slow - 1); if (this.slow > 40 && this.q > 0.75) { this.q = Math.max(0.75, this.q * 0.8); this.slow = 0; }
@@ -288,6 +289,7 @@ export class BenchView<S extends object> {
     b.cam.updateProjectionMatrix(); b.cam.updateMatrixWorld();
     paint(b.scene, b.cam, this.g, Math.round(W * f), Math.round(H * f), W, H);
     if (this.names) this.label(W, H, dpr);
+    if (!this.shown) { this.shown = true; this.host.classList.remove("wait"); }          // the "setting up" message stays until there is a picture
   }
   private label(W: number, H: number, s: number) {
     const g = this.g, w = W / s, h = H / s, o = this.host.getBoundingClientRect(), p = v3(0, 0, 0);
