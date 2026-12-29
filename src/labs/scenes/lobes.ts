@@ -1,0 +1,23 @@
+// A quantity that depends on direction, drawn as a solid shape: scattering into each angle, or the gap of a superconductor.
+import { THREE, mat, rim, type Bench } from "../bench";
+
+export interface S { kind: "scatter" | "gap"; r: number[]; sign?: number[]; k?: number; note?: string; warm?: number }   // scatter: size at θ = 0…π; gap: |Δ| at φ = 0…2π with its sign
+export function build(b: Bench, s0: S) {
+  const sc = s0.kind === "scatter"; b.table(24, 12); b.view(0.62, 0.34, 12.6, [0, 1.95, 0]); const Y = 2.15; let mesh: THREE.Mesh | null = null, s = s0, key = "";
+  const skin = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.2, clearcoat: 1, transparent: true, opacity: sc ? 0.8 : 0.95, side: THREE.DoubleSide, metalness: 0.05 });
+  if (sc) { b.ball(0.24, mat.gloss(0xffb43a), [0, Y, 0]); b.add(new THREE.Mesh(new THREE.SphereGeometry(0.42, 40, 28), rim(0xffb43a, 2, 0.9)), [0, Y, 0]); b.beam([-9, Y, 0], [0, Y, 0], 0x7fd0ff, 0.06); b.cyl(0.05, Y - 0.2, mat.steel(), [0, (Y - 0.2) / 2, 0]); b.cyl(0.5, 0.1, mat.black(), [0, 0.05, 0]); b.tag([-6, Y, 0], "Incoming wave", 34); b.tag([0, Y + 0.24, 0], "Target", 76); } else { b.cyl(3.2, 0.12, mat.black(), [0, 0.06, 0]); b.ring(1.55, 0.02, mat.glow(0x9fc4dc, 0.9), [0, Y, 0]); b.tag([1.1, Y, 1.1], "Fermi surface", 30); }
+  const waves = sc ? Array.from({ length: 7 }, () => { const m = new THREE.Mesh(new THREE.CircleGeometry(1.35, 40), new THREE.MeshBasicMaterial({ color: 0x58b9ff, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })); m.rotation.y = Math.PI / 2; return b.add(m); }) : [], out = sc ? Array.from({ length: 4 }, () => b.add(new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), rim(0x7fd0ff, 2.5, 0.35)), [0, Y, 0])) : [], excit = b.sparks(sc ? 1 : 140, 0.2);
+  function shape() {
+    const pos: number[] = [], col: number[] = [], idx: number[] = [], c = new THREE.Color(), A = new THREE.Color(0x2f86c9), B = new THREE.Color(0x6fc6f5), P = new THREE.Color(0xf0566e), Q = new THREE.Color(0x3fa2e6), top = Math.max(...s.r, 1e-9);
+    if (sc) { const n = s.r.length, m = 72; for (let i = 0; i < n; i++) for (let j = 0; j <= m; j++) { const th = (Math.PI * i) / (n - 1), f = (2 * Math.PI * j) / m, r = 0.25 + 2.9 * Math.sqrt(s.r[i] / top); pos.push(r * Math.cos(th), r * Math.sin(th) * Math.cos(f), r * Math.sin(th) * Math.sin(f)); c.copy(A).lerp(B, s.r[i] / top); col.push(c.r, c.g, c.b); if (i + 1 < n && j < m) { const a = i * (m + 1) + j; idx.push(a, a + 1, a + m + 1, a + 1, a + m + 2, a + m + 1); } } }
+    else { const n = s.r.length, H = 1.5, m = 22; for (let i = 0; i < n; i++) for (let j = 0; j <= m; j++) { const f = (2 * Math.PI * i) / (n - 1), z = (j / m - 0.5) * H, r = 1.55 + 1.25 * (s.r[i] / top) * Math.cos((j / m - 0.5) * Math.PI); pos.push(r * Math.cos(f), z, -r * Math.sin(f)); c.copy((s.sign?.[i] ?? 1) >= 0 ? Q : P); const w = 0.35 + 0.65 * Math.min(1, (s.r[i] / top) * 2.4); col.push(c.r * w + 0.5 * (1 - w), c.g * w + 0.5 * (1 - w), c.b * w + 0.5 * (1 - w)); if (i + 1 < n && j < m) { const a = i * (m + 1) + j; idx.push(a, a + m + 1, a + 1, a + 1, a + m + 1, a + m + 2); } } }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); if (mesh) { mesh.geometry.dispose(); mesh.geometry = g; } else { mesh = new THREE.Mesh(g, skin); mesh.castShadow = true; b.add(mesh, [0, Y, 0]); }
+  }
+  return {
+    update(q: S) { s = q; const k = q.r.map((v) => v.toPrecision(3)).join() + (q.sign?.join("") ?? ""); if (k !== key && q.r.length) { key = k; shape(); } },
+    tick(t: number, dt: number) {
+      if (sc) { const lam = Math.max(0.45, Math.min(2.2, 2.4 / (s.k ?? 1))); waves.forEach((w, i) => { const u = (((t * 0.8) / lam + i) % 7) * lam; w.position.set(-0.4 - 7 * lam + u, Y, 0); w.visible = w.position.x > -9 && w.position.x < -0.3; }); out.forEach((o, i) => { const r = 0.4 + (((t * 0.8) / 1.4 + i) % 4) * 1.4; o.scale.setScalar(r); (o.material as any).uniforms.k.value = 0.3 * Math.max(0, 1 - r / 5.6); }); return; }
+      if (mesh) mesh.rotation.y += dt * 0.12; const top = Math.max(...s.r, 1e-9), n = s.r.length - 1, T = Math.max(0.02, s.warm ?? 0.2) * 0.5; for (let i = 0; i < excit.n; i++) { const j = Math.floor(((i + 0.5) / excit.n) * n), g = s.r[j] / top, f = (2 * Math.PI * j) / n + (mesh?.rotation.y ?? 0), p = Math.exp(-g / T), on = 0.5 + 0.5 * Math.sin(t * 3 + i * 12.9) < p; if (!on) { excit.off(i); continue; } const r = 1.62 + 0.5 * ((t * 0.4 + i * 0.37) % 1); excit.put(i, r * Math.cos(f), Y + 0.8 * Math.sin(i * 7), -r * Math.sin(f)); excit.tint(i, 0xffd27a, 1); } excit.sync();
+    },
+  };
+}

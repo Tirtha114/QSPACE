@@ -1,5 +1,5 @@
 // Pairing symmetry: the gap around the Fermi surface, what thermometers see, and the corner-junction test.
-import { C, Plot, cols, controls, el, linspace, note, plane, select, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, note, plane, select, slider, stats, tabs, verdict } from "../kit";
 import { KB } from "../solid";
 
 /** Gap shape g(θ), its ratio Δ₀/k_BT_c in weak coupling (Δ₀ the largest gap), and a description. */
@@ -22,18 +22,21 @@ const CUP: Record<string, number> = { "La₂₋ₓSrₓCuO₄": 38, "YBa₂Cu₃
 export function mount(root: HTMLElement) {
   const [p1, p2, p3] = tabs(root, ["Shape of the gap", "The corner test", "Doping a cuprate"]);
   {
-    const s = { n: "d-wave (x² − y²)", t: 0.2 }, row = controls(p1);
+    const s = { n: "d-wave (x² − y²)", t: 0.2 };
+    const rig = bench(p1, () => import("../scenes/lobes"), { kind: "gap" as const, r: [] as number[], sign: [] as number[], warm: 0.2 }, { title: "The shape of the gap", line: "How hard a pair is to break, by direction. Sparks: electrons shaken loose where the gap is thin." });
+    const row = controls(p1);
     select(row, "Pairing", Object.keys(GAPS), s.n, (v) => { s.n = v; draw(); }); slider(row, "Temperature T/T_c", 0.02, 1, 0.01, s.t, (v) => { s.t = v; mark(); }, (v) => v.toFixed(2));
     const [L, R] = cols(p1, [1, 1.15]), gp = plane(L, 1.35, "Gap around the Fermi surface", 400), dp = new Plot(R, { w: 440, h: 300, x: [0, 2], y: [0, 3], title: "States available at each energy", xLabel: "E/Δ₀", yLabel: "N(E)/N₀" }), rp = new Plot(p1, { w: 760, h: 260, x: [0, 1], y: [0, 1.05], title: "Electrons still superconducting as it warms", xLabel: "T/T_c", yLabel: "ρ_s" }), st = el("div", "", p1);
     note(p1, "The coloured curve lies outside or inside the dashed Fermi circle by the size of the gap; blue and pink mark opposite signs of the pair wave. An s-wave gap is open everywhere, so nothing can be excited at low energy and the curves start flat. A d-wave gap vanishes along the diagonals. Electrons there can be excited by the faintest warmth, so the superconducting fraction falls in a straight line from the start. That straight line, seen in YBCO in 1993, was early evidence for d-wave pairing.");
     const th = linspace(0, 2 * Math.PI, 361), e = linspace(0, 2, 220), T = linspace(0.02, 1, 50), memo: Record<string, [number[], number[]]> = {}; let cur: [number[], number[]];
     function draw() {
-      const { g } = GAPS[s.n]; gp.clear(); gp.circle(0, 0, 0.8); const rad = (t: number) => 0.8 + 0.42 * Math.abs(g(t));
+      const { g } = GAPS[s.n], fine = linspace(0, 2 * Math.PI, 181); rig.set({ r: fine.map((t) => Math.abs(g(t))), sign: fine.map((t) => (g(t) >= 0 ? 1 : -1)) }); gp.clear(); gp.circle(0, 0, 0.8); const rad = (t: number) => 0.8 + 0.42 * Math.abs(g(t));
       for (const [sg, col] of [[1, C.cyan], [-1, C.pink]] as [number, string][]) { const on = th.map((t) => g(t) * sg > -1e-9); gp.line(th.map((t, i) => (on[i] ? rad(t) * Math.cos(t) : NaN)), th.map((t, i) => (on[i] ? rad(t) * Math.sin(t) : NaN)), { color: col, width: 3.4 }); }
       gp.text(0, 0, s.n.split(" (")[0], { size: 15, weight: 600 }); cur = memo[s.n] ??= [e.map((x) => dos(s.n, x, 0.012)), T.map((t) => rhoS(s.n, t))];
       dp.setRange([0, 2], [0, Math.min(6, Math.max(2.5, Math.max(...cur[0]) * 1.1))]); dp.clear(); dp.hline(1, { color: C.muted, label: "normal metal" }); dp.line(e, cur[0], { color: C.violet, width: 3 }); mark();
     }
     function mark() {
+      rig.set({ warm: s.t });
       const r = rhoS(s.n, s.t), mn = Math.min(...th.map((t) => Math.abs(GAPS[s.n].g(t)))); rp.clear(); rp.line([0, ...T], [1, ...cur[1]], { color: C.green, width: 3 }); if (s.n.startsWith("d")) rp.line([0, 0.6], [1, 1 - (0.6 * 2 * Math.LN2) / 2.14], { color: C.amber, dash: "5 4", width: 1.8 }); rp.point(s.t, r, { color: C.pink, size: 6 });
       stats(st, [["Smallest gap", mn < 0.01 ? "zero: it has nodes" : `${(100 * mn).toFixed(0)} % of Δ₀`, `found in ${GAPS[s.n].ex}`], ["Largest gap Δ₀", `${GAPS[s.n].r.toFixed(2)} k_BT_c`, "weak-coupling estimate"], ["Superconducting fraction", r > 0.9999 ? "over 99.99 %" : `${(100 * r).toFixed(1)} %`, `at T = ${s.t.toFixed(2)} T_c`], ["At low temperature it falls", s.n.startsWith("d") || mn < 0.01 ? "in a straight line" : "exponentially slowly", s.n.startsWith("d") ? "slope 2 ln 2 · k_BT/Δ₀ (dashed)" : mn < 0.01 ? "gap nodes" : "nothing below the gap"]]);
     }

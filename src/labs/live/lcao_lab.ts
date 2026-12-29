@@ -1,5 +1,5 @@
 // H₂⁺ molecular orbitals: a linear combination of atomic orbitals gives bonding and antibonding states.
-import { C, Plot, cols, controls, el, linspace, note, seg, slider, stats, tabs } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, note, seg, slider, stats, tabs } from "../kit";
 import { inkColor, signedColor } from "../qm";
 
 const HARTREE_EV = 27.211386, BOHR_A = 0.529177;
@@ -11,6 +11,7 @@ function h2p(R: number) {
 
 export function mount(root: HTMLElement) {
   let RA = 1.32, showSq = false;
+  const rig = bench(root, () => import("../scenes/molecule"), { kind: "pair" as const, R: RA / BOHR_A, zeta: 1 }, { title: "One electron, two protons", line: "Each speck is a place the electron could be. Pull the protons apart and the bond thins out." });
   slider(controls(root), "Internuclear distance R (Å)", 0.4, 5, 0.02, RA, (v) => { RA = v; draw(); }, (v) => v.toFixed(2));
   const [t1, t2] = tabs(root, ["Energy curves and orbitals", "Electron clouds"], () => draw());
   const [A, B] = cols(t1, [1, 1]);
@@ -25,7 +26,7 @@ export function mount(root: HTMLElement) {
   let iMin = 0;
   curves.forEach((c, i) => { if (c.Eb < curves[iMin].Eb) iMin = i; });
   function draw() {
-    const R = RA / BOHR_A, { Eb: eb, Ea: ea, S } = h2p(R);
+    const R = RA / BOHR_A, { Eb: eb, Ea: ea, S } = h2p(R); rig.set({ R });
     if (t1.classList.contains("on")) {
       ep.clear();
       ep.hline(0, { color: C.muted, dash: "2 3" });

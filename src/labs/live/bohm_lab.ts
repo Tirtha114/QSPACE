@@ -1,5 +1,5 @@
 // Bohmian trajectories through a double slit, and how fast GRW collapse localises big things.
-import { C, Plot, cols, controls, el, linspace, note, slider, stats, tabs, toggle } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, note, slider, stats, tabs, toggle } from "../kit";
 
 /** ψ and ∂ψ/∂x for one or two free Gaussian slits (ħ = m = 1); returns [re, im, dre, dim]. */
 function fields(x: number, t: number, d: number, s0: number, both: boolean): [number, number, number, number] {
@@ -25,6 +25,7 @@ export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Double slit with trajectories", "GRW collapse timer"]);
   {
     const s = { d: 5, s0: 0.5, n: 36, both: true };
+    const rig = bench(p1, () => import("../scenes/bohm"), { X: [] as number[][], map: [] as number[][], d: s.d, both: true, s0: s.s0 }, { title: "Particles riding the wave", line: "Each bead goes through one slit and is steered by the wave from both." });
     const row = controls(p1);
     slider(row, "Slit separation", 2, 8, 0.5, s.d, (v) => { s.d = v; draw(); }, (v) => v.toFixed(1));
     slider(row, "Slit width σ", 0.3, 1.2, 0.05, s.s0, (v) => { s.s0 = v; draw(); }, (v) => v.toFixed(2));
@@ -56,8 +57,8 @@ export function mount(root: HTMLElement) {
       pl.clear();
       // shade each moment by its own brightest point, so the spreading fringes stay visible all the way to the screen
       const colMax = ts.map((_, j) => Math.max(...P.map((r) => r[j])) || 1);
-      const Pn = P.map((r) => r.map((v, j) => v / colMax[j]));
-      pl.heat(ts, xg, Pn, (v) => { const w = Math.pow(v, 0.7); return [251 - (251 - 31) * w, 250 - (250 - 111) * w, 246 - (246 - 168) * w]; }, 1);
+      const Pn = P.map((r) => r.map((v, j) => v / colMax[j])); rig.set({ X, map: Pn, d: s.d, both: s.both, s0: s.s0 });
+      pl.heat(ts, xg, Pn, (v) => { const w = Math.pow(v, 0.7); return [15 + 73 * w, 23 + 159 * w, 29 + 203 * w]; }, 1);
       X.forEach((path, j) => pl.line(ts, path, { color: j % 2 ? C.amber : C.pink, width: 1.4 }));
       sc.clear();
       const last = P.map((r) => r[r.length - 1]), lm = Math.max(...last);

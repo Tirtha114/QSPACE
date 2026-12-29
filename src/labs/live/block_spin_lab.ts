@@ -1,5 +1,5 @@
 // Block-spin coarse-graining: replace each 3 × 3 block of spins by its majority, again and again — order, disorder, criticality.
-import { C, Plot, cols, controls, el, rng, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, cols, controls, el, rng, slider, stats, tabs, verdict } from "../kit";
 
 const TC = 2 / Math.log(1 + Math.SQRT2);
 const cache = new Map<number, Int8Array>();
@@ -32,11 +32,12 @@ function block(s: Int8Array, L: number, b = 3): Int8Array {
   for (let I = 0; I < M; I++) for (let J = 0; J < M; J++) { let sum = 0; for (let a = 0; a < b; a++) for (let c = 0; c < b; c++) sum += s[(I * b + a) * L + J * b + c]; t[I * M + J] = sum >= 0 ? 1 : -1; }
   return t;
 }
-const SPIN = (u: number): [number, number, number] => (u > 0.5 ? [20, 50, 77] : [251, 250, 246]);
+const SPIN = (u: number): [number, number, number] => (u > 0.5 ? [96, 184, 232] : [17, 28, 36]);
 
 export function mount(root: HTMLElement) {
   const [p] = tabs(root, [""]);
   let T = 1;
+  const rig = bench(p, () => import("../scenes/spins"), { kind: "ising" as const, n: 54, cells: undefined as ArrayLike<number> | undefined }, { title: "Zooming out from 26,244 spins", line: "The 54 × 54 view: each tile is the majority of nine spins. Tall and blue: up. Low and dark: down." });
   slider(controls(p), "Temperature T / T_c", 0.8, 1.3, 0.02, T, (v) => { T = v; run(); }, (v) => v.toFixed(2), true);
   const busy = el("p", "labnote", p);
   const plots = cols(p, [1, 1, 1], true).map((c) => { const pl = new Plot(c, { w: 300, h: 330, x: [0, 1], y: [0, 1], title: " ", xTicks: false, yTicks: false, grid: false, zero: false, margin: { l: 6, r: 6, t: 30, b: 6 } }); return pl; });
@@ -46,6 +47,7 @@ export function mount(root: HTMLElement) {
   function run() { busy.textContent = "Equilibrating 26 244 spins…"; setTimeout(() => { draw(); busy.textContent = ""; }, 20); }
   function draw() {
     const s0 = isingSample(Math.round(T * 100) / 100), s1 = block(s0, 162), s2 = block(s1, 54), levels: [Int8Array, number][] = [[s0, 162], [s1, 54], [s2, 18]];
+    rig.set({ cells: s1 });
     const mags = levels.map(([s]) => Math.abs(s.reduce((a, v) => a + v, 0) / s.length));
     levels.forEach(([s, n], i) => {
       const pl = plots[i], xs = Array.from({ length: n }, (_, k) => (k + 0.5) / n);

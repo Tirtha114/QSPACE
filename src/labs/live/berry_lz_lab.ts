@@ -53,7 +53,7 @@ function lzRun(v: number, gap = 1) {
   return { ts, plow, pf: 1 - pl(t) };
 }
 const mix = (a: number[], b: number[], u: number) => `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * u)).join(",")})`;
-const GREY = [238, 241, 245], PINK = [209, 73, 91], CYAN = [31, 111, 168];
+const GREY = [176, 184, 192], PINK = [209, 73, 91], CYAN = [31, 111, 168];
 
 export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Berry phase of a spin", "Landau–Zener crossing"], (i) => { if (i === 1) drawLZ(); });

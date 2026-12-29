@@ -22,7 +22,7 @@ export function mount(root: HTMLElement) {
     const M = 150, g = linspace(-1.5, 1.5, M);
     function draw() {
       const mu = levelFor(s.n, s.tp), Z = g.map((y) => g.map((x) => band(x * Math.PI, y * Math.PI, s.tp) - mu));
-      pl.clear(); pl.heat(g, g, Z.map((r) => r.map((v) => 1 / (1 + Math.exp(v / 0.05)))), (v) => [255 - 86 * v, 255 - 54 * v, 255 - 29 * v], 1);
+      pl.clear(); pl.heat(g, g, Z.map((r) => r.map((v) => 1 / (1 + Math.exp(v / 0.05)))), (v) => [15 + 17 * v, 23 + 62 * v, 29 + 98 * v], 1);
       const xs: number[] = [], ys: number[] = [];
       for (let i = 0; i + 1 < M; i++) for (let j = 0; j + 1 < M; j++) { const c: [number, number, number][] = [[g[j], g[i], Z[i][j]], [g[j + 1], g[i], Z[i][j + 1]], [g[j + 1], g[i + 1], Z[i + 1][j + 1]], [g[j], g[i + 1], Z[i + 1][j]]], p: number[][] = []; for (let k = 0; k < 4; k++) { const [x0, y0, a] = c[k], [x1, y1, b] = c[(k + 1) % 4]; if (a < 0 !== b < 0) { const t = a / (a - b); p.push([x0 + t * (x1 - x0), y0 + t * (y1 - y0)]); } } for (let k = 0; k + 1 < p.length; k += 2) { xs.push(p[k][0], p[k + 1][0], NaN); ys.push(p[k][1], p[k + 1][1], NaN); } }
       pl.line(xs, ys, { color: C.pink, width: 2.6 }); pl.line([-1, 1, 1, -1, -1], [-1, -1, 1, 1, -1], { color: C.text, width: 1.5, dash: "5 4" });

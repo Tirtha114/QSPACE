@@ -1,5 +1,5 @@
 // Sum over paths: give every path an arrow e^(iS/ħ), add them all, and see the classical path emerge as ħ shrinks.
-import { C, Plot, cols, controls, el, linspace, note, plane, seg, slider, stats, tabs, toggle } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, note, plane, seg, slider, stats, tabs, toggle } from "../kit";
 import { phaseColor } from "../qm";
 
 export function mount(root: HTMLElement) {
@@ -41,6 +41,7 @@ export function mount(root: HTMLElement) {
   }
   {
     const s = { lam: 0.6, d: 3, w: 0.5, Y: 0, both: true };
+    const rig = bench(p2, () => import("../scenes/double_slit"), { ...s, ys: [] as number[], I: [] as number[] }, { title: "Two-slit bench", line: "Particles arrive one dot at a time. The wave that steers them is computed from your settings." });
     const row = controls(p2);
     slider(row, "Wavelength λ", 0.3, 1.5, 0.05, s.lam, (v) => { s.lam = v; draw(); }, (v) => v.toFixed(2));
     slider(row, "Slit separation", 1, 6, 0.25, s.d, (v) => { s.d = v; draw(); }, (v) => v.toFixed(2));
@@ -58,6 +59,7 @@ export function mount(root: HTMLElement) {
       const r1 = pts.map((p) => Math.hypot(L1, p));
       const Ys = linspace(-14, 14, 900), I = Ys.map((Y) => { let a = 0, b = 0; pts.forEach((p, i) => { const ph = k * (r1[i] + Math.hypot(L2, Y - p)); a += Math.cos(ph); b += Math.sin(ph); }); return (a * a + b * b) / pts.length ** 2; });
       const Im = Math.max(...I);
+      rig.set({ ...s, ys: Ys, I });
       gp.clear();
       gp.poly([L1 - 0.25, L1 + 0.25, L1 + 0.25, L1 - 0.25], [-15, -15, 15, 15], { fill: "#3a4048" });
       for (const c of [s.d / 2, ...(s.both ? [-s.d / 2] : [])]) gp.poly([L1 - 0.3, L1 + 0.3, L1 + 0.3, L1 - 0.3], [c - s.w / 2, c - s.w / 2, c + s.w / 2, c + s.w / 2], { fill: "#fbfaf6" });

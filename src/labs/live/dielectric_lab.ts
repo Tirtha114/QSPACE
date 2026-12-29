@@ -1,5 +1,5 @@
 // Polar crystals and light (LO, TO, polaritons, reststrahlen), and ferroelectric Landau theory.
-import { C, Plot, cols, controls, el, linspace, note, seg, select, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, note, seg, select, slider, stats, tabs, verdict } from "../kit";
 import { bisect } from "../solid";
 
 // ε(0), ε(∞), ω_T and measured ω_L in 10¹³ rad/s
@@ -46,6 +46,7 @@ export function mount(root: HTMLElement) {
     draw();
   }
   const s = { t: -0.3, kind: "second", E: 0 };
+  const rig = bench(p2, () => import("../scenes/ferro"), { P: 0, E: 0, t: s.t }, { title: "A ferroelectric crystal", line: "When cold, the yellow ions sit off centre, all the same way. A strong field pushes them across." });
   const row = controls(p2);
   slider(row, "Temperature (T − T₀, scaled)", -1, 0.6, 0.01, s.t, (v) => { s.t = v; draw(); }, (v) => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(2));
   slider(row, "Electric field E", -0.4, 0.4, 0.01, s.E, (v) => { s.E = v; draw(); }, (v) => v.toFixed(2));
@@ -58,7 +59,7 @@ export function mount(root: HTMLElement) {
   note(p2, "Above the transition the energy has one valley, at P = 0. Cool it and two valleys open: the crystal picks a direction and stays polarised with no field at all. A strong enough opposite field removes the valley it sits in, and it flips. That memory is used in ferroelectric RAM. In the sudden kind, three valleys compete near the transition, so P jumps, as in barium titanate.");
   const x = linspace(-1.8, 1.8, 300);
   function draw() {
-    const [b, c] = s.kind === "second" ? [1, 0.2] : [-1, 1], tc = s.kind === "second" ? 0 : 3 / 16, P = ground(s.t, b, c, s.E), y = x.map((p) => landauF(p, s.t, b, c, s.E)), lo = Math.min(...y);
+    const [b, c] = s.kind === "second" ? [1, 0.2] : [-1, 1], tc = s.kind === "second" ? 0 : 3 / 16, P = ground(s.t, b, c, s.E); rig.set({ P, E: s.E, t: s.t }); const y = x.map((p) => landauF(p, s.t, b, c, s.E)), lo = Math.min(...y);
     fp.setRange([-1.8, 1.8], [Math.min(-0.03, lo * 1.25), Math.max(0.1, -lo * 0.8, 0.12)]); fp.clear(); fp.line(x, y, { color: C.cyan, width: 3 }); fp.point(P, landauF(P, s.t, b, c, s.E), { color: C.pink, size: 7 });
     const T = linspace(-1, 0.6, 321); tp.clear(); tp.line(T, T.map((t) => ground(t, b, c)), { color: C.violet, width: 3 }); tp.vline(tc, { color: C.amber, label: "T_c" }); tp.point(s.t, ground(s.t, b, c), { color: C.pink, size: 6 });
     const l = loop(s.t, b, c, 0.6); hp.clear(); hp.line(l.E, l.P, { color: C.cyan, width: 3 }); hp.point(s.E, P, { color: C.pink, size: 6 });

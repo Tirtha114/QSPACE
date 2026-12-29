@@ -7,6 +7,49 @@ export const C = {
   muted: "#7d838c", text: "#1b1f24", ink2: "#4a5059", line: "#e6e2d8", paper: "#fbfaf6", grey: "#c9c3b4",
 };
 
+// ------------------------------------------------------------------ dark-screen colours
+/**
+ * Charts and 3D views are dark instrument screens, while labs name their colours for paper. The named palette has its own
+ * steps for the screen, chosen so that every pair stays apart for colour-blind readers too (worst pair 9.6 ΔE; 8 is the
+ * target). Anything else keeps its hue: greys swap light for dark, and colours too dark to glow are lifted.
+ */
+const SCREEN: Record<string, string> = {
+  [C.cyan]: "#338fc7", [C.violet]: "#8a5ee0", [C.pink]: "#e8455c", [C.green]: "#35b689", [C.amber]: "#d9922a", [C.red]: "#f0603f",
+  [C.muted]: "#8e9aa3", [C.text]: "#eef3f6", [C.ink2]: "#b6c1c9", [C.line]: "#24303a", [C.paper]: "#0f171d", [C.grey]: "#5a6670", "#ffffff": "#0f171d", "#fff": "#0f171d",
+};
+const seen = new Map<string, string>();
+const lin = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4), gam = (v: number) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+/** The colour to use on a dark screen for a colour chosen for paper. */
+export function scr(css: string): string {
+  const k = css.toLowerCase(), hit = SCREEN[k] ?? seen.get(k);
+  if (hit) return hit;
+  let r = 0, g = 0, b = 0, a = 1;
+  const hex = k.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/), fn = k.match(/^(rgba?|hsla?)\(([^)]+)\)$/);
+  if (hex) { const h = hex[1].length === 3 ? hex[1].replace(/./g, "$&$&") : hex[1]; [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); }
+  else if (fn) {
+    const v = fn[2].split(/[\s,/]+/).filter(Boolean).map((x) => parseFloat(x)); a = v[3] ?? 1;
+    if (fn[1][0] === "r") [r, g, b] = v.map((x) => x / 255);
+    else { const [H, S, L] = [v[0], v[1] / 100, v[2] / 100], f = (n: number) => { const q = (n + H / 30) % 12; return L - S * Math.min(L, 1 - L) * Math.max(-1, Math.min(q - 3, 9 - q, 1)); }; [r, g, b] = [f(0), f(8), f(4)]; }
+  } else return css;                       // "none", "transparent", url(#…)
+  const named = SCREEN["#" + [r, g, b].map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("")];
+  let out: string;
+  if (named) { const n = parseInt(named.slice(1), 16); out = `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${+Math.min(1, a < 1 ? a * 1.5 : 1).toFixed(3)})`; }
+  else {
+    const [R, G, B] = [lin(r), lin(g), lin(b)];
+    const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B), m = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B), q = Math.cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B);
+    let L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * q, A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * q, D = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * q;
+    const ch = Math.hypot(A, D);
+    if (ch < 0.035) L = 0.2 + 0.78 * (1 - L) ** 0.72;                                        // greys: ink ↔ paper
+    else if (L > 0.86) { L = 0.3; A *= 1.3; D *= 1.3; }                                       // pale tints become deep ones
+    else L = Math.max(0.6, L);                                                               // too dark to glow
+    const back = () => { const u = (L + 0.3963377774 * A + 0.2158037573 * D) ** 3, v = (L - 0.1055613458 * A - 0.0638541728 * D) ** 3, w = (L - 0.0894841775 * A - 1.291485548 * D) ** 3; return [4.0767416621 * u - 3.3077115913 * v + 0.2309699292 * w, -1.2684380046 * u + 2.6097574011 * v - 0.3413193965 * w, -0.0041960863 * u - 0.7034186147 * v + 1.707614701 * w]; };
+    let o = back(); for (let i = 0; i < 12 && o.some((v) => v < -0.002 || v > 1.002); i++) { A *= 0.92; D *= 0.92; o = back(); }
+    out = `rgba(${o.map((v) => Math.round(255 * gam(Math.max(0, Math.min(1, v))))).join(",")},${+(a < 1 ? Math.min(1, a * 1.5) : 1).toFixed(3)})`;
+  }
+  seen.set(k, out);
+  return out;
+}
+
 // ------------------------------------------------------------------ DOM
 export function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", parent?: HTMLElement, html?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -111,7 +154,7 @@ export function button(parent: HTMLElement, label: string, onClick: () => void, 
 /** Result cards: [label, value, small print]. */
 export function stats(target: HTMLElement, items: [string, string, string?][]) {
   target.className = "stats";
-  target.innerHTML = items.map(([a, b, c]) => `<div class="stat"><b>${a}</b><span>${b}</span>${c ? `<small>${c}</small>` : ""}</div>`).join("");
+  target.innerHTML = items.map(([a, b, c]) => `<div class="stat"><b>${a}</b><span>${b}</span>${c ? `<small>${c}</small>` : ""}</div>`).join("").replace(/#[0-9a-f]{6}\b/gi, scr);
 }
 export function verdict(target: HTMLElement, kind: "win" | "lose" | "info" | "", html: string) {
   target.className = kind ? `verdict ${kind}` : "";
@@ -166,6 +209,7 @@ export interface Style { color?: string; width?: number; dash?: string; fill?: s
 export class Plot {
   svg: SVGSVGElement; g!: SVGGElement; o: PlotOpts; W: number; H: number; m: { l: number; r: number; t: number; b: number };
   private clipId: string;
+  private traces: { x: number[]; y: number[]; color: string }[] = [];
   constructor(parent: HTMLElement, o: PlotOpts) {
     this.o = { grid: true, zero: true, ...o };
     this.W = o.w ?? 640; this.H = o.h ?? 380;
@@ -176,6 +220,38 @@ export class Plot {
     this.svg.setAttribute("class", "chart lplot");
     parent.appendChild(this.svg);
     this.clear();
+    this.svg.addEventListener("pointermove", (e) => this.probe(e));
+    this.svg.addEventListener("pointerdown", (e) => this.probe(e));
+    this.svg.addEventListener("pointerleave", () => this.svg.querySelector(".probe")?.remove());
+  }
+  /** The measuring cursor: a hairline, a mark on each trace, and the reading of the trace nearest the pointer. */
+  private probe(e: PointerEvent) {
+    this.svg.querySelector(".probe")?.remove();
+    if (!this.traces.length || e.buttons > 1) return;
+    const bx = this.svg.getBoundingClientRect(), mx = ((e.clientX - bx.left) / bx.width) * this.W, my = ((e.clientY - bx.top) / bx.height) * this.H;
+    const { l, r, t, b } = this.m;
+    if (mx < l || mx > this.W - r || my < t || my > this.H - b) return;
+    let best: { px: number; py: number; x: number; y: number; color: string; d: number } | null = null;
+    for (const T of this.traces) {
+      // points of this trace under the pointer (to within 6 units), and the closest of them
+      for (let i = 0; i < T.x.length; i++) {
+        const px = this.X(T.x[i]); if (Math.abs(px - mx) > 6 || !isFinite(T.y[i])) continue;
+        const py = this.Y(T.y[i]); if (py < t - 1 || py > this.H - b + 1) continue;
+        const d = Math.hypot((px - mx) * 0.6, py - my);
+        if (!best || d < best.d) best = { px, py, x: T.x[i], y: T.y[i], color: T.color, d };
+      }
+    }
+    if (!best) return;
+    const g = this.node("g", { class: "probe", "pointer-events": "none" }, this.svg);
+    this.node("line", { x1: best.px, x2: best.px, y1: t, y2: this.H - b, stroke: C.muted, "stroke-width": 1, "stroke-dasharray": "2 3" }, g);
+    this.node("line", { x1: l, x2: this.W - r, y1: best.py, y2: best.py, stroke: C.muted, "stroke-width": 1, "stroke-dasharray": "2 3" }, g);
+    this.node("circle", { cx: best.px, cy: best.py, r: 9, fill: best.color, opacity: 0.25 }, g);
+    this.node("circle", { cx: best.px, cy: best.py, r: 4, fill: best.color, stroke: "#fff", "stroke-width": 1.5 }, g);
+    const f = (v: number, span: number) => (v !== 0 && (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-4 * Math.max(1, span)) ? v.toExponential(2) : v.toFixed(Math.max(0, Math.min(5, 3 - Math.floor(Math.log10(Math.max(span, 1e-9)))))));
+    const s = `x ${f(best.x, Math.abs(this.o.x[1] - this.o.x[0]))}   y ${f(best.y, Math.abs(this.o.y[1] - this.o.y[0]))}`, w = s.length * 6.7 + 14;
+    const tx = Math.max(l + 2, Math.min(this.W - r - w - 2, best.px + 12 + w > this.W - r ? best.px - w - 12 : best.px + 12)), ty = Math.max(t + 2, best.py - 32);
+    this.node("rect", { x: tx, y: ty, width: w, height: 21, rx: 5, fill: "#ffffff", stroke: C.grey, "stroke-width": 1, opacity: 0.94 }, g);
+    const tt = this.node("text", { x: tx + 7, y: ty + 14.5, "font-size": 11, fill: C.text, style: "font-family:var(--mono);white-space:pre" }, g); tt.textContent = s;
   }
   private lx = (v: number) => (this.o.xLog ? Math.log10(Math.max(v, 1e-300)) : v);
   private ly = (v: number) => (this.o.yLog ? Math.log10(Math.max(v, 1e-300)) : v);
@@ -186,7 +262,8 @@ export class Plot {
 
   private node(tag: string, attrs: Record<string, string | number>, parent: Element = this.g) {
     const n = document.createElementNS(NS, tag);
-    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+    // colours are named for paper and shown on a dark screen; white lettering sits on coloured marks and stays white
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, (k === "fill" && !(tag === "text" && /^#fff/i.test(String(v)))) || k === "stroke" ? scr(String(v)) : String(v));
     parent.appendChild(n);
     return n;
   }
@@ -194,7 +271,7 @@ export class Plot {
 
   /** Wipe everything and redraw the frame, grid, ticks and labels. */
   clear() {
-    this.svg.innerHTML = "";
+    this.svg.innerHTML = ""; this.traces = [];
     const { l, r, t, b } = this.m, W = this.W, H = this.H;
     const defs = this.node("defs", {}, this.svg);
     const cp = this.node("clipPath", { id: this.clipId }, defs);
@@ -217,18 +294,19 @@ export class Plot {
     };
     const xt = tick(this.o.xTicks, this.o.x[0], this.o.x[1], this.o.xLog), yt = tick(this.o.yTicks, this.o.y[0], this.o.y[1], this.o.yLog);
     for (const { v, label } of xt) {
-      if (this.o.grid) this.node("line", { x1: this.X(v), x2: this.X(v), y1: t, y2: H - b, stroke: "#efebe2" }, axes);
+      if (this.o.grid) this.node("line", { x1: this.X(v), x2: this.X(v), y1: t, y2: H - b, stroke: C.line }, axes);
       this.node("text", { x: this.X(v), y: H - b + 16, "text-anchor": "middle", "font-size": 11, fill: C.muted }, axes).textContent = label;
     }
     for (const { v, label } of yt) {
-      if (this.o.grid) this.node("line", { x1: l, x2: W - r, y1: this.Y(v), y2: this.Y(v), stroke: "#efebe2" }, axes);
+      if (this.o.grid) this.node("line", { x1: l, x2: W - r, y1: this.Y(v), y2: this.Y(v), stroke: C.line }, axes);
       this.node("text", { x: l - 7, y: this.Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: C.muted }, axes).textContent = label;
     }
     if (this.o.zero && !this.o.xLog && !this.o.yLog) {
-      if (this.o.x[0] < 0 && this.o.x[1] > 0) this.node("line", { x1: this.X(0), x2: this.X(0), y1: t, y2: H - b, stroke: "#cfc9bb", "stroke-width": 1.2 }, axes);
-      if (this.o.y[0] < 0 && this.o.y[1] > 0) this.node("line", { x1: l, x2: W - r, y1: this.Y(0), y2: this.Y(0), stroke: "#cfc9bb", "stroke-width": 1.2 }, axes);
+      if (this.o.x[0] < 0 && this.o.x[1] > 0) this.node("line", { x1: this.X(0), x2: this.X(0), y1: t, y2: H - b, stroke: C.grey, "stroke-width": 1.2 }, axes);
+      if (this.o.y[0] < 0 && this.o.y[1] > 0) this.node("line", { x1: l, x2: W - r, y1: this.Y(0), y2: this.Y(0), stroke: C.grey, "stroke-width": 1.2 }, axes);
     }
-    if (this.o.title) this.node("text", { x: l, y: 20, "font-size": 13, "font-weight": 600, fill: C.text }, axes).textContent = this.o.title;
+    // a long title gets smaller type rather than running off the screen
+    if (this.o.title) this.node("text", { x: l, y: 20, "font-size": +Math.max(9.5, Math.min(13, (13 * (W - l - 10)) / (6.75 * this.o.title.length))).toFixed(1), "font-weight": 600, fill: C.text }, axes).textContent = this.o.title;
     if (this.o.xLabel) this.node("text", { x: (l + W - r) / 2, y: H - 8, "text-anchor": "middle", "font-size": 12, fill: C.ink2 }, axes).textContent = this.o.xLabel;
     if (this.o.yLabel) {
       const yy = (t + H - b) / 2;
@@ -252,7 +330,12 @@ export class Plot {
       const base = this.Y(Math.max(this.o.y[0], Math.min(this.o.y[1], 0)));
       this.node("path", { d: `${d}L${x1},${base}L${x0},${base}Z`, fill: s.fill, stroke: "none" });
     }
-    return this.node("path", { d, fill: "none", stroke: s.color ?? C.text, "stroke-width": s.width ?? 2, "stroke-dasharray": s.dash ?? "", opacity: s.opacity ?? 1, "stroke-linejoin": "round", "stroke-linecap": "round" });
+    const w = s.width ?? 2, faint = (s.opacity ?? 1) < 0.7;
+    if (!faint && xs.length > 2) this.traces.push({ x: xs, y: ys, color: s.color ?? C.text });
+    // the glow of a bright trace on a dark screen: the same path, wide and faint, underneath
+    if (!faint && !s.dash && w >= 1.6 && xs.length > 2) this.node("path", { d, fill: "none", stroke: s.color ?? C.text, "stroke-width": w * 2.4 + 2, opacity: 0.17, "stroke-linejoin": "round", "stroke-linecap": "round" });
+    if (!faint && !s.dash && w >= 2 && xs.length > 2) this.node("path", { d, fill: "none", stroke: s.color ?? C.text, "stroke-width": w * 4 + 7, opacity: 0.07, "stroke-linejoin": "round", "stroke-linecap": "round" });
+    return this.node("path", { d, fill: "none", stroke: s.color ?? C.text, "stroke-width": w, "stroke-dasharray": s.dash ?? "", opacity: s.opacity ?? 1, "stroke-linejoin": "round", "stroke-linecap": "round" });
   }
   /** Closed polygon through data points. */
   poly(xs: number[], ys: number[], s: Style = {}) {
@@ -355,11 +438,22 @@ type Item3 =
   | { k: "arrow"; a: V3; b: V3; color: string; width: number; label?: string }
   | { k: "text"; p: V3; s: string; color: string; size: number }
   | { k: "balls"; p: V3[]; colors: string[]; r: number[]; bonds: [number, number][] }
-  | { k: "face"; p: V3[]; color: string; opacity: number };
+  | { k: "face"; p: V3[]; color: string; opacity: number }
+  | { k: "surf"; p: V3[][]; c: string[][] };
 
-/** A light orthographic 3D view: physics axes (z up), a unit sphere, points, curves, arrows and labels. */
+/** What gl.ts gives back for a view: the same picture, lit and shaded. */
+interface GL3 { build(): void; render(): void; rest(): void; at(p: V3): [number, number] }
+let glReady: Promise<typeof import("./gl")> | null = null;
+/** three.js arrives only on pages with a 3D view, and only once. */
+export const loadGL = () => (glReady ??= import("./gl").then((m) => { m.renderer(); return m; }));
+
+/**
+ * A 3D view you can turn: physics axes (z up), a unit sphere, points, curves, arrows, surfaces and labels.
+ * It is drawn flat at once, then redrawn with light, glass and metal as soon as WebGL has loaded. Without WebGL the flat drawing stays.
+ */
 export class View3D {
   cv: HTMLCanvasElement; g: CanvasRenderingContext2D; items: Item3[] = []; az = -0.9; el = 0.35; sphere = true; size: number;
+  private gl: GL3 | null = null; private seen = false; private stale = true; private queued = false;
   constructor(parent: HTMLElement, size = 440, opts: { sphere?: boolean } = {}) {
     this.size = size; this.sphere = opts.sphere ?? true;
     const box = el("div", "v3d", parent);
@@ -372,16 +466,49 @@ export class View3D {
     this.cv.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY]; this.cv.setPointerCapture(e.pointerId); });
     this.cv.addEventListener("pointermove", (e) => {
       if (!drag) return;
-      this.az -= (e.clientX - drag[0]) * 0.01; this.el = Math.max(-1.4, Math.min(1.4, this.el + (e.clientY - drag[1]) * 0.01));
-      drag = [e.clientX, e.clientY]; this.draw();
+      this.az += (e.clientX - drag[0]) * 0.01; this.el = Math.max(-1.4, Math.min(1.4, this.el + (e.clientY - drag[1]) * 0.01));
+      drag = [e.clientX, e.clientY]; this.refresh();
     });
-    this.cv.addEventListener("pointerup", () => (drag = null));
+    for (const ev of ["pointerup", "pointercancel"]) this.cv.addEventListener(ev, () => (drag = null));
+    // the shaded version is built the first time the view comes near the window
+    new IntersectionObserver((es) => {
+      this.seen = es[es.length - 1].isIntersecting;
+      if (!this.seen) { this.gl?.rest(); return; }
+      if (this.gl) { this.refresh(); return; }
+      loadGL().then((m) => { this.gl ??= new m.GLView(this); this.stale = true; this.refresh(); }).catch(() => box.classList.add("flat"));
+    }, { rootMargin: "300px" }).observe(this.cv);
+  }
+  /** Redraw at the next frame: turning the view does not rebuild it. */
+  private refresh() {
+    if (!this.gl) { this.flat(); return; }
+    if (this.queued) return;
+    this.queued = true;
+    requestAnimationFrame(() => {
+      this.queued = false;
+      if (!this.seen) return;
+      if (this.stale) { this.gl!.build(); this.stale = false; }
+      this.gl!.render(); this.labels();
+    });
+  }
+  /** Show the current items. */
+  draw() { this.stale = true; if (!this.gl) this.flat(); else if (this.seen) this.refresh(); }
+  /** Names of axes, arrows and points, written over the picture. */
+  private labels() {
+    const g = this.g, put = (p: V3, s: string, color: string, font: string, dx = 0, dy = 0) => {
+      const [x, y] = this.gl!.at(p); g.font = font; g.lineWidth = 3.5; g.lineJoin = "round"; g.strokeStyle = "rgba(9,14,18,.85)"; g.strokeText(s, x + dx, y + dy); g.fillStyle = scr(color); g.fillText(s, x + dx, y + dy);
+    };
+    const taken = this.items.filter((it) => it.k === "text").map((it) => this.gl!.at((it as { p: V3 }).p));
+    if (this.sphere) for (const [v, s] of [[[1.22, 0, 0], "x"], [[0, 1.22, 0], "y"], [[0, 0, 1.22], "z"]] as [V3, string][]) if (!taken.some(([x, y]) => Math.hypot(x - this.gl!.at(v)[0], y - this.gl!.at(v)[1]) < 30)) put(v, s, C.ink2, "italic 15px Literata, Georgia, serif", 4, -4);
+    for (const it of this.items) {
+      if (it.k === "text") put(it.p, it.s, it.color, `600 ${it.size}px 'Instrument Sans Variable', sans-serif`);
+      else if (it.k === "arrow" && it.label) put(it.b, it.label, it.color, "600 14px 'Instrument Sans Variable', sans-serif", 8, -8);
+    }
   }
   /** project: returns screen x, y and depth (larger = nearer the viewer) */
   P(p: V3): [number, number, number] {
     const [x, y, z] = p, ca = Math.cos(this.az), sa = Math.sin(this.az), ce = Math.cos(this.el), se = Math.sin(this.el);
     const X1 = x * ca - y * sa, Y1 = x * sa + y * ca;   // rotate about z
-    const depth = Y1 * ce + z * se, up = z * ce - Y1 * se;
+    const depth = Y1 * ce - z * se, up = z * ce + Y1 * se;
     const s = this.size * 0.33;
     return [this.size / 2 + s * X1, this.size / 2 - s * up, -depth];
   }
@@ -394,36 +521,38 @@ export class View3D {
   balls(p: V3[], colors: string[], r: number[], bonds: [number, number][] = []) { this.items.push({ k: "balls", p, colors, r, bonds }); }
   /** A flat see-through polygon. */
   face(p: V3[], color: string, opacity = 0.3) { this.items.push({ k: "face", p, color, opacity }); }
-  draw() {
+  /** A shaded surface through a grid of points p[i][j]; c[i][j] are screen colours written as rgb(). */
+  surface(p: V3[][], c: string[][]) { this.items.push({ k: "surf", p, c }); }
+  private flat() {
     const g = this.g, S = this.size;
     g.clearRect(0, 0, S, S);
     if (this.sphere) {
       const r = S * 0.33;
       const grd = g.createRadialGradient(S / 2 - r * 0.35, S / 2 - r * 0.35, r * 0.1, S / 2, S / 2, r);
-      grd.addColorStop(0, "rgba(255,255,255,0.9)"); grd.addColorStop(1, "rgba(200,210,222,0.35)");
+      grd.addColorStop(0, "rgba(120,170,205,0.30)"); grd.addColorStop(1, "rgba(60,100,130,0.16)");
       g.fillStyle = grd; g.beginPath(); g.arc(S / 2, S / 2, r, 0, 7); g.fill();
-      g.strokeStyle = "rgba(27,31,36,0.25)"; g.lineWidth = 1; g.stroke();
+      g.strokeStyle = "rgba(170,205,230,0.25)"; g.lineWidth = 1; g.stroke();
       const ring = (f: (t: number) => V3, col: string) => { g.beginPath(); for (let i = 0; i <= 120; i++) { const [x, y] = this.P(f((2 * Math.PI * i) / 120)); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.strokeStyle = col; g.stroke(); };
-      ring((t) => [Math.cos(t), Math.sin(t), 0], "rgba(27,31,36,0.18)");
-      ring((t) => [Math.cos(t), 0, Math.sin(t)], "rgba(27,31,36,0.10)");
-      ring((t) => [0, Math.cos(t), Math.sin(t)], "rgba(27,31,36,0.10)");
+      ring((t) => [Math.cos(t), Math.sin(t), 0], "rgba(170,205,230,0.18)");
+      ring((t) => [Math.cos(t), 0, Math.sin(t)], "rgba(170,205,230,0.10)");
+      ring((t) => [0, Math.cos(t), Math.sin(t)], "rgba(170,205,230,0.10)");
       for (const [v, lab] of [[[1.18, 0, 0], "x"], [[0, 1.18, 0], "y"], [[0, 0, 1.18], "z"]] as [V3, string][]) {
         const [a, b] = this.P([0, 0, 0]), [c, d] = this.P(v);
-        g.strokeStyle = "rgba(27,31,36,0.35)"; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke();
-        g.fillStyle = C.ink2; g.font = "italic 14px Literata, Georgia, serif"; g.fillText(lab, c + 4, d - 4);
+        g.strokeStyle = "rgba(170,205,230,0.35)"; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke();
+        g.fillStyle = scr(C.ink2); g.font = "italic 14px Literata, Georgia, serif"; g.fillText(lab, c + 4, d - 4);
       }
     }
     for (const it of this.items) {
       if (it.k === "pts") {
         const order = it.p.map((p, i) => [this.P(p), i] as const).sort((a, b) => a[0][2] - b[0][2]);
-        for (const [[x, y, d], i] of order) { g.globalAlpha = 0.55 + 0.4 * Math.max(0, Math.min(1, (d + 1) / 2)); g.fillStyle = it.colors[i]; g.beginPath(); g.arc(x, y, it.size, 0, 7); g.fill(); }
+        for (const [[x, y, d], i] of order) { g.globalAlpha = 0.55 + 0.4 * Math.max(0, Math.min(1, (d + 1) / 2)); g.fillStyle = scr(it.colors[i]); g.beginPath(); g.arc(x, y, it.size, 0, 7); g.fill(); }
         g.globalAlpha = 1;
       } else if (it.k === "line") {
-        g.strokeStyle = it.color; g.lineWidth = it.width; g.setLineDash(it.dash ?? []); g.beginPath();
+        g.strokeStyle = scr(it.color); g.lineWidth = it.width; g.setLineDash(it.dash ?? []); g.beginPath();
         it.p.forEach((p, i) => { const [x, y] = this.P(p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); g.setLineDash([]);
       } else if (it.k === "arrow") {
         const [a, b] = this.P(it.a), [c, d] = this.P(it.b), L = Math.hypot(c - a, d - b);
-        g.strokeStyle = g.fillStyle = it.color; g.lineWidth = it.width; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke();
+        g.strokeStyle = g.fillStyle = scr(it.color); g.lineWidth = it.width; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke();
         if (L > 4) { const ux = (c - a) / L, uy = (d - b) / L, h = 9 + it.width; g.beginPath(); g.moveTo(c, d); g.lineTo(c - ux * h - uy * h * 0.5, d - uy * h + ux * h * 0.5); g.lineTo(c - ux * h + uy * h * 0.5, d - uy * h - ux * h * 0.5); g.fill(); }
         if (it.label) { g.font = "600 13px 'Instrument Sans Variable', sans-serif"; g.fillText(it.label, c + 6, d - 6); }
       } else if (it.k === "balls") {
@@ -432,18 +561,51 @@ export class View3D {
         for (const { i, b } of parts) {
           if (b >= 0) { const [a, c] = it.bonds[b]; g.strokeStyle = "#a9a392"; g.lineWidth = 3; g.beginPath(); g.moveTo(Q[a][0], Q[a][1]); g.lineTo(Q[c][0], Q[c][1]); g.stroke(); continue; }
           const [x, y] = Q[i], r = it.r[i] * u, sh = g.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.05, x, y, r);
-          sh.addColorStop(0, "#ffffff"); sh.addColorStop(0.35, it.colors[i]); sh.addColorStop(1, it.colors[i]);
-          g.fillStyle = sh; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.strokeStyle = "rgba(27,31,36,.45)"; g.lineWidth = 0.8; g.stroke();
+          sh.addColorStop(0, "#ffffff"); sh.addColorStop(0.35, scr(it.colors[i])); sh.addColorStop(1, scr(it.colors[i]));
+          g.fillStyle = sh; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.strokeStyle = "rgba(170,205,230,.45)"; g.lineWidth = 0.8; g.stroke();
         }
       } else if (it.k === "face") {
-        g.globalAlpha = it.opacity; g.fillStyle = it.color; g.beginPath();
+        g.globalAlpha = it.opacity; g.fillStyle = scr(it.color); g.beginPath();
         it.p.forEach((p, i) => { const [x, y] = this.P(p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill();
-        g.globalAlpha = 1; g.strokeStyle = it.color; g.lineWidth = 1.4; g.stroke();
+        g.globalAlpha = 1; g.strokeStyle = scr(it.color); g.lineWidth = 1.4; g.stroke();
+      } else if (it.k === "surf") {
+        const n = it.p.length, m = it.p[0].length, e = Math.max(1, Math.round(m / 40)), f = Math.max(1, Math.round(n / 40));
+        const wire = (a: V3, b: V3, col: string) => { const [x, y] = this.P(a), [u, w] = this.P(b); g.strokeStyle = col; g.lineWidth = 1.1; g.beginPath(); g.moveTo(x, y); g.lineTo(u, w); g.stroke(); };
+        for (let i = 0; i < n; i += f) for (let j = 0; j < m; j += e) { if (j + e < m) wire(it.p[i][j], it.p[i][j + e], it.c[i][j]); if (i + f < n) wire(it.p[i][j], it.p[i + f][j], it.c[i][j]); }
       } else {
-        const [x, y] = this.P(it.p); g.fillStyle = it.color; g.font = `${it.size}px 'Instrument Sans Variable', sans-serif`; g.fillText(it.s, x, y);
+        const [x, y] = this.P(it.p); g.fillStyle = scr(it.color); g.font = `${it.size}px 'Instrument Sans Variable', sans-serif`; g.fillText(it.s, x, y);
       }
     }
   }
+}
+
+// ------------------------------------------------------------------ the bench: apparatus in 3D
+/** A scene file (src/labs/scenes/*.ts) builds the apparatus once, then follows the lab's state. */
+export interface Rig<S> { update?(s: S): void; tick?(t: number, dt: number): void }
+export interface RigModule<S> { build(b: import("./bench").Bench, s: S): Rig<S> }
+export interface BenchCtl<S> { el: HTMLElement; set(s: Partial<S>): void; foot(html: string): void }
+/**
+ * Real apparatus above the controls: a lit 3D scene that follows the lab's numbers. It loads when it comes near the window,
+ * draws only while it can be seen, and simply stays away if the browser has no WebGL.
+ *   const rig = bench(panel, () => import("../scenes/levitation"), { t: 0.3 }, { title: "…", line: "…" });
+ *   rig.set({ t: 0.9 });
+ */
+export function bench<S extends object>(parent: HTMLElement, load: () => Promise<any>, state: S, o: { title: string; line?: string; foot?: string }): BenchCtl<S> {
+  const host = el("div", "bench wait", parent), cv = el("canvas", "", host) as HTMLCanvasElement;
+  cv.setAttribute("role", "img"); cv.setAttribute("aria-label", `${o.title}. ${o.line ?? ""}`);
+  el("div", "bench-cap", host, `<b>${o.title}</b>${o.line ? `<span>${o.line}</span>` : ""}`);
+  const tools = el("div", "bench-tools", host), foot = el("div", "bench-foot", host, `<span>Drag to look round</span><span class="bf">${o.foot ?? ""}</span>`), ft = foot.querySelector<HTMLElement>(".bf")!;
+  const s = { ...state };
+  let view: { set(s: S): void; show(v: boolean): void } | null = null, asked = false;
+  new IntersectionObserver((es) => {
+    const on = es[es.length - 1].isIntersecting;
+    if (view) { view.show(on); return; }
+    if (!on || asked) return;
+    asked = true;
+    loadGL().then(() => Promise.all([import("./bench"), load()])).then(([B, m]) => { view = new B.BenchView(host, cv, tools, m, s); host.classList.remove("wait"); })
+      .catch((e) => { host.classList.add("none"); console.warn("3D bench not shown:", e); });
+  }, { rootMargin: "200px" }).observe(host);
+  return { el: host, set: (p) => { Object.assign(s, p); view?.set(s); }, foot: (h) => { if (ft.innerHTML !== h) ft.innerHTML = h; } };
 }
 
 // ------------------------------------------------------------------ randomness

@@ -33,7 +33,7 @@ export function mount(root: HTMLElement) {
   const st = el("div", "", p);
   note(p, "The potential A carries more information than nature cares about: adding ∇α for <i>any</i> function α leaves B = ∇ × A untouched, because the curl of a gradient vanishes. In quantum mechanics the wavefunction's phase shifts by qα at the same time, so every probability is unchanged. Demanding this freedom <b>at every point</b> is what forces the photon to exist and to couple to charge, and it is why the photon has no mass.");
   const xs = linspace(-2, 2, 17), xf = linspace(-2, 2, 81), h = xs[1] - xs[0], hf = xf[1] - xf[0];
-  const ALPHA = [[251, 243, 230], [255, 255, 255], [233, 240, 247]];
+  const ALPHA = [[58, 41, 18], [15, 23, 29], [18, 44, 66]];
   const alphaColor = (u: number): [number, number, number] => { const f = Math.max(0, Math.min(1, u)) * 2, i = Math.min(1, Math.floor(f)), t = f - i; return ALPHA[i].map((c, k) => c + (ALPHA[i + 1][k] - c) * t) as [number, number, number]; };
   function quiver(U: Grid, V: Grid, col: string, scale = 0.18) {
     const mag = Math.max(...U.flatMap((r, i) => r.map((u, j) => Math.hypot(u, V[i][j])))) || 1, X: number[] = [], Y: number[] = [];
@@ -62,7 +62,7 @@ export function mount(root: HTMLElement) {
     const B = curl(AxN, AyN), Bref = curl(AxF, AyF);
     const crop = (Z: Grid, c: number) => Z.slice(c, -c).map((r) => r.slice(c, -c)), Bc = crop(B, 3), xc = xf.slice(3, -3);
     bp.clear();
-    bp.heat(xc, xc, Bc.map((r) => r.map((v) => Math.max(v, 0))), inkColor, Math.max(...Bc.flat()) * 1.05 + 1e-9);
+    bp.heat(xc, xc, Bc.map((r) => r.map((v) => Math.max(v, 0))), inkColor, Math.max(...Bc.flat()) * 1.6 + 1e-9);
     const diff = Math.max(...crop(B, 5).flatMap((r, i) => r.map((v, j) => Math.abs(v - crop(Bref, 5)[i][j]))));
     stats(st, [["Largest change in A", Math.max(...gx.flatMap((r, i) => r.map((v, j) => Math.hypot(v, gy[i][j])))).toFixed(2), "|∇α|"], ["Largest change in B", diff.toExponential(1), "zero up to rounding: ∇ × ∇α = 0"], ["Wavefunction", "ψ → e^(iqα)ψ", "phase changes, |ψ|² does not"]]);
   }

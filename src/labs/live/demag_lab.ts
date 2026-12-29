@@ -1,5 +1,5 @@
 // Demagnetising fields: how shape decides the field inside a magnet, and how it tilts the hysteresis loop.
-import { C, Plot, cols, controls, el, linspace, note, select, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, note, select, slider, stats, tabs, verdict } from "../kit";
 import { SI, bisect } from "../solid";
 
 /** Demagnetising factor along the symmetry axis of a spheroid with aspect ratio m = length/width. */
@@ -18,7 +18,9 @@ export const upper = (H: number, Mr: number, Hc: number) => { const w = Hc * 0.1
 export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Shape and the field inside", "Magnets that work against themselves"]);
   {
-    const s = { m: "Iron", q: 1 }, row = controls(p1);
+    const s = { m: "Iron", q: 1 };
+    const rig = bench(p1, () => import("../scenes/magnet_body"), { mode: "shape" as const, q: 1, psi: 0, N: 1 / 3 }, { title: "Shape decides", line: "Dots: magnetic poles on the surface. Together they push back against the magnetisation." });
+    const row = controls(p1);
     select(row, "Material", Object.keys(MAT), s.m, (v) => { s.m = v; draw(); });
     slider(row, "Length / width of the body", -1.3, 1.3, 0.01, 0, (v) => { s.q = 10 ** v; draw(); }, (v) => (10 ** v).toFixed(2));
     const [L, R] = cols(p1, [1, 1.1]);
@@ -28,7 +30,7 @@ export function mount(root: HTMLElement) {
     note(p1, "Where the magnetisation meets the surface it leaves unpaired poles, and these make a field inside that points against the magnetisation. A flat plate has large poles close together, so the opposing field is as strong as it can be. A long needle has tiny poles far apart, so it is almost free of it. That is why compass needles are long and why thin films prefer to be magnetised in their plane.");
     const g = Array.from({ length: 200 }, (_, i) => 0.05 * 400 ** (i / 199)), y = g.map(nAxis);
     function draw() {
-      const M = MAT[s.m] * 1e3, N = nAxis(s.q), Np = (1 - N) / 2, a = s.q >= 1 ? 1.08 : 1.08 * s.q, b = s.q >= 1 ? 1.08 / s.q : 1.08, t = linspace(0, 2 * Math.PI, 120);
+      const M = MAT[s.m] * 1e3, N = nAxis(s.q); rig.set({ q: s.q, N }); const Np = (1 - N) / 2, a = s.q >= 1 ? 1.08 : 1.08 * s.q, b = s.q >= 1 ? 1.08 / s.q : 1.08, t = linspace(0, 2 * Math.PI, 120);
       bp.clear(); bp.poly(t.map((u) => a * Math.cos(u)), t.map((u) => b * Math.sin(u)), { fill: "rgba(181,84,122,.16)", color: C.ink2 });
       const n = b > 0.4 ? 3 : 1; for (let i = 0; i < n; i++) { const h = n === 1 ? 0 : (i - 1) * b * 0.5, half = 0.62 * a * Math.sqrt(1 - (h / b) ** 2); bp.arrow(-half, h + 0.05 * Math.min(b, 1), half, h + 0.05 * Math.min(b, 1), { color: C.violet, width: 2.6 }); if (N * half > 0.03) bp.arrow(half * N, h - 0.12 * Math.min(b, 1), -half * N, h - 0.12 * Math.min(b, 1), { color: C.pink, width: 2.2 }); }
       for (const u of linspace(-1.1, 1.1, 7)) { bp.text(a * Math.cos(u) + 0.13, b * Math.sin(u), "+", { color: C.red, size: 15, weight: 700 }); bp.text(-a * Math.cos(u) - 0.13, b * Math.sin(u), "−", { color: C.cyan, size: 15, weight: 700 }); }

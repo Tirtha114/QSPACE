@@ -1,5 +1,5 @@
 // Stern–Gerlach sequencer: up to three magnets at any angle, choose which beam to keep, and count atoms.
-import { C, Plot, button, controls, el, linspace, note, seg, select, slider, stats, tabs, tex, verdict } from "../kit";
+import { C, Plot, bench, button, controls, el, linspace, note, seg, select, slider, stats, tabs, tex, verdict } from "../kit";
 
 const axisName = (a: number) => ({ 0: "Z", 90: "X", 180: "−Z", 270: "−X" } as Record<number, string>)[((a % 360) + 360) % 360] ?? `${a}°`;
 const PRESETS: Record<string, [number, number[], ("+" | "−")[]]> = {
@@ -42,6 +42,8 @@ function diagram(stages: Stage[], N: number): string {
 export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["The experiment", "Why cos²(θ/2)?"]);
   const s = { n: 3, N: 1000, ang: [0, 90, 0], keep: ["+", "+"] as ("+" | "−")[] };
+  let shot = 0;
+  const rig = bench(p1, () => import("../scenes/stern_gerlach"), { mags: [] as Stage[], N: s.N, shot }, { title: "Stern–Gerlach bench", line: "Silver atoms fly from the oven through shaped magnets. Turn one and the split turns with it." });
   el("div", "ctl-l", p1, "Famous set-ups");
   const pre = el("div", "btnrow", p1);
   const top = controls(p1);
@@ -77,7 +79,7 @@ export function mount(root: HTMLElement) {
       theory.push(pUp);
       if (keep) { sPrev = keep === "+" ? 1 : -1; nIn = keep === "+" ? nUp : nDn; aPrev = a; }
     }
-    dia.innerHTML = diagram(stages, s.N);
+    dia.innerHTML = diagram(stages, s.N); rig.set({ mags: stages, N: s.N, shot: ++shot });
     tbl.innerHTML = `<table class="res"><tr><th>magnet</th><th>axis</th><th>atoms in</th><th>+ out</th><th>− out</th><th>Born P(+)</th><th>measured</th></tr>${stages.map((x, i) => `<tr><td>${i + 1}</td><td>${x.label}</td><td>${x.nIn}</td><td>${x.nUp}</td><td>${x.nDn}</td><td>${theory[i].toFixed(3)}</td><td>${(x.nIn ? x.nUp / x.nIn : 0).toFixed(3)}</td></tr>`).join("")}</table>`;
     let frac = 1;
     stages.slice(0, -1).forEach((x, i) => (frac *= x.keep === "+" ? theory[i] : 1 - theory[i]));

@@ -1,5 +1,5 @@
 // Repetition code: detect and fix bit-flip errors without measuring the data.
-import { C, Plot, controls, el, linspace, note, rng, seg, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, controls, el, linspace, note, rng, seg, slider, stats, tabs, verdict } from "../kit";
 
 const comb = (n: number, k: number) => { let c = 1; for (let i = 0; i < k; i++) c = (c * (n - i)) / (i + 1); return c; };
 const pLog = (d: number, q: number) => { let s = 0; for (let k = Math.floor(d / 2) + 1; k <= d; k++) s += comb(d, k) * q ** k * (1 - q) ** (d - k); return s; };
@@ -8,6 +8,7 @@ export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Syndrome decoder", "Logical error rate"]);
   {
     const s = { bit: 0, errs: new Set<number>() };
+    const rig = bench(p1, () => import("../scenes/cryostat"), { q: [0, 0, 0], bad: [false, false, false], big: "|000⟩", small: "", ok: true }, { title: "Three physical qubits, one logical bit", line: "Blue is 0, pink is 1, amber marks a flipped qubit." });
     const row = controls(p1);
     seg(row, "Logical bit", [0, 1], 0, (v) => { s.bit = v; draw(); });
     const box = el("div", "ctl", row);
@@ -19,7 +20,7 @@ export function mount(root: HTMLElement) {
       btns.forEach((b, i) => b.classList.toggle("on", s.errs.has(i + 1)));
       const errs = [...s.errs].sort(), code = [s.bit, s.bit, s.bit], noisy = code.map((b, i) => b ^ (s.errs.has(i + 1) ? 1 : 0));
       const s1 = noisy[0] ^ noisy[1], s2 = noisy[1] ^ noisy[2], fix = ({ "00": 0, "10": 1, "11": 2, "01": 3 } as Record<string, number>)[`${s1}${s2}`];
-      const corr = noisy.slice();
+      const corr = noisy.slice(); rig.set({ q: noisy, bad: noisy.map((b, i) => b !== code[i]), big: `|${noisy.join("")}⟩`, small: `parity checks read ${s1}${s2}`, ok: (fix ? noisy.map((b, i) => (i === fix - 1 ? 1 - b : b)) : noisy)[0] === s.bit });
       if (fix) corr[fix - 1] ^= 1;
       stats(st, [["Encoded", `|${code.join("")}⟩`, "|ψ⟩ → |bbb⟩ with two CNOTs"], ["After noise", `|${noisy.join("")}⟩`, `errors on ${errs.length ? `[${errs.join(", ")}]` : "none"}`], ["Syndrome Z₁Z₂, Z₂Z₃", `${s1}${s2}`, "parity checks only, data stays hidden"], ["Correction", fix ? `X on q${fix}` : "none", ""], ["Recovered", `|${corr.join("")}⟩`, ""]]);
       if (corr[0] === s.bit) verdict(vd, "win", `Logical bit ${s.bit} recovered.${errs.length === 1 ? " The code corrected the single error." : ""}`);

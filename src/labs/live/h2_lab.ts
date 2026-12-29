@@ -1,5 +1,5 @@
 // H₂ in STO-3G: restricted and unrestricted Hartree–Fock versus full CI, built from Gaussian integrals on the fly.
-import { C, Plot, controls, el, linspace, note, slider, stats, tabs } from "../kit";
+import { C, Plot, bench, controls, el, linspace, note, slider, stats, tabs } from "../kit";
 import { erf } from "../qm";
 
 const HARTREE_EV = 27.211386, AL0 = [0.109818, 0.405771, 2.22766], CO = [0.444635, 0.535328, 0.154329];
@@ -62,6 +62,7 @@ const curves = (zeta: number) => { if (!cache.has(zeta)) cache.set(zeta, curvesF
 
 export function mount(root: HTMLElement) {
   const s = { zeta: 1.24, Rm: 1.4 };
+  const rig = bench(root, () => import("../scenes/molecule"), { kind: "pair" as const, R: s.Rm, zeta: s.zeta }, { title: "The two orbitals of H₂", line: "Both electrons start in the bonding orbital. Stretch the bond and the other gets mixed in." });
   const row = controls(root);
   slider(row, "Slater exponent ζ of the 1s orbital", 1, 1.5, 0.01, s.zeta, (v) => { s.zeta = v; draw(); }, (v) => v.toFixed(2));
   slider(row, "Bond length R for the readouts (bohr)", 0.6, 6, 0.05, s.Rm, (v) => { s.Rm = v; draw(); }, (v) => v.toFixed(2));
@@ -72,6 +73,7 @@ export function mount(root: HTMLElement) {
   const st = el("div", "", root);
   note(root, "Every number here comes from Gaussian integrals evaluated on the fly (overlap, kinetic, nuclear attraction and two-electron repulsion via the Boys function). Restricted Hartree–Fock keeps both electrons in σ_g, which is half ionic at all distances, so it climbs far above two separated atoms. Mixing in σ_u² (full CI in this minimal basis) or letting the spins break symmetry (UHF, beyond the Coulson–Fischer point near 2.3 bohr) fixes dissociation. A minimal basis still misses much of the binding: compare the Morse curve.");
   function draw() {
+    rig.set({ R: s.Rm, zeta: s.zeta });
     const d = curves(s.zeta), R = d.R, morse = R.map((r) => -1 + 0.1745 * ((1 - Math.exp(-1.03 * (r - 1.401))) ** 2 - 1));
     if (t1.classList.contains("on")) {
       ep.clear();

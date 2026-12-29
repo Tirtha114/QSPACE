@@ -1,5 +1,5 @@
 // Zeeman and Aharonov–Bohm: hydrogen's 2p levels from weak to strong field, and a phase from a field the electron never meets.
-import { C, Plot, cols, controls, el, linspace, note, rng, gauss, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, note, rng, gauss, slider, stats, tabs, verdict } from "../kit";
 import { symEig } from "../qm";
 
 const MU_B = 57.88; // μeV per tesla
@@ -57,6 +57,7 @@ export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Zeeman → Paschen–Back", "Aharonov–Bohm"]);
   {
     let B = 0.3;
+    const rig = bench(p1, () => import("../scenes/zeeman_lamp"), { B, lines: [] as [number, number, number][], xl: 1 }, { title: "Hydrogen lamp in a magnet", line: "Raise the field and the line splits. Lyman-α is ultraviolet, so the colours mark polarisation." });
     slider(controls(p1), "Magnetic field B (tesla)", 0, 2, 0.01, B, (v) => { B = v; draw(); }, (v) => v.toFixed(2));
     const [L, R] = cols(p1, [1.3, 1]);
     const { Bs, out } = curves();
@@ -81,7 +82,7 @@ export function mount(root: HTMLElement) {
         const E1 = MU_B * B * 2 * ms1;
         BASIS.forEach(([ml, ms], i) => { if (ms === ms1 && U[i][k] ** 2 > 1e-4) lines.push([w[k] - E1, U[i][k] ** 2, ml]); });
       }
-      const xl = Math.max(...lines.map((l) => Math.abs(l[0]))) * 1.15 + 5;
+      const xl = Math.max(...lines.map((l) => Math.abs(l[0]))) * 1.15 + 5; rig.set({ B, lines, xl });
       sp.setRange([-xl, xl], [0, 1.1]); sp.clear();
       const POL: [number, string, string][] = [[0, "π (Δm = 0)", C.amber], [1, "σ⁺", C.cyan], [-1, "σ⁻", C.pink]];
       for (const [ml, , col] of POL) for (const l of lines.filter((q) => q[2] === ml)) sp.line([l[0], l[0]], [0, l[1]], { color: col, width: 3.2 });
@@ -95,6 +96,7 @@ export function mount(root: HTMLElement) {
   }
   {
     let phi = 0;
+    const rig = bench(p2, () => import("../scenes/aharonov"), { phi, ys: [] as number[], I: [] as number[] }, { title: "Aharonov–Bohm interferometer", line: "The field stays inside the solenoid. The electrons never touch it, yet the fringes slide." });
     slider(controls(p2), "Flux in the solenoid Φ / Φ₀", -1, 1, 0.01, phi, (v) => { phi = v; draw(); }, (v) => v.toFixed(2));
     const dia = el("div", "", p2);
     el("p", "labnote", p2, "Two paths pass either side of a long solenoid. Outside it there is no magnetic field, only the vector potential A.");
@@ -108,7 +110,7 @@ export function mount(root: HTMLElement) {
     function draw() {
       dia.innerHTML = abDiagram(phi);
       const I = y.map((v) => fringes(v, phi)), cdf: number[] = [];
-      I.reduce((a, v, i) => (cdf[i] = a + v), 0);
+      I.reduce((a, v, i) => (cdf[i] = a + v), 0); rig.set({ phi, ys: y, I });
       const tot = cdf[cdf.length - 1], r = rng(Math.trunc(1000 * (phi + 2)));
       hp.clear();
       for (let k = 0; k < 2500; k++) {

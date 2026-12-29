@@ -82,16 +82,17 @@ export function hermiteFunctions(nmax: number, x: number[]): Float64Array[] {
 export const trapz = (y: ArrayLike<number>, x: ArrayLike<number>) => { let s = 0; for (let i = 1; i < y.length; i++) s += 0.5 * (y[i] + y[i - 1]) * (x[i] - x[i - 1]); return s; };
 
 // ---- colour maps for heat plots (v ∈ [0, 1]) ----
-const INK = [[255, 255, 255], [238, 244, 249], [156, 192, 222], [31, 111, 168], [15, 43, 69]], INK_POS = [0, 0.08, 0.3, 0.6, 1];
-/** White → deep blue, for densities. */
+// Both start from the dark of the screen (nothing there) and get brighter with size.
+const INK = [[15, 23, 29], [18, 47, 73], [34, 104, 158], [88, 182, 232], [230, 247, 255]], INK_POS = [0, 0.08, 0.3, 0.6, 1];
+/** Dark → bright blue, for densities. */
 export function inkColor(u: number): [number, number, number] {
   let j = 0;
   while (j < 3 && u > INK_POS[j + 1]) j++;
   const t = (u - INK_POS[j]) / (INK_POS[j + 1] - INK_POS[j]);
   return INK[j].map((c, q) => c + (INK[j + 1][q] - c) * t) as [number, number, number];
 }
-const DIV = [[143, 34, 50], [209, 73, 91], [255, 255, 255], [31, 111, 168], [18, 63, 97]];
-/** Red ← white → blue, for signed quantities (0.5 is zero). */
+const DIV = [[255, 158, 168], [214, 58, 80], [15, 23, 29], [38, 118, 178], [140, 208, 250]];
+/** Red ← dark → blue, for signed quantities (0.5 is zero). */
 export function signedColor(u: number): [number, number, number] {
   const f = Math.max(0, Math.min(1, u)) * 4, i = Math.min(3, Math.floor(f)), t = f - i;
   return DIV[i].map((c, k) => c + (DIV[i + 1][k] - c) * t) as [number, number, number];

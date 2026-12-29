@@ -1,5 +1,5 @@
 // Quantum simulation with Trotter steps: a 6-spin transverse-field Ising ring, evolved exactly and with product formulas.
-import { C, Plot, controls, el, linspace, note, select, slider, stats, tabs } from "../kit";
+import { C, Plot, bench, controls, el, linspace, note, select, slider, stats, tabs } from "../kit";
 import { symEig } from "../qm";
 
 const N = 6, DIM = 1 << N;
@@ -34,6 +34,7 @@ const RS = [...new Set(Array.from({ length: 18 }, (_, i) => Math.round(10 ** ((2
 
 export function mount(root: HTMLElement) {
   const s = { h: 1, tmax: 3, r: 8, order: 1 };
+  const rig = bench(root, () => import("../scenes/cryostat"), { q: [0, 0, 0, 0, 0, 0], big: "", small: "", ok: true }, { title: "Six qubits imitating a magnet", line: "Each qubit stands for one spin. The colours show the state at the end of the run." });
   const row = controls(root);
   slider(row, "Transverse field h / J", 0, 2, 0.05, s.h, (v) => { s.h = v; draw(); }, (v) => v.toFixed(2), true);
   slider(row, "Total time (1/J)", 0.5, 6, 0.25, s.tmax, (v) => { s.tmax = v; draw(); }, (v) => v.toFixed(2), true);
@@ -49,6 +50,7 @@ export function mount(root: HTMLElement) {
     const exactAt = (t: number): CV => { const re = new Float64Array(DIM), im = new Float64Array(DIM); for (let k = 0; k < DIM; k++) { const a = c0[k], cr = a * Math.cos(w[k] * t), ci = -a * Math.sin(w[k] * t); for (let q = 0; q < DIM; q++) { re[q] += V[q][k] * cr; im[q] += V[q][k] * ci; } } return [re, im]; };
     const ts = linspace(0, s.tmax, 160), exact = ts.map((t) => zexp(exactAt(t))), fin = exactAt(s.tmax);
     const rec: number[] = [], psi = trotterRun(hzz, s.h, s.tmax / s.r, s.r, s.order, rec), fid = overlap2(fin, psi);
+    const zf = rec[rec.length - 1]; rig.set({ q: Array(6).fill((1 - zf) / 2), big: `⟨Z⟩ = ${zf.toFixed(3).replace("-", "−")}`, small: `exact: ${exact[exact.length - 1].toFixed(3).replace("-", "−")}`, ok: fid > 0.99 });
     const curves = [1, 2].map((o) => RS.map((r) => Math.max(1 - overlap2(fin, trotterRun(hzz, s.h, s.tmax / r, r, o)), 1e-16)));
     mp.setRange([0, s.tmax], [-1.05, 1.05]); mp.clear();
     mp.line(ts, exact, { color: C.cyan, width: 3 });

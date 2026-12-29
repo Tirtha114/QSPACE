@@ -1,5 +1,5 @@
 // The CHSH game: play it yourselves, race a classical team against an entangled one, and explore the angles.
-import { C, Plot, button, cols, controls, el, note, plane, select, seg, sfmt, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, button, cols, controls, el, note, plane, select, seg, sfmt, slider, stats, tabs, verdict } from "../kit";
 
 const TS = Math.cos(Math.PI / 8) ** 2;
 const ri = () => (Math.random() < 0.5 ? 0 : 1);
@@ -11,11 +11,13 @@ const SETUP = `<svg viewBox="0 0 760 130" class="chart"><g font-family="Instrume
 <text x="380" y="22" text-anchor="middle" font-size="12" fill="#4a5059">win when a ⊕ b = x · y · no talking</text></g></svg>`;
 
 export function mount(root: HTMLElement) {
-  el("div", "", root).innerHTML = `<div style="padding:4px 24px 0">${SETUP}</div>`;
+  const corr = (a: number, b: number) => Math.cos((2 * (a - b) * Math.PI) / 180), grid4 = (a: number[], b: number[]) => a.map((x) => b.map((y) => corr(x, y)));
+  const rig = bench(el("div", "lab-top", root), () => import("../scenes/bell"), { a: [0, 45], b: [22.5, -22.5], E: grid4([0, 45], [22.5, -22.5]), eta: 1 }, { title: "The quantum team's equipment", line: "Each round, x and y turn the polarisers. The counters hold the answers a and b." });
   const [p1, p2, p3] = tabs(root, ["Play it yourself", "Classical vs quantum", "Angle explorer"]);
 
   // ---------- play it yourself ----------
   {
+    el("div", "", p1).innerHTML = SETUP;
     const g = { n: 8, x: [] as number[], y: [] as number[], a: [] as number[], b: [] as number[], total: 0, wins: 0 };
     const box = el("div", "", p1);
     const setup = () => {
@@ -116,6 +118,7 @@ export function mount(root: HTMLElement) {
     const gauge = el("div", "", L), pol = plane(R, 1.2, "Polariser orientations", 320);
     const vd = el("div", "", p3), st = el("div", "", p3);
     function draw() {
+      rig.set({ a: [s.a0, s.a1], b: [s.b0, s.b1], E: grid4([s.a0, s.a1], [s.b0, s.b1]) });
       const E = (a: number, b: number) => Math.cos((2 * (a - b) * Math.PI) / 180);
       const e00 = E(s.a0, s.b0), e01 = E(s.a0, s.b1), e10 = E(s.a1, s.b0), e11 = E(s.a1, s.b1);
       const S = e00 + e01 + e10 - e11, pw = 0.5 + S / 8, aS = Math.abs(S);

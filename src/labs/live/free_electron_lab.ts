@@ -1,5 +1,5 @@
 // Free electrons in metals: the Fermi sea at any temperature, Drude's predictions against measured metals, and why metals shine.
-import { C, Plot, controls, el, linspace, note, select, slider, stats, tabs } from "../kit";
+import { C, Plot, bench, controls, el, linspace, note, select, slider, stats, tabs } from "../kit";
 import { KB, SI, bisect, fermi, simpson } from "../solid";
 
 /** Metals: valence Z, density n (10²² cm⁻³), resistivity at 273 K (μΩ·cm), measured −1/(R_H n e), measured heat-capacity γ (mJ/mol K²). */
@@ -28,6 +28,7 @@ export function mount(root: HTMLElement) {
   const [p1, p2, p3] = tabs(root, ["The Fermi sea", "Drude against real metals", "Why metals shine"]);
   {
     const s = { m: "Na", T: 3000 };
+    const rig = bench(p1, () => import("../scenes/fermi_sphere"), { t: 0.05, mu: 1, shift: 0, name: "" }, { title: "The Fermi sea in three dimensions", line: "Every bead is an occupied momentum. Heat only stirs the surface; the inside is frozen." });
     const row = controls(p1);
     select(row, "Metal", NAMES, s.m, (v) => { s.m = v; draw(); });
     slider(row, "Temperature (K)", 100, 40000, 100, s.T, (v) => { s.T = v; draw(); }, (v) => v.toFixed(0));
@@ -36,7 +37,7 @@ export function mount(root: HTMLElement) {
     note(p1, "Every filled state is shaded. Heating only reshuffles electrons within a few k_BT of the Fermi energy, so at room temperature almost the whole sea is frozen. That is why electrons add so little to the heat capacity. The slider runs far beyond the melting point on purpose: that is what it takes to blur the edge visibly.");
     const x = linspace(0, 2, 500);
     function draw() {
-      const f = sommerfeld(s.m), t = s.T / f.TF, mu = muOf(t), g = x.map((v) => 1.5 * Math.sqrt(v)), occ = x.map((v, i) => g[i] * fermi((v - mu) / t));
+      const f = sommerfeld(s.m), t = s.T / f.TF, mu = muOf(t); rig.set({ t, mu, name: s.m }); const g = x.map((v) => 1.5 * Math.sqrt(v)), occ = x.map((v, i) => g[i] * fermi((v - mu) / t));
       const h = 0.02 * t, c = (energyOf(t + h) - energyOf(t - h)) / (2 * h);
       pl.clear();
       pl.line(x, occ, { color: C.cyan, width: 3, fill: "rgba(31,111,168,.16)" });

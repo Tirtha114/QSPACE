@@ -60,7 +60,7 @@ export function mount(root: HTMLElement) {
   const kp = new Plot(L2, { w: 440, h: 440, x: [-8, 8], y: [0, 8], title: "Commutator [φ(x, t), φ(0, 0)] in 1+1 D", xLabel: "x", yLabel: "t" });
   const wp = new Plot(R2, { w: 400, h: 440, x: [0, 8], y: [-0.05, 0.6], title: "Correlated, yet no signal", xLabel: "separation |x| (equal times)" });
   const st2 = el("div", "", p2), vd = el("div", "", p2);
-  verdict(vd, "win", "<b>Causality restored.</b> The field commutator vanishes everywhere outside the light cone (white), so no measurement here can affect one over there. The particle's leak is cancelled by the antiparticle part of the field. Yet the vacuum still <i>correlates</i> distant points (blue curve): correlation without signalling, just like entangled pairs.");
+  verdict(vd, "win", "<b>Causality restored.</b> The field commutator vanishes everywhere outside the light cone (dark), so no measurement here can affect one over there. The particle's leak is cancelled by the antiparticle part of the field. Yet the vacuum still <i>correlates</i> distant points (blue curve): correlation without signalling, just like entangled pairs.");
   const xs = linspace(-8, 8, 241), tts = linspace(0, 8, 161), rr = linspace(0.02, 8, 400);
   function drawComm() {
     if (!p2.classList.contains("on")) return;

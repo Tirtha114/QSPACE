@@ -1,10 +1,11 @@
 // Teleportation: pick a state, run the protocol, and see what Bob holds before and after the two bits arrive.
-import { C, Plot, controls, el, linspace, note, plane, slider, stats, tabs } from "../kit";
+import { C, Plot, bench, controls, el, linspace, note, plane, slider, stats, tabs } from "../kit";
 
 type V = [number, number, number];
 
 export function mount(root: HTMLElement) {
   const s = { th: 60, ph: 40, p: 1 };
+  const rig = bench(root, () => import("../scenes/teleport"), { n: [0, 0, 1] as V, p: 1 }, { title: "Teleportation bench", line: "Share a pair, measure, send two ordinary bits, correct. The state is never in two places." });
   const row = controls(root);
   slider(row, "Polar angle θ", 0, 180, 5, s.th, (v) => { s.th = v; draw(); }, (v) => `${v}°`);
   slider(row, "Azimuth φ", 0, 355, 5, s.ph, (v) => { s.ph = v; draw(); }, (v) => `${v}°`);
@@ -21,6 +22,7 @@ export function mount(root: HTMLElement) {
   const f3 = (v: V) => `(${v.map((x) => `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(2)}`).join(", ")})`;
   function draw() {
     const t = (s.th * Math.PI) / 180, f = (s.ph * Math.PI) / 180, n: V = [Math.sin(t) * Math.cos(f), Math.sin(t) * Math.sin(f), Math.cos(t)];
+    rig.set({ n, p: s.p });
     // Bob's qubit for outcomes 00, 01, 10, 11 is ψ, Xψ, Zψ, XZψ: X flips (y, z), Z flips (x, y), XZ flips (x, z)
     const before: [string, string, V][] = [["00", "nothing", n], ["01", "X", [n[0], -n[1], -n[2]]], ["10", "Z", [-n[0], -n[1], n[2]]], ["11", "X then Z", [-n[0], n[1], -n[2]]]];
     const after: V = [s.p * n[0], s.p * n[1], s.p * n[2]], fid = (1 + s.p) / 2;

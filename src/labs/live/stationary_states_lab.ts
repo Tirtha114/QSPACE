@@ -1,5 +1,5 @@
 // Stationary-state explorer: energy levels, wavefunctions and probability densities in three classic potentials.
-import { C, Plot, controls, el, linspace, note, seg, select, slider, stats, tabs, toggle, tridiagEig } from "../kit";
+import { C, Plot, bench, controls, el, linspace, note, seg, select, slider, stats, tabs, toggle, tridiagEig } from "../kit";
 import { hermiteFunctions } from "../qm";
 
 const POTS = ["Infinite square well", "Harmonic oscillator", "Finite square well"];
@@ -23,6 +23,9 @@ function finiteWell(V0: number, N = 900) {
 export function mount(root: HTMLElement) {
   const [p] = tabs(root, [""]);
   const s = { pot: POTS[0], sq: false, all: false, nIW: 3, nHO: 2, V0: 30, nFW: 2 };
+  const rig = bench(p, () => import("../scenes/wave3d"), { x: [] as number[], frames: [] as ArrayLike<number>[], V: [0], amp: 1, fps: 14, loop: true, id: "" }, { title: "One stationary state", line: "The whole wave turns like a skipping rope, and its size at each place never changes." });
+  /** Hand the state on show to the 3D view: ψ(x) turning through one full phase. x from −1 to 1, V from 0 to 1. */
+  const turn = (x: number[], y: ArrayLike<number>, V: number[], id: string) => { const top = Math.max(...Array.from(y, Math.abs)) || 1; rig.set({ x, V, amp: top, id, frames: Array.from({ length: 40 }, (_, f) => { const c = Math.cos((f * Math.PI) / 20), q = -Math.sin((f * Math.PI) / 20), o = new Float32Array(2 * x.length); for (let i = 0; i < x.length; i++) { o[2 * i] = y[i] * c; o[2 * i + 1] = y[i] * q; } return o; }) }); };
   const row = controls(p), dyn = controls(p);
   select(row, "Potential", POTS, s.pot, (v) => { s.pot = v; build(); draw(); });
   seg(row, "Plot", ["ψ(x)", "|ψ(x)|²"], "ψ(x)", (v) => { s.sq = v !== "ψ(x)"; draw(); });
@@ -56,6 +59,7 @@ export function mount(root: HTMLElement) {
   function draw() {
     if (s.pot === POTS[0]) {
       const n = s.nIW, x = linspace(0, 1, 600), E = (k: number) => k * k, top = s.all ? 105 : E(Math.min(n + 2, 11)) * 1.1;
+      { const X = linspace(-0.15, 1.15, 400); turn(X.map((v) => (v - 0.5) / 0.65), X.map((v) => (v > 0 && v < 1 ? Math.sin(n * Math.PI * v) : 0)), X.map((v) => (v > 0 && v < 1 ? 0 : 1.3)), `box${n}`); }
       Object.assign(pl.o, { title: `Infinite well: Eₙ = n² E₁; n = ${n} has ${n - 1} node${n === 2 ? "" : "s"}`, xLabel: "x / L", yLabel: "Energy (units of E₁)" });
       pl.setRange([-0.15, 1.15], [0, top]); pl.clear();
       pl.poly([-0.15, 0, 0, -0.15], [0, 0, top, top], { fill: WALL }); pl.poly([1, 1.15, 1.15, 1], [0, 0, top, top], { fill: WALL });
@@ -67,6 +71,7 @@ export function mount(root: HTMLElement) {
       stats(st, [["Energy", `${E(n)} E₁`, "Eₙ = n²π²ħ²/2mL²"], ["Nodes", String(n - 1), "interior zeros"], ["⟨x⟩", "L/2", "by symmetry"], ["Δx", `${Math.sqrt(1 / 12 - 1 / (2 * n * n * Math.PI ** 2)).toFixed(3)} L`, "position spread"]]);
     } else if (s.pot === POTS[1]) {
       const n = s.nHO, x = linspace(-6, 6, 800), V = x.map((v) => 0.5 * v * v), H = hermiteFunctions(10, x), tp = Math.sqrt(2 * n + 1), top = s.all ? 11.5 : n + 3;
+      turn(x.map((v) => v / 6), H[n], V.map((v) => v / 14), `ho${n}`);
       Object.assign(pl.o, { title: "Harmonic oscillator: Eₙ = (n + ½)ħω; shaded: classically forbidden", xLabel: "x  (units of √(ħ/mω))", yLabel: "Energy (units of ħω)" });
       pl.setRange([-6, 6], [0, top]); pl.clear();
       pl.poly([-6, -tp, -tp, -6], [0, 0, top, top], { fill: FORBID }); pl.poly([tp, 6, 6, tp], [0, 0, top, top], { fill: FORBID });
@@ -80,6 +85,7 @@ export function mount(root: HTMLElement) {
       stats(st, [["Energy", `${n + 0.5} ħω`, "evenly spaced levels"], ["Nodes", String(n), ""], ["Classically forbidden", `${(100 * tun).toFixed(1)}%`, "probability beyond the turning points"], ["Zero-point energy", "½ ħω", "even for n = 0"]]);
     } else {
       const { x, V, E, U, h } = fw, nb = E.length, n = Math.min(s.nFW, nb), top = s.V0 * 1.12;
+      turn(Array.from(x, (v) => (v - 0.5) / 1.5), U[n - 1], Array.from(V, (v) => v / s.V0), `fw${n}|${s.V0}`);
       Object.assign(pl.o, { title: `Finite well, depth ${s.V0} E₁: ${nb} bound state${nb > 1 ? "s" : ""}`, xLabel: "x / L", yLabel: "Energy (units of E₁)" });
       pl.setRange([-1, 2], [0, top]); pl.clear();
       pl.poly([-1, 0, 0, -1], [0, 0, top, top], { fill: FORBID }); pl.poly([1, 2, 2, 1], [0, 0, top, top], { fill: FORBID });

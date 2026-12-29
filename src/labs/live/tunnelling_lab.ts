@@ -1,5 +1,5 @@
 // Tunnelling, exact vs WKB: an electron meets a rectangular barrier.
-import { C, Plot, controls, el, linspace, note, slider, stats, tabs, toggle } from "../kit";
+import { C, Plot, bench, controls, el, linspace, note, slider, stats, tabs, toggle } from "../kit";
 
 const HB2M = 0.0380998; // ħ²/2mₑ in eV·nm²
 
@@ -40,6 +40,7 @@ function barrierWave(E: number, V0: number, a: number, xs: number[]) {
 
 export function mount(root: HTMLElement) {
   const s = { V0: 4, a: 0.5, ep: 0.5, log: true };
+  const rig = bench(root, () => import("../scenes/stm"), { V0: s.V0, a: s.a, E: 2, T: 0, kap: 1 }, { title: "Tunnelling microscope", line: "The vacuum gap is the barrier. Widen it a little and the stream of electrons dries up.", foot: "" });
   const row = controls(root);
   slider(row, "Barrier height V₀ (eV)", 0.5, 10, 0.1, s.V0, (v) => { s.V0 = v; draw(); }, (v) => v.toFixed(1));
   slider(row, "Width a (nm)", 0.05, 2, 0.05, s.a, (v) => { s.a = v; draw(); }, (v) => v.toFixed(2));
@@ -55,7 +56,7 @@ export function mount(root: HTMLElement) {
   note(root, "For thick or high barriers the exact result and e^(−2κa) differ only by a prefactor of order one, while both change by orders of magnitude: the exponent is what matters. Above the barrier the exact transmission oscillates, reaching 1 when a whole number of half-wavelengths fits across it (transmission resonances). A tunnelling microscope uses the steep width dependence: roughly ×10 per ångström for a 4 eV barrier.");
   const logRange = (vals: number[], pad = 3): [number, number] => { const v = vals.filter((x) => x > 0 && isFinite(x)); return [Math.max(Math.min(...v), 1e-300) / pad, Math.max(...v) * pad]; };
   function draw() {
-    const { V0, a } = s, E = s.ep * V0, kap = Math.sqrt((V0 - E) / HB2M), te = tExact(E, V0, a), tw = Math.exp(-2 * kap * a);
+    const { V0, a } = s, E = s.ep * V0, kap = Math.sqrt((V0 - E) / HB2M), te = tExact(E, V0, a), tw = Math.exp(-2 * kap * a); rig.set({ V0, a, E, T: te, kap }); rig.foot(`T = <b>${te.toExponential(1)}</b>`);
     stats(st, [["Exact transmission", te.toExponential(3), "rectangular barrier"], ["WKB estimate", tw.toExponential(3), "e^(−2κa)"], ["κa", (kap * a).toFixed(2), "WKB is good when κa ≫ 1"], ["Decay length 1/κ", `${(1 / kap).toFixed(3)} nm`, ""]]);
     if (t0.classList.contains("on")) {
       const x = linspace(-1.2, a + 1.2, 1400), { psi } = barrierWave(E, V0, a, x), dens = psi.map((z) => z[0] ** 2 + z[1] ** 2);

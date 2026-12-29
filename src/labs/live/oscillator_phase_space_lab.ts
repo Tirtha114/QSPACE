@@ -101,10 +101,9 @@ export function mount(root: HTMLElement) {
     const zl = Math.max(...W.flat().map(Math.abs)) || 1;
     if (t2.classList.contains("on")) {
       v3.clear();
-      const S = 1 / 5.5, step = 3;
-      const col = (w: number) => { const [r, g, b] = signedColor(0.5 + w / (2 * zl)); return `rgb(${r | 0},${g | 0},${b | 0})`; };
-      for (let i = 0; i < ps.length; i += step) for (let j = 0; j + step < xs.length; j += step) v3.line([[xs[j] * S, ps[i] * S, (W[i][j] / zl) * 0.8], [xs[j + step] * S, ps[i] * S, (W[i][j + step] / zl) * 0.8]] as V3[], col(W[i][j]), 1.3);
-      for (let j = 0; j < xs.length; j += step) for (let i = 0; i + step < ps.length; i += step) v3.line([[xs[j] * S, ps[i] * S, (W[i][j] / zl) * 0.8], [xs[j] * S, ps[i + step] * S, (W[i + step][j] / zl) * 0.8]] as V3[], col(W[i][j]), 1.3);
+      const S = 1 / 5.5;
+      const col = (w: number) => { const [r, g, b] = signedColor(0.5 + w / (2 * zl)); return `rgb(${Math.max(r, 44) | 0},${Math.max(g, 62) | 0},${Math.max(b, 78) | 0})`; };
+      v3.surface(ps.map((q, i) => xs.map((x, j) => [x * S, q * S, (W[i][j] / zl) * 0.8] as V3)), W.map((r) => r.map(col)));
       v3.text([1.1, 0, 0], "x"); v3.text([0, 1.1, 0], "p"); v3.text([0, 0, 0.95], "W");
       v3.draw();
       return;

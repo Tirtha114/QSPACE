@@ -34,7 +34,7 @@
         <div class="seg" id="h3mode"><button data-v="cloud">Electron cloud</button><button data-v="surface">Surface</button><button class="on" data-v="both">Both</button></div>
         <h6>Surface drawn where <span class="sym">|ψ|</span> = <span id="h3isov">18</span>% of its peak</h6>
         <input type="range" id="h3iso" min="2" max="60" aria-label="Surface level, percent of the peak of |ψ|" value="18" style="width:100%" />
-        <div class="legend"><span><i style="background:#1f6fa8"></i>ψ &gt; 0</span><span><i style="background:#d1495b"></i>ψ &lt; 0</span><span><i style="background:#1b1f24"></i>nucleus</span></div>
+        <div class="legend"><span><i style="background:#3fa2e6"></i>ψ &gt; 0</span><span><i style="background:#f0566e"></i>ψ &lt; 0</span><span><i style="background:#ffc873"></i>nucleus</span></div>
         <div class="stats" id="h3stats"></div>
         <p class="labnote" id="h3note"></p>
       </div>
@@ -44,7 +44,7 @@
   <!-- radial -->
   <div class="lab-panel" data-panel="rad">
     <div class="chipset" id="radchips"></div>
-    <div class="scrollx" style="margin-top:12px"><svg class="chart" id="radchart" viewBox="0 0 900 380"></svg></div>
+    <div class="scrollx" style="margin-top:12px"><svg class="chart lplot" id="radchart" viewBox="0 0 900 380"></svg></div>
     <div class="scrollx" id="radtable" style="margin-top:6px"></div>
     <p class="labnote">The 1s curve peaks at exactly one Bohr radius. Orbitals with the same n but larger l have fewer radial nodes (n − l − 1 of them), and the 2s and 3s curves have small inner humps that reach in close to the nucleus. That penetration is why s electrons are bound more tightly in atoms with many electrons.</p>
   </div>
@@ -54,7 +54,7 @@
     <div class="lab-grid">
       <div class="slicebox"><canvas id="slicecv" width="420" height="420"></canvas>
         <span class="ax" id="slh" style="right:12px;bottom:8px"></span><span class="ax" id="slv" style="left:10px;top:6px"></span>
-        <span id="slscale" style="position:absolute;left:14px;bottom:12px;font-size:.75rem;color:var(--ink-2)"></span></div>
+        <span id="slscale" style="position:absolute;left:14px;bottom:12px;font-size:.75rem;color:var(--glass-mut)"></span></div>
       <div class="ctrl">
         <div class="picker"></div>
         <h6>Plane through the nucleus</h6>
@@ -69,7 +69,7 @@
   <!-- spectra -->
   <div class="lab-panel" data-panel="spec">
     <div class="lab-grid">
-      <div class="scrollx"><svg class="chart" id="levels" viewBox="0 0 520 460"></svg></div>
+      <div class="scrollx"><svg class="chart lplot" id="levels" viewBox="0 0 520 460"></svg></div>
       <div class="ctrl">
         <h6>Electron jumps from</h6>
         <div class="seg" id="spni"></div>
@@ -93,13 +93,17 @@
   import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
   import { MarchingCubes } from "three/examples/jsm/objects/MarchingCubes.js";
   import katex from "katex";
+  import { scr } from "../labs/kit";
+  import { studio } from "../labs/gl";
   import {
     orbital, radial, realY, radialCDF, radiusContaining, energyEV, orbitalLabel, LETTERS, lineNm, SERIES, wavelengthRGB, RYDBERG_EV, fmtEV,
   } from "../scripts/hydrogen";
 
   const lab = document.getElementById("hlab")!;
   const q = <T extends Element = HTMLElement>(s: string) => lab.querySelector(s) as unknown as T;
-  const CY = "#1f6fa8", PK = "#d1495b";
+  const CY = "#4fb0f2", PK = "#ff6379";
+  /** Drawings are written in the colours of the paper page; on a dark screen each gets its screen colour. */
+  const onScreen = (svg: string) => svg.replace(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi, scr);
   const state = { n: 3, l: 2, m: 0, mode: "both", iso: 0.18, tab: "orb" };
 
   // ---------------- tabs ----------------
@@ -151,32 +155,34 @@
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
   } catch {
     vp.classList.add("flat");
     q("#h3no3d").hidden = false;
   }
   const scene = new THREE.Scene();
+  if (renderer) { scene.environment = studio(renderer); scene.environmentIntensity = 0.8; }
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
   camera.position.set(3.4, 2.3, 2.9);
   const controls = new OrbitControls(camera, canvas);
   Object.assign(controls, { enableDamping: true, dampingFactor: 0.08, autoRotate: true, autoRotateSpeed: 1.2, enablePan: false, minDistance: 2.4, maxDistance: 10 });
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d1c0, 1.35));
+  scene.add(new THREE.HemisphereLight(0xcfe4ff, 0x20303c, 0.5));
   const keyL = new THREE.DirectionalLight(0xffffff, 1.7); keyL.position.set(3, 5, 4); scene.add(keyL);
   const rimL = new THREE.DirectionalLight(0xcfe3ff, 0.8); rimL.position.set(-4, -2, -3); scene.add(rimL);
   const world = new THREE.Group(); scene.add(world);
 
   // axes (physics z is drawn upwards)
   const axGeo = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute([-1.15, 0, 0, 1.15, 0, 0, 0, -1.15, 0, 0, 1.15, 0, 0, 0, -1.15, 0, 0, 1.15], 3));
-  world.add(new THREE.LineSegments(axGeo, new THREE.LineBasicMaterial({ color: 0xb4ad9f, transparent: true, opacity: 0.8 })));
-  world.add(new THREE.Mesh(new THREE.SphereGeometry(0.018, 20, 14), new THREE.MeshStandardMaterial({ color: 0x1b1f24, roughness: 0.4 })));
+  world.add(new THREE.LineSegments(axGeo, new THREE.LineBasicMaterial({ color: 0x9fb6c6, transparent: true, opacity: 0.55 })));
+  world.add(new THREE.Mesh(new THREE.SphereGeometry(0.018, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffe2a8 })));
   const axTips: Record<string, THREE.Vector3> = { x: new THREE.Vector3(1.27, 0, 0), y: new THREE.Vector3(0, 0, -1.27), z: new THREE.Vector3(0, 1.27, 0) };
   const axLabels = [...lab.querySelectorAll<HTMLElement>(".axl")];
 
   // isosurfaces: one for ψ = +c (blue), one for ψ = −c (pink)
   const RES = 60;
-  const mkMat = (c: string) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.32, metalness: 0.02, clearcoat: 0.6, clearcoatRoughness: 0.25, transparent: true, opacity: 0.95, side: THREE.DoubleSide });
-  const mcPos = new MarchingCubes(RES, mkMat("#2a7fc1"), false, false, 120000);
-  const mcNeg = new MarchingCubes(RES, mkMat("#d9566a"), false, false, 120000);
+  const mkMat = (c: string) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.32, metalness: 0.02, clearcoat: 1, clearcoatRoughness: 0.12, transparent: true, opacity: 0.95, side: THREE.DoubleSide });
+  const mcPos = new MarchingCubes(RES, mkMat("#2f93dc"), false, false, 120000);
+  const mcNeg = new MarchingCubes(RES, mkMat("#ec4f68"), false, false, 120000);
   world.add(mcPos, mcNeg);
   let grid = new Float32Array(RES ** 3);
 
@@ -187,7 +193,7 @@
   cloudGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(NPTS * 3), 3));
   cloudGeo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(NPTS * 3), 3));
   // with size attenuation, on-screen size = size × (canvas height / 2) / distance, so 0.07 is about 3–5 px
-  const cloudMat = new THREE.PointsMaterial({ size: 0.07, map: disc, vertexColors: true, transparent: true, opacity: 0.55, depthWrite: false, sizeAttenuation: true });
+  const cloudMat = new THREE.PointsMaterial({ size: 0.07, map: disc, vertexColors: true, transparent: true, opacity: 0.55, depthWrite: false, sizeAttenuation: true, blending: THREE.AdditiveBlending, toneMapped: false });
   const cloud = new THREE.Points(cloudGeo, cloudMat);
   world.add(cloud);
 
@@ -274,7 +280,7 @@
     const surf = state.mode !== "cloud", pts = state.mode !== "surface";
     mcPos.visible = mcNeg.visible = surf; cloud.visible = pts;
     for (const mc of [mcPos, mcNeg]) { const mat = mc.material as THREE.MeshPhysicalMaterial; mat.opacity = pts ? 0.38 : 0.95; mat.depthWrite = !pts; mat.needsUpdate = true; }
-    cloudMat.opacity = surf ? 0.5 : 0.7;
+    cloudMat.opacity = surf ? 0.38 : 0.55;
   }
 
   let pop = 1;
@@ -401,7 +407,7 @@
       rows.push(`<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${d.col};margin-right:6px"></i><b>${d.s}</b></td><td>${br.toFixed(2)} a₀</td><td>${mean.toFixed(1)} a₀</td><td>${nodes.length}</td><td>${hv === null ? "–" : hv.toFixed(4)}</td></tr>`);
     }
     if (hoverR !== undefined) g += `<line x1="${X(hoverR)}" y1="${RT}" x2="${X(hoverR)}" y2="${RB}" stroke="#1b1f24" stroke-dasharray="3 3"/><text x="${X(hoverR) + 6}" y="${RT + 14}" font-size="12" fill="#1b1f24">r = ${hoverR.toFixed(2)} a₀</text>`;
-    svg.innerHTML = g;
+    svg.innerHTML = onScreen(g);
     q("#radtable").innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:.84rem" class="rt"><thead><tr style="color:var(--muted);text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase"><th>Orbital</th><th>Most likely <span class="sym">r</span></th><th>Average <span class="sym">⟨r⟩</span></th><th>Radial nodes</th><th><span class="sym">P</span> at cursor</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
     lab.querySelectorAll<HTMLElement>(".rt td, .rt th").forEach((c) => { c.style.padding = "6px 8px"; c.style.borderBottom = "1px solid var(--line)"; });
   }
@@ -435,30 +441,30 @@
     // Real orbitals peak above 1e-4, so anything this small is zero and must not be scaled up to full colour.
     const nodal = mx < 1e-9;
     if (nodal) { vals.fill(0); mx = 0; }
-    const paper = [251, 250, 246], cyan = [31, 111, 168], pink = [209, 73, 91], ink = [27, 31, 36], vio = [122, 79, 176];
+    const none = [15, 23, 29], cyan = [79, 176, 242], pink = [255, 99, 121], most = [240, 246, 255], vio = [138, 94, 224];
     for (let k = 0; k < N * N; k++) {
       const v = vals[k] / (mx || 1);
       let c: number[];
       if (sl.mode === "psi") {
         const t = Math.pow(Math.abs(v), 0.55), base = v >= 0 ? cyan : pink;
-        c = paper.map((p, i) => p + (base[i] - p) * t);
+        c = none.map((p, i) => p + (base[i] - p) * t);
       } else {
         const d = v * v, t = Math.max(0, Math.min(1, (Math.log10(d + 1e-12) + 5) / 5));
-        c = t < 0.6 ? paper.map((p, i) => p + (vio[i] - p) * (t / 0.6)) : vio.map((p, i) => p + (ink[i] - p) * ((t - 0.6) / 0.4));
+        c = t < 0.6 ? none.map((p, i) => p + (vio[i] - p) * (t / 0.6)) : vio.map((p, i) => p + (most[i] - p) * ((t - 0.6) / 0.4));
       }
       img.data[4 * k] = c[0]; img.data[4 * k + 1] = c[1]; img.data[4 * k + 2] = c[2]; img.data[4 * k + 3] = 255;
     }
     sctx.putImageData(img, 0, 0);
-    sctx.strokeStyle = "rgba(27,31,36,.18)"; sctx.lineWidth = 1;
+    sctx.strokeStyle = "rgba(190,215,232,.25)"; sctx.lineWidth = 1;
     sctx.beginPath(); sctx.moveTo(N / 2, 0); sctx.lineTo(N / 2, N); sctx.moveTo(0, N / 2); sctx.lineTo(N, N / 2); sctx.stroke();
-    sctx.fillStyle = "#1b1f24"; sctx.beginPath(); sctx.arc(N / 2, N / 2, 2.5, 0, 7); sctx.fill();
+    sctx.fillStyle = "#ffe2a8"; sctx.beginPath(); sctx.arc(N / 2, N / 2, 2.5, 0, 7); sctx.fill();
     const [hA, vA] = { xz: ["x", "z"], xy: ["x", "y"], yz: ["y", "z"] }[sl.plane]!;
     q("#slh").textContent = hA; q("#slv").textContent = vA;
     q("#slscale").textContent = `box half-width ${E.toFixed(0)} a₀`;
     q("#slnote").innerHTML = nodal
       ? `The whole ${hA}–${vA} plane is a <b>node</b> of ${labelHTML(n, l, m)}: ψ = 0 everywhere in it, so there is nothing to draw. Try another plane.`
       : sl.mode === "psi"
-      ? `White curves are <b>nodes</b>, where ψ = 0 and the electron is never found. ${labelHTML(n, l, m)} has ${n - l - 1} radial (circles) and ${l} angular (lines or cones) nodes in all. Some angular nodes lie in the slice and some cut across it, so try all three planes.`
+      ? `Dark curves are <b>nodes</b>, where ψ = 0 and the electron is never found. ${labelHTML(n, l, m)} has ${n - l - 1} radial (circles) and ${l} angular (lines or cones) nodes in all. Some angular nodes lie in the slice and some cut across it, so try all three planes.`
       : `The log scale shows the faint outer regions too. Probability falls off exponentially, as e<sup>−2r/n a₀</sup>, so bigger n means a bigger, more diffuse atom.`;
   }
   onSeg(q("#slplane"), (v) => { sl.plane = v; drawSlice(); });
@@ -496,7 +502,7 @@
     for (let i = 0; i <= 60; i++) { const t = i / 60; w += `${i ? "L" : "M"}${(x + 14 + 120 * t).toFixed(1)},${((y1 + y2) / 2 + 9 * Math.sin(t * 2 * Math.PI * 4)).toFixed(1)}`; }
     g += `<path d="${w}" fill="none" stroke="${col}" stroke-width="2.2"/><text x="${x + 140}" y="${(y1 + y2) / 2 + 4}" font-size="12" fill="#4a5059">hν</text>`;
     g += `<text x="60" y="450" font-size="11.5" fill="#7d838c">Click a level to move the jump. Energies to scale.</text>`;
-    lvSvg.innerHTML = g;
+    lvSvg.innerHTML = onScreen(g);
     const visible = nm >= 380 && nm <= 750;
     const ph = q("#photon");
     ph.style.background = visible ? `radial-gradient(circle at 50% 50%, ${col}, ${col} 40%, rgba(0,0,0,.15) 140%)` : nm < 380

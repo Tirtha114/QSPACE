@@ -1,5 +1,5 @@
 // Spin waves: a wave running along a chain of spins, and how magnons eat away the magnetisation.
-import { C, Plot, controls, el, linspace, note, player, seg, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, controls, el, linspace, note, player, seg, slider, stats, tabs, verdict } from "../kit";
 import { KB, sci } from "../solid";
 
 /** Magnon energy in units of JS along a chain: ferromagnet 4(1 − cos ka), antiferromagnet 4|sin ka|. */
@@ -19,7 +19,9 @@ export const bloch = (x: number) => 0.05864 * x ** 1.5;
 export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["A wave of tilting spins", "Heat melts the order"], (i) => { if (i === 1) drawB(); });
   {
-    const N = 24, s = { k: 3, afm: 0, J: 5, S: 1, f: 0 }, row = controls(p1);
+    const N = 24, s = { k: 3, afm: 0, J: 5, S: 1, f: 0 };
+    const rig = bench(p1, () => import("../scenes/spins"), { kind: "chain" as const, n: N, k: s.k, afm: false }, { title: "A spin wave", line: "Every arrow turns at the same speed, each a little behind its neighbour. Amber: the wave." });
+    const row = controls(p1);
     seg(row, "Order", [[0, "ferromagnet"], [1, "antiferromagnet"]], s.afm, (v) => { s.afm = v; draw(); });
     slider(row, "Waves along the chain", 0, 12, 1, s.k, (v) => { s.k = v; draw(); });
     slider(row, "Exchange J (meV)", 1, 20, 0.5, s.J, (v) => { s.J = v; draw(); }, (v) => v.toFixed(1));
@@ -34,7 +36,7 @@ export function mount(root: HTMLElement) {
       sp.line(linspace(0, N - 1, 300), linspace(0, N - 1, 300).map((u) => -1.5 + 0.18 * Math.cos(q * u - w)), { color: C.amber, width: 1.6 });
     }
     function draw() {
-      const ka = (2 * Math.PI * s.k) / N, e = disp(ka, !!s.afm); spins();
+      const ka = (2 * Math.PI * s.k) / N, e = disp(ka, !!s.afm); spins(); rig.set({ k: s.k, afm: !!s.afm });
       dp.clear(); dp.line(x, x.map((v) => disp(v * Math.PI, false)), { color: C.cyan, width: s.afm ? 1.4 : 3, dash: s.afm ? "4 4" : "" }); dp.line(x, x.map((v) => disp(v * Math.PI, true)), { color: C.pink, width: s.afm ? 3 : 1.4, dash: s.afm ? "" : "4 4" }); if (!s.afm) dp.line(x, x.map((v) => 2 * (v * Math.PI) ** 2), { color: C.amber, dash: "2 4", width: 1.4 });
       dp.point(ka / Math.PI, e, { color: C.violet, size: 7 }); dp.legend([{ label: "ferromagnet", color: C.cyan }, { label: "antiferromagnet", color: C.pink }, ...(!s.afm ? [{ label: "long-wave limit 2(ka)²", color: C.amber, dash: "2 4" }] : [])], "tl");
       stats(st, [["Magnon energy", `${(e * s.J * s.S).toFixed(1)} meV`, `for S = 1, same as k_BT at ${((e * s.J) / 1000 / KB).toFixed(0)} K`], ["Wavelength", s.k ? `${(N / s.k).toFixed(1)} a` : "infinite", "in lattice spacings"], ["Spin carried away", "1 ħ", "each magnon lowers the total by one unit"]]);

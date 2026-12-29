@@ -6,7 +6,7 @@ const TOYM: Record<string, number[][]> = { "Z (rows)": [[1, 2], [3, 4]], "X (col
 
 function grid(shaded: number[], partition: number[][] | null, hi: number[] | null, title: string, cap: string) {
   const pos: Record<number, [number, number]> = { 1: [20, 40], 2: [110, 40], 3: [20, 130], 4: [110, 130] };
-  let s = `<svg viewBox="0 0 220 250" class="chart"><text x="110" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#1b1f24">${title}</text>`;
+  let s = `<svg viewBox="0 0 220 258" class="chart"><text x="110" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#1b1f24">${title}</text>`;
   for (const k of [1, 2, 3, 4]) {
     const [x, y] = pos[k];
     s += `<rect x="${x}" y="${y}" width="86" height="86" rx="10" fill="${shaded.includes(k) ? "rgba(31,111,168,0.18)" : "#fbfaf6"}" stroke="#b9b3a5"/>`;
@@ -25,7 +25,9 @@ function grid(shaded: number[], partition: number[][] | null, hi: number[] | nul
       }
     }
   }
-  return s + `<text x="110" y="240" text-anchor="middle" font-size="10.5" fill="#7d838c">${cap}</text></svg>`;
+  // the caption goes on two lines when it is too long for one
+  const words = cap.split(" "), lines = [""]; for (const w of words) { if ((lines[lines.length - 1] + w).length > 36) lines.push(""); lines[lines.length - 1] += `${w} `; }
+  return s + lines.map((l, i) => `<text x="110" y="${237 + 13 * i}" text-anchor="middle" font-size="10.5" fill="#646a72">${l.trim()}</text>`).join("") + "</svg>";
 }
 
 export function mount(root: HTMLElement) {

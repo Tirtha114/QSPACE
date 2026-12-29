@@ -1,5 +1,5 @@
 // Phonons and heat capacity: acoustic and optical branches of a diatomic chain, then Debye versus Einstein.
-import { C, Plot, type Ctl, controls, el, linspace, note, slider, stats, tabs } from "../kit";
+import { C, Plot, type Ctl, bench, controls, el, linspace, note, seg, slider, stats, tabs } from "../kit";
 import { trapz } from "../qm";
 
 /** Debye heat capacity C/3Nk_B·3 (i.e. in units of Nk_B), integrated on 600 points like the original. */
@@ -9,10 +9,13 @@ const einsteinC = (T: number, th: number) => { const x = th / T; return (x * x *
 export function mount(root: HTMLElement) {
   const [t1, t2, t3] = tabs(root, ["Dispersion", "Heat capacity", "Low temperature"], () => drawC());
   {
-    const s = { ratio: 2, K: 1 };
+    const s = { ratio: 2, K: 1, q: 0.3, opt: 0 };
+    const rig = bench(t1, () => import("../scenes/lattice"), { kind: "phonon" as const, ratio: s.ratio, ka: 1, w: 1, u: [1, 1] as [number, number] }, { title: "A crystal shaking in one wave", line: "Acoustic: neighbours move together, like sound. Optical: they move against each other." });
     const row = controls(t1);
     slider(row, "Mass ratio M₂/M₁", 1, 6, 0.1, s.ratio, (v) => { s.ratio = v; draw(); }, (v) => v.toFixed(1));
     slider(row, "Spring constant K (relative)", 0.5, 2, 0.1, s.K, (v) => { s.K = v; draw(); }, (v) => v.toFixed(1));
+    slider(row, "Wave shown, ka/π", 0, 1, 0.01, s.q, (v) => { s.q = v; draw(); }, (v) => v.toFixed(2));
+    seg(row, "Branch shown", [[0, "acoustic"], [1, "optical"]], s.opt, (v) => { s.opt = v; draw(); });
     const pl = new Plot(t1, { w: 760, h: 400, x: [-1, 1], y: [0, 1], title: "Diatomic chain: ω(k) in the first Brillouin zone", xLabel: "ka/π", yLabel: "ω (√(K/M₁) units)" });
     const st = el("div", "", t1);
     note(t1, "At long wavelengths the two atoms move together (sound) on the acoustic branch, and against each other on the optical branch. Unequal masses open a gap at the zone edge; set the ratio to 1 and the gap closes, the branches joining into the folded dispersion of a simple chain.");
@@ -25,6 +28,9 @@ export function mount(root: HTMLElement) {
       const x = k.map((q) => q / Math.PI);
       pl.line(x, wa, { color: C.cyan, width: 3 }); pl.line(x, wo, { color: C.pink, width: 3 }); pl.line(x, mono, { color: C.muted, width: 1.5, dash: "2 3" });
       pl.legend([{ label: "acoustic", color: C.cyan }, { label: "optical", color: C.pink }, { label: "equal masses (for comparison)", color: C.muted, dash: "2 3" }]);
+      // the chosen wave: its frequency, and how far each kind of atom moves (from (2K − M₁ω²)u₁ = 2K cos(ka/2) u₂ and its partner)
+      const ka = s.q * Math.PI, rt = Math.sqrt(Math.max(sm ** 2 - (4 * Math.sin(ka / 2) ** 2) / (m1 * m2), 0)), w2 = K * (s.opt ? sm + rt : sm - rt), cc = 2 * K * Math.cos(ka / 2), e1 = [cc, 2 * K - m1 * w2], e2 = [2 * K - m2 * w2, cc], ev = Math.hypot(...e1) > Math.hypot(...e2) ? e1 : e2, nm = Math.max(Math.abs(ev[0]), Math.abs(ev[1])) || 1;
+      pl.point(s.q, Math.sqrt(w2), { size: 7, color: C.amber }); rig.set({ ratio: s.ratio, ka, w: Math.sqrt(w2), u: [ev[0] / nm, ev[1] / nm] as [number, number], optical: !!s.opt });
       const lo = Math.sqrt((2 * K) / Math.max(m1, m2)), hi = Math.sqrt((2 * K) / Math.min(m1, m2));
       stats(st, [["Gap at zone edge", `${lo.toFixed(2)} – ${hi.toFixed(2)}`, "√(2K/M_heavy) to √(2K/M_light)"], ["Top of optical branch", Math.sqrt(2 * K * sm).toFixed(2), "at k = 0: √(2K(1/M₁+1/M₂))"], ["Sound speed", `${Math.sqrt(K / (2 * (m1 + m2))).toFixed(3)} a`, "slope of acoustic branch at k → 0"]]);
     }

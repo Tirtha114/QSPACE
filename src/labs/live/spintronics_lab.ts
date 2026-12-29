@@ -1,5 +1,5 @@
 // Spintronics: magnetoresistance of a spin valve, and switching a magnet with a spin-polarised current.
-import { C, Plot, View3D, type V3, button, cols, controls, el, linspace, note, seg, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, View3D, type V3, bench, button, cols, controls, el, linspace, note, seg, slider, stats, tabs, verdict } from "../kit";
 import { SI, sci, simpson } from "../solid";
 
 /** Two-current model of a spin valve with channel resistances r (good) and R (bad) per layer. */
@@ -24,7 +24,9 @@ export const flipTime = (i: number, al: number, th0: number) => ((1 + al * al) /
 export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Reading: magnetoresistance", "Writing: spin torque"], (i) => { if (i === 1) drawW(); });
   {
-    const s = { mode: "gmr", a: 5, P1: 0.5, P2: 0.5, H: -20 }, row = controls(p1);
+    const s = { mode: "gmr", a: 5, P1: 0.5, P2: 0.5, H: -20 };
+    const rig = bench(p1, () => import("../scenes/spin_valve"), { f: -1, q: 1, ratio: 0, mode: s.mode, H: s.H }, { title: "A spin valve", line: "Blue and pink electrons have opposite spin. A magnet pointing the wrong way holds one colour up." });
+    const row = controls(p1);
     seg(row, "Spacer between the magnets", [["gmr", "metal (GMR)"], ["tmr", "insulator (TMR)"]], s.mode, (v) => { s.mode = v; vis(); draw(); });
     const ca = slider(row, "Resistance of the wrong spin R/r", 1, 20, 0.5, s.a, (v) => { s.a = v; draw(); }, (v) => v.toFixed(1)), c1 = slider(row, "Polarisation of magnet 1", 0, 0.95, 0.01, s.P1, (v) => { s.P1 = v; draw(); }, (v) => v.toFixed(2)), c2 = slider(row, "Polarisation of magnet 2", 0, 0.95, 0.01, s.P2, (v) => { s.P2 = v; draw(); }, (v) => v.toFixed(2));
     slider(row, "Applied field (mT)", -60, 60, 1, s.H, (v) => { s.H = v; draw(); });
@@ -34,7 +36,7 @@ export function mount(root: HTMLElement) {
     function draw() {
       const g = gmr(1, s.a), rat = s.mode === "gmr" ? g.ratio : julliere(s.P1, s.P2), Hc = 5, Hx = 45, free = (H: number, up: boolean) => (H > (up ? Hc : -Hc) ? 1 : -1), pin = (H: number) => (H < -Hx ? -1 : 1), H = linspace(-60, 60, 1201), y = (up: boolean) => H.map((h) => (free(h, up) === pin(h) ? 1 : 1 + rat));
       rp.setRange([-60, 60], [1 - 0.08 * (rat + 0.05), 1 + rat * 1.3 + 0.05]); rp.clear(); rp.line(H, y(true), { color: C.cyan, width: 2.6 }); rp.line(H, y(false), { color: C.pink, width: 2, dash: "6 4" }); rp.legend([{ label: "field rising", color: C.cyan }, { label: "field falling", color: C.pink, dash: "6 4" }]);
-      const f = free(s.H, true), q = pin(s.H), hi = f !== q; rp.point(s.H, hi ? 1 + rat : 1, { color: C.violet, size: 7 });
+      const f = free(s.H, true), q = pin(s.H), hi = f !== q; rig.set({ f, q, ratio: rat, mode: s.mode, H: s.H }); rp.point(s.H, hi ? 1 + rat : 1, { color: C.violet, size: 7 });
       dp.clear(); const box = (y0: number, y1: number, c: string) => dp.poly([-0.8, 0.8, 0.8, -0.8], [y0, y0, y1, y1], { fill: c, color: C.ink2 }); box(0.4, 1.2, "rgba(31,111,168,.16)"); box(1.2, 1.5, s.mode === "gmr" ? "rgba(217,142,43,.3)" : "#ece7dc"); box(1.5, 2.3, "rgba(209,73,91,.16)");
       dp.arrow(-0.5 * q, 0.8, 0.5 * q, 0.8, { color: C.cyan, width: 5 }); dp.arrow(-0.5 * f, 1.9, 0.5 * f, 1.9, { color: C.pink, width: 5 }); dp.text(0, 0.2, "pinned magnet", { size: 13 }); dp.text(0, 1.35, s.mode === "gmr" ? "copper" : "oxide, about 1 nm", { size: 12 }); dp.text(0, 2.5, "free magnet", { size: 13 });
       stats(st, [["Change in resistance", `${(100 * rat).toFixed(1)} %`, s.mode === "gmr" ? "(R − r)²/4rR" : "2P₁P₂/(1 − P₁P₂)"], ["Magnets now", hi ? "opposite" : "parallel", hi ? "high resistance" : "low resistance"], ["Bit read", hi ? "1" : "0", "by the convention used here"]]);

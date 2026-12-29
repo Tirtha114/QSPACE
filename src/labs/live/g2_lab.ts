@@ -1,5 +1,5 @@
 // g − 2, order by order: add QED's loop corrections to the electron's magnet until theory meets experiment to 10⁻¹².
-import { C, Plot, cols, controls, el, note, select, slider, stats, tabs, toggle } from "../kit";
+import { C, Plot, bench, cols, controls, el, note, select, slider, stats, tabs, toggle } from "../kit";
 import { arrowLine, wavy } from "../qft";
 
 const COEF = [0.5, -0.328478965579193, 1.181241456587, -1.9122457649, 6.737], NDIAG = [1, 7, 72, 891, 12672];
@@ -18,6 +18,7 @@ function vertexSvg() {
 
 export function mount(root: HTMLElement) {
   const [p] = tabs(root, [""]);
+  const rig = bench(p, () => import("../scenes/penning"), { a: 0.00116, txt: "", loops: 5 }, { title: "One electron in a trap", line: "It circles in a magnetic field, and its spin turns slightly faster than it does: that is g − 2." });
   el("div", "", p).innerHTML = vertexSvg();
   el("p", "labnote", p, "Left: an electron (black) meets a magnetic photon (pink). Right: the electron also emits and re-absorbs a virtual photon (blue) around the vertex, making its magnet slightly stronger.");
   const names = Object.keys(ALPHAS), s = { n: 5, alab: names[1], other: true };
@@ -34,7 +35,7 @@ export function mount(root: HTMLElement) {
   note(p, "Each extra loop multiplies the contribution by roughly α/π ≈ 1/430. Five loops (12 672 diagrams, decades of work by Kinoshita and collaborators) bring theory and the 2023 Northwestern measurement together to about one part in a trillion; a second independent five-loop calculation differs slightly, by less than the measurement error. The two best measurements of α itself (caesium and rubidium atom recoil) disagree with each other by several standard deviations: switch between them and watch the comparison shift. g − 2 is now a test of α as much as of QED.");
   function draw() {
     const x = 1 / (Math.PI * ALPHAS[s.alab]), terms = COEF.map((c, n) => c * x ** (n + 1));
-    const th = terms.slice(0, s.n).reduce((a, b) => a + b, 0) + (s.other ? A_OTHER : 0), diff = th - A_EXP;
+    const th = terms.slice(0, s.n).reduce((a, b) => a + b, 0) + (s.other ? A_OTHER : 0), diff = th - A_EXP; rig.set({ a: th, txt: th.toFixed(9), loops: s.n });
     bp.clear();
     bp.hline(A_ERR, { color: C.red, label: "measurement error", anchor: "end" });
     const ys = [...terms.map(Math.abs), A_OTHER], colsB = [...terms.map((t) => (t > 0 ? C.cyan : C.pink)), C.amber];

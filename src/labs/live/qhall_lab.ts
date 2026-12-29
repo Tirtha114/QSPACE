@@ -1,5 +1,5 @@
 // Quantum Hall: broaden Landau levels with disorder and watch Hall plateaus and Shubnikov–de Haas peaks form.
-import { C, Plot, controls, el, linspace, note, slider, stats, tabs } from "../kit";
+import { C, Plot, bench, controls, el, linspace, note, slider, stats, tabs } from "../kit";
 import { erf } from "../qm";
 
 const KB = 8.617333e-5, HW = 1.728, DEG = 4.836, RK = 25.8128; // ħω_c (meV/T, GaAs), LL degeneracy (10¹⁰ cm⁻²/T), h/e² (kΩ)
@@ -39,6 +39,7 @@ export function qhall(dens: number, gam: number, T: number) {
 export function mount(root: HTMLElement) {
   const [p] = tabs(root, [""]);
   const s = { dens: 3, gam: 0.25, T: 0.3 };
+  const rig = bench(p, () => import("../scenes/hall_bar"), { B: [] as number[], rxy: [] as number[], rxx: [] as number[], nu: [] as number[] }, { title: "Hall bar in a magnet", line: "The field sweeps up and down. On a plateau, current runs along the edges without resistance." });
   const row = controls(p);
   slider(row, "Electron density (10¹¹ cm⁻²)", 1, 8, 0.1, s.dens, (v) => { s.dens = v; draw(); }, (v) => v.toFixed(1), true);
   slider(row, "Disorder broadening Γ (meV)", 0.05, 1, 0.05, s.gam, (v) => { s.gam = v; draw(); }, (v) => v.toFixed(2), true);
@@ -48,7 +49,7 @@ export function mount(root: HTMLElement) {
   const st = el("div", "", p);
   note(p, "Each Landau level is broadened by disorder; only states near its centre (a narrow 'extended' band) carry current. While the Fermi level crosses the localised tails, the Hall resistance stays pinned at h/νe² and R_xx vanishes. Heat it up or add disorder and the plateaus shrink back toward the classical straight line. This is a phenomenological model with spin-degenerate levels; real samples also show odd and fractional plateaus.");
   function draw() {
-    const r = qhall(s.dens, s.gam, s.T), kT = KB * 1e3 * s.T;
+    const r = qhall(s.dens, s.gam, s.T); rig.set({ B: r.B, rxy: r.rxy, rxx: r.rxx, nu: r.nu }); const kT = KB * 1e3 * s.T;
     hp.clear();
     for (const nu of [2, 4, 6, 8, 10]) hp.hline(RK / nu, { color: C.amber, width: 1, dash: "2 3", label: `ν = ${nu}`, anchor: "end" });
     hp.line(r.B, r.nu.map((v) => RK / v), { color: C.muted, width: 1.5, dash: "2 3" });

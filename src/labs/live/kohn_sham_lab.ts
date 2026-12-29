@@ -1,5 +1,5 @@
 // Density-functional theory on a real atom: the Kohn–Sham equations solved self-consistently, live.
-import { C, Plot, cols, controls, el, note, select, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, cols, controls, el, note, select, slider, stats, tabs, verdict } from "../kit";
 import { type Atom, HA, SYMBOL, type XC, solveAtom } from "../chem";
 
 /** Exact non-relativistic total energies (hartree) from the literature. */
@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Solve an atom", "All atoms, H to Ar"], (i) => { if (i === 1) drawAll(); });
   const s = { Z: 10, k: "Exchange and correlation (LDA)", it: 0 }, col: Record<string, string> = { "1s": C.cyan, "2s": C.green, "2p": C.pink, "3s": C.amber, "3p": C.violet }; let A: Atom;
   const memo: Record<string, Atom> = {}, atom = (Z: number, k: XC) => (memo[`${Z}${k}`] ??= solveAtom(Z, k));
+  const rig = bench(p1, () => import("../scenes/molecule"), { kind: "atom" as const, shells: [] as { r: number[]; cdf: number[]; occ: number; color: number; name: string }[], sym: "" }, { title: "The atom, shell by shell", line: "Specks drawn from the computed density, cut open in front. Distances are squeezed." });
   const row = controls(p1);
   slider(row, "Atomic number Z", 1, 18, 1, s.Z, (v) => { s.Z = v; solve(); }, (v) => `${v} (${SYMBOL[v]})`); select(row, "Electron–electron interaction", Object.keys(MODE), s.k, (v) => { s.k = v; solve(); });
   const itc = slider(row, "Show the density after round", 1, 10, 1, 10, (v) => { s.it = v; draw(); });
@@ -19,7 +20,11 @@ export function mount(root: HTMLElement) {
   const [L, R] = cols(p1, [1, 1]), vp = new Plot(L, { w: 420, h: 300, x: [0, 4], y: [-6, 0.5], title: "What one electron feels", xLabel: "r (Bohr radii)", yLabel: "r × potential" }), ep = new Plot(R, { w: 420, h: 300, x: [1, 20], y: [1e-8, 10], yLog: true, title: "Error in the energy, round by round", xLabel: "round", yLabel: "|E − final| (hartree)" }), st = el("div", "", p1), vd = el("div", "", p1);
   note(p1, "Kohn and Sham replaced the hopeless many-electron problem by single electrons moving in a shared potential. That potential depends on the density, and the density on the potential, so the computer guesses, solves, and repeats until nothing changes. The only guess in the physics is the exchange–correlation term, taken here from the uniform electron gas (LDA). This lab solves the equations from scratch each time and agrees with the published NIST reference energies to six decimals.");
   function solve() { A = atom(s.Z, MODE[s.k]); const inp = itc.el.querySelector("input")!; inp.max = String(A.dens.length); s.it = A.dens.length; itc.set(s.it); draw(); }
+  const glow: Record<string, number> = { "1s": 0x58b9ff, "2s": 0x3fd29a, "2p": 0xff6b7f, "3s": 0xffb43a, "3p": 0xa98bff };
+  /** What the 3D atom needs: for each level, the chance of being inside each radius. */
+  function shells() { const r = A.g.r, st = Math.max(1, Math.floor(r.length / 500)); return A.orb.map((o) => { const R: number[] = [], c: number[] = []; let q = 0; for (let i = 1; i < r.length; i++) { q += 0.5 * (o.u[i] ** 2 + o.u[i - 1] ** 2) * (r[i] - r[i - 1]); if (i % st === 0 || i === r.length - 1) { R.push(r[i]); c.push(q); } } return { r: R, cdf: c.map((v) => v / q), occ: o.occ, color: glow[o.name], name: o.name }; }); }
   function draw() {
+    if (s.it >= A.dens.length) rig.set({ shells: shells(), sym: SYMBOL[s.Z] });
     const r = Array.from(A.g.r), d = A.dens[Math.min(s.it, A.dens.length) - 1], top = Math.max(...d) * 1.12, last = s.it >= A.dens.length;
     dp.o.title = `${SYMBOL[s.Z]}: electrons at each distance${last ? "" : ` (round ${s.it}, not yet settled)`}`; dp.setRange([0.004, 12], [0, top]); dp.clear(); dp.line(r, Array.from(d), { color: C.text, width: 2.6 }); if (last) for (const o of A.orb) dp.line(r, Array.from(o.u, (u) => o.occ * u * u), { color: col[o.name], width: 2 });
     dp.legend([{ label: "all electrons", color: C.text }, ...(last ? A.orb.map((o) => ({ label: `${o.name} (${o.occ})`, color: col[o.name] })) : [])], "tl");

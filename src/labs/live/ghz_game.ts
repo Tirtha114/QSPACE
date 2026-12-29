@@ -1,11 +1,12 @@
 // The GHZ game: three players without communication. Quantum players never lose; classical ones lose a quarter of the time.
-import { C, Plot, button, cols, controls, el, linspace, note, slider, stats, tabs, tex, verdict } from "../kit";
+import { C, Plot, bench, button, cols, controls, el, linspace, note, slider, stats, tabs, tex, verdict } from "../kit";
 
 const INPUTS: [number, number, number][] = [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]];
 
 export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Play rounds", "Mermin's inequality"]);
   {
+    bench(p1, () => import("../scenes/stations"), { rounds: 0 }, { title: "Three stations, one GHZ state", line: "Each player's knob is set to X or Y. Green lamp: answer 0. Orange lamp: answer 1." });
     el("div", "", p1).innerHTML = `<svg viewBox="0 0 760 120" class="chart"><g font-family="Instrument Sans Variable, sans-serif">
       ${[0, 1, 2].map((i) => `<g transform="translate(${130 + i * 250},0)"><rect x="-70" y="22" width="140" height="62" rx="12" fill="#fff" stroke="#1b1f24"/><text y="48" text-anchor="middle" font-size="14" font-weight="600">Player ${i + 1}</text><text y="70" text-anchor="middle" font-size="12" fill="#4a5059">input ${"rst"[i]} → output ${"abc"[i]}</text></g>`).join("")}
       <text x="380" y="108" text-anchor="middle" font-size="12" fill="#4a5059">inputs r s t with r⊕s⊕t = 0 · win when a⊕b⊕c = r ∨ s ∨ t · no talking during the round</text></g></svg>`;

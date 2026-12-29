@@ -1,5 +1,5 @@
 // Unruh and Hawking temperatures: accelerate through empty space and it glows; a black hole's horizon does the same.
-import { C, Plot, cols, controls, el, linspace, note, slider, stats, tabs } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, note, slider, stats, tabs } from "../kit";
 import { gfmt } from "../qft";
 
 const HBAR = 1.054571817e-34, CL = 2.99792458e8, KB = 1.380649e-23, GN = 6.6743e-11, MSUN = 1.98892e30;
@@ -33,6 +33,7 @@ export function mount(root: HTMLElement) {
     draw();
   }
   let lm = Math.log10(MSUN);
+  const rig = bench(p2, () => import("../scenes/black_hole"), { T: 0, rs: 1, M: MSUN }, { title: "A black hole, with light bent as Einstein says", line: "The arch is the far side of the disc. A light enough hole gets a blue rim: it glows by itself." });
   slider(controls(p2), "Black-hole mass (log₁₀ of kg)", 10, 40, 0.1, lm, (v) => { lm = v; drawH(); }, (v) => v.toFixed(1));
   const [L2, R2] = cols(p2, [1.2, 1]);
   const hp = new Plot(L2, { w: 460, h: 420, x: [1e10, 1e40], y: [1e-17, 1e14], xLog: true, yLog: true, title: "Hawking temperature T = ħc³ / 8πGMk_B", xLabel: "mass (kg)", yLabel: "temperature (K)" });
@@ -41,6 +42,7 @@ export function mount(root: HTMLElement) {
   const mm = Array.from({ length: 300 }, (_, i) => 10 ** (10 + (30 * i) / 299));
   function drawH() {
     const M = 10 ** lm, T = hawkingT(M), rs = (2 * GN * M) / CL ** 2, tau = (5120 * Math.PI * GN ** 2 * M ** 3) / (HBAR * CL ** 4), yr = 3.156e7, Mcmb = (HBAR * CL ** 3) / (8 * Math.PI * GN * 2.7255 * KB);
+    rig.set({ T, rs, M }); rig.foot(`horizon radius <b>${gfmt(rs, 3)} m</b>`);
     hp.clear();
     hp.hline(2.7255, { color: C.amber, label: "cosmic microwave background 2.73 K" });
     hp.line(mm, mm.map(hawkingT), { color: C.violet, width: 3 });

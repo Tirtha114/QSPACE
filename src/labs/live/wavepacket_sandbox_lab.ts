@@ -1,6 +1,6 @@
 // Wave-packet sandbox: fire a Gaussian packet at a potential and watch the Schrödinger equation split, trap or bend it.
 // Split-step Fourier method on 1024 points, absorbing edges, and a transfer-matrix cross-check.
-import { C, Plot, cols, controls, el, fft, linspace, note, player, select, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, cols, controls, el, fft, linspace, note, player, select, slider, stats, tabs, verdict } from "../kit";
 import { inkColor, phaseColor, transmission, trapz } from "../qm";
 
 const POTS = ["Barrier", "Double barrier", "Step", "Free space", "Harmonic trap", "Uniform force"];
@@ -54,6 +54,7 @@ function run(pot: string, V0: number, w: number, k0: number, sig: number, x0: nu
 export function mount(root: HTMLElement) {
   const [p] = tabs(root, [""]);
   const s = { pot: "Barrier", V0: 1.2, w: 1, k0: 1.5, sig: 4 };
+  const rig = bench(p, () => import("../scenes/wave3d"), { x: [] as number[], frames: [] as ArrayLike<number>[], V: [] as number[], amp: 1, fps: 14, loop: false, id: "" }, { title: "The wave itself, in 3D", line: "ψ is a complex number, so at each place it is an arrow. Colour is its phase. Amber: the barrier." });
   const row = controls(p);
   const dyn = controls(p);
   select(row, "Potential", POTS, s.pot, (v) => {
@@ -102,6 +103,7 @@ export function mount(root: HTMLElement) {
     const vin = res.V.filter((_, k) => Math.abs(res.x[k]) <= 66), vmin = s.pot === "Uniform force" ? Math.min(...vin) : 0;
     vtop = Math.max(Math.max(...vin.map((v) => v - vmin)), Emean - vmin, 1e-3) * 1.25;
     play.reset(res.frames.length);
+    { const on: number[] = []; res.x.forEach((v, k) => { if (Math.abs(v) <= 66) on.push(k); }); rig.set({ x: on.map((k) => res.x[k] / 66), frames: res.frames.map((f) => { const o = new Float32Array(2 * on.length); on.forEach((k, i) => { o[2 * i] = f[2 * k]; o[2 * i + 1] = f[2 * k + 1]; }); return o; }), V: on.map((k) => (res.V[k] - vmin) / vtop), amp: Math.sqrt(ymax / 1.18), id: JSON.stringify(s) }); }
     // carpet
     const N = res.x.length, xsub: number[] = [], idx: number[] = [];
     for (let k = 0; k < N; k += 2) if (Math.abs(res.x[k]) <= 66) { xsub.push(res.x[k]); idx.push(k); }

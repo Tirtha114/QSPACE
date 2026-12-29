@@ -1,5 +1,5 @@
 // Neutrino oscillations: three flavours, three masses — watch a muon neutrino turn into an electron neutrino on the way.
-import { C, Plot, cols, controls, el, note, select, stats, tabs, toggle } from "../kit";
+import { C, Plot, bench, cols, controls, el, note, select, stats, tabs, toggle } from "../kit";
 
 const NU = { t12: 33.4, t13: 8.6, t23: 42.2, dcp: 232, dm21: 7.41e-5, dm31: 2.507e-3 }; // approximate global-fit values
 const EXPERIMENTS: Record<string, [number, number, string]> = { "T2K (Japan)": [295, 0.6, "μ"], "NOvA (USA)": [810, 2, "μ"], "DUNE (USA, planned)": [1300, 2.5, "μ"], "KamLAND (reactors)": [180, 0.004, "e"], "Daya Bay (reactors)": [1.65, 0.004, "e"], "Atmospheric, straight up through Earth": [12700, 5, "μ"] };
@@ -26,6 +26,7 @@ function oscProb(alpha: string, LE: number, anti: boolean, inverted: boolean): n
 export function mount(root: HTMLElement) {
   const [p] = tabs(root, [""]);
   const s = { exp: "T2K (Japan)", anti: false, inv: false };
+  const rig = bench(p, () => import("../scenes/neutrino_tank"), { P: [0, 1, 0], low: false, anti: false, exp: "" }, { title: "Inside a neutrino detector", line: "Every ring is a simulated neutrino. Sharp: a muon. Fuzzy: an electron. Colour: arrival time." });
   const row = controls(p);
   let antiCtl: { set: (v: boolean) => void } | null = null;
   select(row, "Experiment", Object.keys(EXPERIMENTS), s.exp, (v) => { s.exp = v; s.anti = EXPERIMENTS[v][2] === "e"; antiCtl?.set(s.anti); draw(); });
@@ -38,7 +39,7 @@ export function mount(root: HTMLElement) {
   note(p, "A neutrino is made in a definite flavour but travels as a mixture of three mass states, whose phases drift apart at rates set by the tiny mass differences (Δm²₂₁ ≈ 7.4 × 10⁻⁵ eV², |Δm²₃₁| ≈ 2.5 × 10⁻³ eV²). The flavour mix therefore oscillates with L/E. Reactor experiments at 1–2 km see the fast (atmospheric) wiggle; KamLAND at 180 km sees the slow (solar) one. Switching to antineutrinos flips the CP phase: any difference is CP violation. Matter effects in the Earth are left out here.");
   const LE = Array.from({ length: 1500 }, (_, i) => 10 ** (-0.5 + (5.5 * i) / 1499)), COL = [C.cyan, C.violet, C.pink], NAMES = ["e", "μ", "τ"];
   function draw() {
-    const [Lk, E, fl] = EXPERIMENTS[s.exp], nu = s.anti ? "ν̄" : "ν", P = LE.map((x) => oscProb(fl, x, s.anti, s.inv)), here = oscProb(fl, Lk / E, s.anti, s.inv);
+    const [Lk, E, fl] = EXPERIMENTS[s.exp], nu = s.anti ? "ν̄" : "ν", P = LE.map((x) => oscProb(fl, x, s.anti, s.inv)), here = oscProb(fl, Lk / E, s.anti, s.inv); rig.set({ P: here, low: E < 0.1, anti: s.anti, exp: s.exp });
     sp.o.title = `Flavour mix of a beam that starts as ${nu}_${fl}`;
     sp.clear();
     const cum = LE.map(() => 0);

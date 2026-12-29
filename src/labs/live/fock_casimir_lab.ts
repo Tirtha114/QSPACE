@@ -1,5 +1,5 @@
 // Fock space and Casimir: fill field modes with quanta one a† at a time, then watch zero-point energy pull two plates together.
-import { C, Plot, button, cols, controls, el, linspace, note, seg, slider, stats, tabs, toggle } from "../kit";
+import { C, Plot, bench, button, cols, controls, el, linspace, note, seg, slider, stats, tabs, toggle } from "../kit";
 import { gfmt } from "../qft";
 
 function fockSvg(occ: number[], fermions: boolean) {
@@ -45,6 +45,7 @@ export function mount(root: HTMLElement) {
     draw();
   }
   const c = { d: 100, lam: 20 };
+  const rig = bench(p2, () => import("../scenes/casimir"), { d: c.d, P: 0 }, { title: "Two gold plates in empty space", line: "Between them only waves that fit are allowed. The missing ones pull the plates together." });
   const row = controls(p2);
   slider(row, "Plate separation d (nm)", 10, 1000, 10, c.d, (v) => { c.d = v; drawC(); });
   seg(row, "Cutoff Λ (for the 1D demonstration)", [5, 10, 20, 50, 100], c.lam, (v) => { c.lam = v; drawC(); });
@@ -61,7 +62,7 @@ export function mount(root: HTMLElement) {
     for (const [L_, col] of CUT) ep.line(dd, dd.map((d) => { const s = Math.PI / (d * L_); return (Math.PI / (2 * d)) * Math.exp(-s) / (1 - Math.exp(-s)) ** 2 - (L_ * L_ * d) / (2 * Math.PI); }), { color: col, width: L_ === c.lam ? 3 : 1.4 });
     ep.line(dd, dd.map((d) => -Math.PI / (24 * d)), { color: C.amber, width: 3, dash: "6 4" });
     ep.legend([...CUT.map(([L_, col]) => ({ label: `Λ = ${L_}`, color: col })), { label: "−π/24d", color: C.amber, dash: "6 4" }]);
-    const P = pressure(c.d);
+    const P = pressure(c.d); rig.set({ d: c.d, P });
     pp.clear();
     pp.hline(101325, { color: C.muted, dash: "2 3", label: "1 atmosphere", anchor: "end" });
     pp.line(dn, dn.map(pressure), { color: C.violet, width: 3 });

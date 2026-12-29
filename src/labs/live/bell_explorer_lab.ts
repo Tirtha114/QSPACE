@@ -1,5 +1,5 @@
 // Bell correlations explorer: a partly entangled, noisy state and four measurement axes; CHSH, the Horodecki bound and Hardy's paradox.
-import { C, Plot, button, cols, controls, el, linspace, note, plane, sfmt, slider, stats, tabs } from "../kit";
+import { C, Plot, bench, button, cols, controls, el, linspace, note, plane, sfmt, slider, stats, tabs } from "../kit";
 
 const corr = (a: number, b: number, s: number, p: number) => p * (Math.cos(a) * Math.cos(b) + s * Math.sin(a) * Math.sin(b));
 const hardy = (th: number) => { const c = Math.cos(th), s = Math.sin(th); return ((c * s * (c - s)) / (1 - c * s)) ** 2; };
@@ -7,6 +7,7 @@ const hardy = (th: number) => { const c = Math.cos(th), s = Math.sin(th); return
 export function mount(root: HTMLElement) {
   const st = { th: 45, p: 1, a0: 0, a1: 90, b0: 45, b1: -45 };
   const top = el("div", "lab-panel on", root);
+  const rig = bench(top, () => import("../scenes/bell"), { a: [0, 45], b: [22.5, -22.5], E: [[0, 0], [0, 0]], eta: 1 }, { title: "Bell test", line: "Photon pairs, two polarisers, four counters. S is counted from simulated pairs." });
   const row = controls(top);
   slider(row, "State cos θ|00⟩ + sin θ|11⟩: θ", 0, 45, 0.5, st.th, (v) => { st.th = v; draw(); }, (v) => `${v}°`);
   slider(row, "Visibility p (mixing with white noise)", 0, 1, 0.01, st.p, (v) => { st.p = v; draw(); }, (v) => v.toFixed(2));
@@ -42,12 +43,13 @@ export function mount(root: HTMLElement) {
       const stops = [[68, 1, 84], [59, 82, 139], [33, 145, 140], [94, 201, 98], [253, 231, 37]], f = v * 4, i = Math.min(3, Math.floor(f)), u = f - i;
       return stops[i].map((c, k) => c + (stops[i + 1][k] - c) * u) as [number, number, number];
     }, 1);
-    map.line(ths, ths.map((t) => 1 / Math.sqrt(1 + Math.sin((2 * t * Math.PI) / 180) ** 2)), { color: "#fff", width: 3 });
+    map.line(ths, ths.map((t) => 1 / Math.sqrt(1 + Math.sin((2 * t * Math.PI) / 180) ** 2)), { color: C.text, width: 3 });
   }
   const mapDot = { el: null as SVGElement | null };
   function draw() {
     const th = (st.th * Math.PI) / 180, s = Math.sin(2 * th), A = [st.a0, st.a1].map((d) => (d * Math.PI) / 180), B = [st.b0, st.b1].map((d) => (d * Math.PI) / 180);
     const E = [0, 1].map((x) => [0, 1].map((y) => corr(A[x], B[y], s, st.p)));
+    rig.set({ a: [st.a0 / 2, st.a1 / 2], b: [st.b0 / 2, st.b1 / 2], E });          // a polariser turns by half the angle on the Bloch sphere
     const S = E[0][0] + E[0][1] + E[1][0] - E[1][1], Smax = 2 * st.p * Math.sqrt(1 + s * s);
     for (const [pl, angs, cs, labs] of [[pa, [st.a0, st.a1], [C.violet, "#b48ad8"], ["a₀", "a₁"]], [pb, [st.b0, st.b1], [C.cyan, "#6fa9d4"], ["b₀", "b₁"]]] as [ReturnType<typeof plane>, number[], string[], string[]][]) {
       pl.clear();
@@ -59,7 +61,7 @@ export function mount(root: HTMLElement) {
     bars.bars([0, 1, 2, 3, 4], [E[0][0], E[0][1], E[1][0], -E[1][1], S], { colors: [C.cyan, C.cyan, C.cyan, C.cyan, Math.abs(S) > 2 ? C.pink : C.muted] });
     bars.hline(2, { color: C.amber, label: "local bound 2" }); bars.hline(-2, { color: C.amber }); bars.hline(2 * Math.SQRT2, { color: C.violet, dash: "2 3", label: "Tsirelson 2√2", anchor: "end" });
     mapDot.el?.remove();
-    mapDot.el = map.point(st.th, Math.max(0.5, st.p), { size: 8, color: C.pink, stroke: "#fff" }) as SVGElement;
+    mapDot.el = map.point(st.th, Math.max(0.5, st.p), { size: 8, color: C.pink, stroke: C.text }) as SVGElement;
     hp.clear();
     const ths = linspace(0.01, 44.99, 400);
     hp.line(ths, ths.map((t) => hardy((t * Math.PI) / 180)), { color: C.cyan, width: 3, fill: "rgba(31,111,168,.08)" });

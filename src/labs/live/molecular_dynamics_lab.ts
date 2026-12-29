@@ -1,5 +1,5 @@
 // Forces and motion: molecular dynamics of a small flat crystal, the time step, and Hellmann–Feynman forces.
-import { C, Plot, button, cols, controls, el, gauss, linspace, note, rng, seg, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, button, cols, controls, el, gauss, linspace, note, rng, seg, slider, stats, tabs, verdict } from "../kit";
 import { lanczos, sincT } from "../chem";
 
 /** Lennard-Jones atoms in a periodic flat box (units ε, σ, m), cut and shifted at 2.5σ, moved by velocity Verlet. */
@@ -39,7 +39,9 @@ export function shared(R: number, basis: "grid" | "atoms", al = 0.35): { E: numb
 export function mount(root: HTMLElement) {
   const [p1, p2, p3] = tabs(root, ["Atoms in motion", "Choosing the time step", "Where forces come from"], (i) => { if (i === 2) drawF(); });
   {
-    const s = { T: 0.2, rho: 0.86, hold: true, seed: 1 }; let b: Box2D, E: number[] = [], K: number[] = [], on = false, h = new Float64Array(90), ng = 0, psi = 1; const dr = 0.045, row = controls(p1);
+    const s = { T: 0.2, rho: 0.86, hold: true, seed: 1 }; let b: Box2D, E: number[] = [], K: number[] = [], on = false, h = new Float64Array(90), ng = 0, psi = 1; const dr = 0.045;
+    let tick = 0; const rig = bench(p1, () => import("../scenes/atoms_tray"), { x: [] as ArrayLike<number>, n: 0, Lx: 1, Ly: 1, T: 0, psi: 1, tick: 0 }, { title: "100 atoms on a hot plate", line: "Press Run and turn up the heat. Every atom is where the simulation puts it." });
+    const row = controls(p1);
     slider(row, "Temperature k_BT/ε", 0.02, 1.2, 0.02, s.T, (v) => { s.T = v; h.fill(0); ng = 0; if (!on) { advance(120); show(); } }, (v) => v.toFixed(2), true); slider(row, "Atoms per σ²", 0.3, 0.9, 0.01, s.rho, (v) => { s.rho = v; reset(); }, (v) => v.toFixed(2), true); seg(row, "Heat bath", [[1, "on"], [0, "off"]], 1, (v) => { s.hold = !!v; }); const go = button(row, "▶ Run", () => { on = !on; go.textContent = on ? "❚❚ Pause" : "▶ Run"; if (on) requestAnimationFrame(loop); }, true);
     const [L, R] = cols(p1, [1, 1.1]), ap = new Plot(L, { w: 420, h: 420, x: [0, 12], y: [0, 12], title: "100 atoms, edges joined up", xTicks: false, yTicks: false, grid: false, zero: false, margin: { l: 8, r: 8, t: 34, b: 8 } }), gp = new Plot(R, { w: 440, h: 230, x: [0, 4], y: [0, 5], title: "How often two atoms are a distance r apart", xLabel: "r/σ", yLabel: "g(r)" }), ep = new Plot(R, { w: 440, h: 210, x: [0, 100], y: [-4, 2], title: "Energy per atom", xLabel: "recent steps", yLabel: "ε" }), st = el("div", "", p1), vd = el("div", "", p1);
     note(p1, "Every atom feels its neighbours through the Lennard-Jones force, and Newton's law is stepped forward again and again. That is all molecular dynamics is. In first-principles simulations the only change is that the forces come from the electrons at each step. Cold atoms keep their places and g(r) has sharp separate peaks. Warm it up and the far peaks melt away: a liquid remembers only its nearest neighbours. Switch the heat bath off and the total energy should stay constant.");
@@ -47,6 +49,7 @@ export function mount(root: HTMLElement) {
     function advance(k: number) { for (let i = 0; i < k; i++) { b.step(0.005); if (s.hold && i % 10 === 9) { const T = b.temp(); b.scale(T + 0.3 * (s.T - T)); } if (i % 5 === 4) { E.push((b.kin() + b.pot) / b.n); K.push(b.pot / b.n); if (E.length > 200) { E.shift(); K.shift(); } } } b.gr(h, dr); ng++; psi += Math.min(1, k / 100) * (b.order() - psi); }
     function loop() { if (!on || !root.isConnected) return; if (p1.classList.contains("on")) { advance(12); show(); } requestAnimationFrame(loop); }
     function show() {
+      rig.set({ x: b.x, n: b.n, Lx: b.Lx, Ly: b.Ly, T: b.temp(), psi, tick: ++tick });
       const M = Math.max(b.Lx, b.Ly); ap.setRange([(b.Lx - M) / 2, (b.Lx + M) / 2], [(b.Ly - M) / 2, (b.Ly + M) / 2]); ap.clear(); ap.line([0, b.Lx, b.Lx, 0, 0], [0, 0, b.Ly, b.Ly, 0], { color: C.grey, width: 1 }); const rad = (0.5 * 404) / M; for (let i = 0; i < b.n; i++) ap.point(b.x[2 * i], b.x[2 * i + 1], { size: rad, color: i === 44 ? C.pink : C.cyan, opacity: 0.8 });
       const x = Array.from(h, (_, i) => (i + 0.5) * dr), rho = b.n / (b.Lx * b.Ly), g = Array.from(h, (v, i) => v / (ng * b.n * rho * 2 * Math.PI * x[i] * dr)); gp.setRange([0, 4], [0, Math.max(3, ...g) * 1.08]); gp.clear(); gp.hline(1, { color: C.muted }); gp.line(x, g, { color: C.violet, width: 2.4 });
       const lo = Math.min(...E, ...K), hi = Math.max(...E, ...K); ep.setRange([0, 200], [lo - 0.3, hi + 0.7]); ep.clear(); ep.line(E.map((_, i) => i), E, { color: C.cyan, width: 2.4 }); ep.line(K.map((_, i) => i), K, { color: C.pink, width: 1.8 }); ep.legend([{ label: "total", color: C.cyan }, { label: "potential", color: C.pink }]);

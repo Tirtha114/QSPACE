@@ -1,5 +1,5 @@
 // e⁺e⁻ → μ⁺μ⁻ and Compton: angular shapes, cross-sections, counting quark colours, and Klein–Nishina.
-import { C, Plot, cols, controls, el, linspace, note, seg, slider, stats, tabs, toggle, verdict } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, note, seg, slider, stats, tabs, toggle, verdict } from "../kit";
 import { gfmt, mirrored, polarGrid } from "../qft";
 
 const ALPHA = 1 / 137.035999, GEV2_NB = 0.3893794e6, M_MU = 105.6583755 / 1000;
@@ -15,6 +15,7 @@ export function mount(root: HTMLElement) {
   const th = linspace(0, Math.PI, 181);
   {
     let rs = 3;
+    const rig = bench(p1, () => import("../scenes/collider"), { beta: 1, rs }, { title: "Inside a particle detector", line: "An electron and a positron vanish and a pair of muons flies out. Thin lines: earlier events." });
     slider(controls(p1), "Collision energy √s (GeV)", 0.22, 10, 0.01, rs, (v) => { rs = v; draw(); }, (v) => v.toFixed(2));
     const [L, R] = cols(p1, [1, 1.2]);
     const ap = new Plot(L, { w: 380, h: 380, x: [-2.35, 2.35], y: [-2.35, 2.35], title: "Where the muons go (beam along 0°)", xTicks: false, yTicks: false, grid: false, zero: false, margin: { l: 10, r: 10, t: 34, b: 10 } });
@@ -23,7 +24,7 @@ export function mount(root: HTMLElement) {
     note(p1, "One diagram: the pair annihilates into a virtual photon, which makes a muon pair. Far above threshold the angular pattern is 1 + cos²θ (forward and backward favoured, never zero sideways), because the photon only couples opposite helicities. Near threshold the slow muons come out evenly in all directions.");
     const rr = linspace(2 * M_MU + 1e-4, 10, 600), ss = rr.map((r) => sigmaMuMu(r).sig);
     function draw() {
-      const { b, sig } = sigmaMuMu(rs);
+      const { b, sig } = sigmaMuMu(rs); rig.set({ beta: b, rs });
       ap.clear(); polarGrid(ap, 2.35);
       mirrored(ap, th, th.map((t) => 2 - b * b + b * b * Math.cos(t) ** 2), { color: C.violet, width: 3, fill: "rgba(122,79,176,0.12)" });
       sp.setRange([0.2, 10], [Math.min(...ss.filter((v) => v > 0)) / 2, Math.max(...ss) * 2]); sp.clear();

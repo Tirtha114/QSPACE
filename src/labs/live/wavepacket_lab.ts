@@ -1,5 +1,5 @@
 // Time evolution of a superposition: two stationary states slosh; many of them weave a quantum carpet of revivals.
-import { C, Plot, cols, controls, el, linspace, note, player, seg, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, note, player, seg, slider, stats, tabs, verdict } from "../kit";
 import { inkColor, trapz } from "../qm";
 
 /** |ψ(x, t)|² in the infinite well for a Gaussian packet, over one revival time (t in units of T_rev). */
@@ -31,6 +31,7 @@ export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Two states slosh", "Quantum carpet"]);
   {
     const s = { n1: 1, n2: 2, w: 0.5 };
+    const rig = bench(p1, () => import("../scenes/wave3d"), { x: [] as number[], frames: [] as ArrayLike<number>[], V: [0], amp: 2, fps: 9, loop: true, id: "" }, { title: "Two standing waves added together", line: "Each state turns at its own speed. Where they agree the arrows are long; where they oppose, short." });
     const row = controls(p1);
     seg(row, "First state n₁", [1, 2, 3, 4, 5, 6], s.n1, (v) => { s.n1 = v; setup(); });
     seg(row, "Second state n₂", [1, 2, 3, 4, 5, 6], s.n2, (v) => { s.n2 = v; setup(); });
@@ -62,6 +63,7 @@ export function mount(root: HTMLElement) {
       pl.o.title = `Infinite well: superposition of n = ${s.n1} and n = ${s.n2}. Press ▶`;
       nt.innerHTML = `The density oscillates at the Bohr frequency ω = (E<sub>${s.n2}</sub> − E<sub>${s.n1}</sub>)/ħ. Each component alone is stationary; the motion comes entirely from their interference term.`;
       pla.reset(49);
+      rig.set({ x: x.map((v) => 2 * v - 1), V: x.map(() => 0), amp: 2, id: JSON.stringify(s), frames: linspace(0, 2 * Math.PI * (1 - 1 / 96), 96).map((u) => { const t = (u / (2 * Math.PI)) * T * Math.abs(s.n2 ** 2 - s.n1 ** 2), o = new Float32Array(2 * x.length); x.forEach((v, i) => { const a = Math.SQRT2 * Math.sqrt(s.w) * Math.sin(s.n1 * Math.PI * v), b = Math.SQRT2 * Math.sqrt(1 - s.w) * Math.sin(s.n2 * Math.PI * v), p = s.n1 ** 2 * t, q = s.n2 ** 2 * t; o[2 * i] = a * Math.cos(p) + b * Math.cos(q); o[2 * i + 1] = -a * Math.sin(p) - b * Math.sin(q); }); return o; }) });
     }
     function frame(i: number) {
       if (s.n1 === s.n2) return;

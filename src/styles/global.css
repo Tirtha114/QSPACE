@@ -296,6 +296,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 32px 40px; font-family
 .labtile .tag i { width: 8px; height: 8px; border-radius: 2px; background: var(--h); flex: none; }
 .labtile .tag b { margin-left: auto; font-size: .68rem; letter-spacing: .05em; text-transform: uppercase; color: var(--green); }
 .labtile .tag b.cl { color: var(--muted); font-weight: 500; }
+.labtile .tag b.d3 { color: #cfeaff; background: #0e151a; border-radius: 5px; padding: 1px 7px; }
 .labtile.live { border-color: color-mix(in srgb, var(--green) 40%, var(--line)); }
 
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; font-family: var(--sans); }
@@ -356,7 +357,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 32px 40px; font-family
 .lab-head .ic.ic-glyph { background: color-mix(in srgb, var(--h, var(--cyan)) 10%, var(--paper)); }
 .lab-head .ic.ic-glyph svg { width: 34px; height: 34px; }
 .lab-body .lab-panel { padding-top: 18px; }
-.ctl-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 20px; margin: 0 0 14px; align-items: end; }
+.ctl-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 12px 20px; margin: 0 0 14px; align-items: end; }
 .ctl { display: flex; flex-direction: column; gap: 5px; font-size: .84rem; color: var(--ink-2); min-width: 0; }
 .ctl-l { display: flex; justify-content: space-between; gap: 8px; }
 .ctl-l b { font-family: var(--mono); font-weight: 600; color: var(--ink); font-size: .8rem; }
@@ -412,3 +413,130 @@ table.pm .val-b { color: var(--cyan); font-weight: 700; }
 .player { display: flex; align-items: center; gap: 12px; margin: 6px 0 4px; }
 .player input[type="range"] { flex: 1; width: auto; }
 .player-t { font-family: var(--mono); font-size: .8rem; color: var(--ink-2); min-width: 72px; text-align: right; }
+
+/* =================== the lab as an instrument ===================
+   An enamel case with dark glass screens, digital readouts, faders and push keys. Text stays on the light case. */
+:root {
+  --case: #ece8dd; --case-hi: #f8f5ec; --case-lo: #d3cdbd; --case-edge: #b9b2a0; --groove: #cbc4b3;
+  --glass: #0e151a; --glass-2: #16212a; --glass-ink: #eef3f6; --glass-mut: #8e9aa3; --phos: #bfe9ff;
+}
+.lab { position: relative; border: 1px solid var(--case-edge); border-radius: 18px;
+  background: linear-gradient(180deg, var(--case-hi), var(--case) 140px, #e6e1d4);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(120, 110, 85, .16), 0 2px 0 var(--case-lo), 0 34px 60px -34px rgba(27, 31, 36, .5); }
+.lab-head { padding: 18px 26px 14px; border-bottom: 1px solid var(--groove); box-shadow: 0 1px 0 #fffdf6; }
+.lab-head .ic, .lab-head .ic.ic-glyph { flex: none; background: radial-gradient(120% 120% at 30% 15%, #26343f, var(--glass) 70%); box-shadow: inset 0 0 0 1px #000, 0 1px 0 #fff; }
+/* the icons are drawn for paper: swap light and dark, keep the hues */
+.lab-head .ic.ic-glyph svg { filter: invert(1) hue-rotate(180deg) saturate(1.5) brightness(1.1); }
+.lab-head p { color: #666c74; }
+.lab-head .live { color: #2c5f49; font-weight: 600; }
+.lab-head .live i { background: #35d08c; box-shadow: 0 0 6px 1px rgba(53, 208, 140, .8), inset 0 0 2px #fff; animation: none; }
+.lab-tabs { gap: 6px; padding: 12px 24px 0; border-bottom: 1px solid var(--groove); box-shadow: 0 1px 0 #fffdf6; }
+.lab-tabs button { padding: 9px 15px; margin: 0; border: 1px solid transparent; border-bottom: 0; border-radius: 9px 9px 0 0; color: #5d636b; }
+.lab-tabs button.on { background: var(--glass); color: var(--glass-ink); border-color: #000; box-shadow: inset 0 2px 0 var(--h, var(--cyan)); }
+.lab-panel { padding: 20px 26px 26px; }
+.lab .labnote, .lab .legend, .lab .ctl { color: #444a52; }
+
+/* screens */
+.lplot, .lab .screen { background: radial-gradient(110% 100% at 50% 0%, #17222b 0%, var(--glass) 62%, #0a1014 100%); border-radius: 12px;
+  box-shadow: 0 0 0 1px #000, 0 0 0 5px #2b3136, 0 0 0 6px #14181b, 0 7px 0 0 rgba(255, 255, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .06), inset 0 0 50px rgba(0, 0, 0, .5); }
+.lplot { margin: 10px 6px 14px; width: calc(100% - 12px); cursor: crosshair; }
+.lplot.square { margin-left: auto; margin-right: auto; }
+.v3d { margin: 10px auto 14px; border: 0; border-radius: 14px; overflow: hidden; background: radial-gradient(90% 80% at 50% 36%, #243542 0%, #131c23 52%, #090d10 100%);
+  box-shadow: 0 0 0 1px #000, 0 0 0 5px #2b3136, 0 0 0 6px #14181b, 0 7px 0 0 rgba(255, 255, 255, .55); width: calc(100% - 12px); }
+.v3d canvas { touch-action: pan-y; }
+.v3d canvas:active { cursor: grabbing; }
+.v3d-hint { color: #7f8c96; }
+/* drawings on paper, clipped to the case */
+.lab-body svg.chart:not(.lplot) { background: #fffdf8; border: 1px solid var(--groove); border-radius: 10px; box-shadow: 0 1px 0 #fff, inset 0 0 24px rgba(160, 145, 110, .10); }
+
+/* readouts */
+.stats { gap: 10px; }
+.stat { background: linear-gradient(180deg, #0a0f13, #121b22); border: 0; border-radius: 9px; padding: 10px 13px 9px; box-shadow: inset 0 0 0 1px #000, inset 0 2px 8px rgba(0, 0, 0, .7), 0 1px 0 #fff; }
+.stat b { color: var(--glass-mut); }
+.stat span { font-family: var(--mono); font-weight: 500; font-size: 1.12rem; letter-spacing: -.02em; line-height: 1.35; color: var(--phos); text-shadow: 0 0 12px rgba(110, 195, 255, .45); }
+.stat small { display: block; margin-top: 2px; line-height: 1.4; color: #8793a0; }
+.ctl-l b { background: #10181e; color: var(--phos); border-radius: 5px; padding: 1px 7px; box-shadow: inset 0 0 0 1px #000, 0 1px 0 #fff; font-weight: 500; white-space: nowrap; }
+.ctl-l { align-items: center; }
+
+/* faders */
+.lab input[type="range"] { -webkit-appearance: none; appearance: none; height: 30px; background: none; cursor: pointer; margin: 0; }
+.lab input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(180deg, #07090b, #232b31); box-shadow: 0 1px 0 #fff, inset 0 1px 2px #000; }
+.lab input[type="range"]::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(180deg, #07090b, #232b31); box-shadow: 0 1px 0 #fff, inset 0 1px 2px #000; }
+.lab input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 28px; margin-top: -10px; border: 0; border-radius: 4px;
+  background: linear-gradient(90deg, transparent 9px, #fff 9px, #fff 11px, transparent 11px), linear-gradient(90deg, #30373d, #6b757d 22%, #3a4147 50%, #6b757d 78%, #2a3035);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -1px 0 rgba(0, 0, 0, .5); }
+.lab input[type="range"]::-moz-range-thumb { width: 20px; height: 28px; border: 0; border-radius: 4px;
+  background: linear-gradient(90deg, transparent 9px, #fff 9px, #fff 11px, transparent 11px), linear-gradient(90deg, #30373d, #6b757d 22%, #3a4147 50%, #6b757d 78%, #2a3035);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.lab :is(button, select, input):focus-visible { outline: 2px solid #1f6fa8; outline-offset: 2px; }
+
+/* push keys */
+.lab .seg { background: #cfc8b7; border: 1px solid #b4ac99; box-shadow: inset 0 1px 3px rgba(80, 70, 45, .35), 0 1px 0 #fff; gap: 3px; flex-wrap: wrap; }
+.lab .seg button, .lbtn, .lab .chipset button { background: linear-gradient(180deg, #fffdf7, #ebe6d9); color: #3a4047; border: 0; border-radius: 7px; box-shadow: 0 1px 0 #a59d89, 0 2px 3px rgba(60, 50, 30, .22), inset 0 1px 0 #fff; }
+.lab .seg button.on { background: linear-gradient(180deg, #1b262e, #0f161b); color: var(--glass-ink); box-shadow: inset 0 2px 5px #000, inset 0 -2px 0 var(--h, var(--cyan)); font-weight: 600; }
+.lab .seg button:hover:not(:disabled):not(.on) { background: linear-gradient(180deg, #fff, #f3efe4); }
+.lab .seg button:disabled { box-shadow: none; background: none; }
+.lbtn { padding: 8px 14px; }
+.lbtn:hover { background: linear-gradient(180deg, #fff, #f3efe4); }
+.lbtn:active, .lab .seg button:active { transform: translateY(1px); box-shadow: inset 0 1px 3px rgba(60, 50, 30, .4); }
+.lbtn.primary { background: linear-gradient(180deg, #2c7fbb, #1b5f91); color: #fff; box-shadow: 0 1px 0 #0d3a5b, 0 3px 5px rgba(10, 40, 70, .35), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.lbtn.primary:hover { background: linear-gradient(180deg, #338dcd, #1f6aa1); }
+.lab .chipset button.on { color: #fff; background: var(--c, var(--ink)); box-shadow: inset 0 2px 4px rgba(0, 0, 0, .4); }
+.lab .ctl select { background: #fffdf7; border-color: #b4ac99; box-shadow: inset 0 1px 2px rgba(80, 70, 45, .2), 0 1px 0 #fff; }
+.lab .ctl.tg input { -webkit-appearance: none; appearance: none; width: 36px; height: 20px; border-radius: 10px; margin: 0; flex: none; cursor: pointer; background: linear-gradient(180deg, #8f8a7c, #b3ad9c); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .5), 0 1px 0 #fff; position: relative; transition: background .15s; }
+.lab .ctl.tg input::after { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #c5c9cc 60%, #8e9499); box-shadow: 0 1px 3px rgba(0, 0, 0, .5); transition: left .15s; }
+.lab .ctl.tg input:checked { background: linear-gradient(180deg, #17784f, #2fae78); }
+.lab .ctl.tg input:checked::after { left: 18px; }
+.lab .verdict { background: #fffdf8; }
+.lab .verdict.win { background: #eef7f1; } .lab .verdict.lose { background: #fbeff0; } .lab .verdict.info { background: #edf4f9; }
+.lab .formula, .lab .circuit { background: #fffdf8; }
+.lab table.res { background: #fffdf8; border-radius: 9px; overflow: hidden; box-shadow: 0 0 0 1px var(--groove), 0 1px 0 #fff; border-collapse: separate; border-spacing: 0; margin: 10px 0; }
+.lab table.res tr:last-child td { border-bottom: 0; }
+.player { background: #dcd6c7; border-radius: 10px; padding: 7px 12px; box-shadow: inset 0 1px 3px rgba(80, 70, 45, .3), 0 1px 0 #fff; }
+
+/* the bench: real apparatus in 3D above a lab's controls */
+.bench { position: relative; margin: 2px 0 20px; border-radius: 14px; overflow: hidden; background: radial-gradient(90% 90% at 50% 20%, #22303b, #0c1216 70%, #07090b); aspect-ratio: 21 / 9;
+  box-shadow: 0 0 0 1px #000, 0 0 0 5px #2b3136, 0 0 0 6px #14181b, 0 7px 0 0 rgba(255, 255, 255, .55); font-family: var(--sans); }
+.bench canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.bench canvas:active { cursor: grabbing; }
+.bench::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto 0; height: 84px; background: linear-gradient(180deg, rgba(6, 9, 11, .82), rgba(6, 9, 11, 0)); pointer-events: none; }
+.bench-cap { position: absolute; z-index: 2; left: 16px; top: 13px; right: 190px; pointer-events: none; color: #f2f6f8; text-shadow: 0 1px 5px #000, 0 0 2px #000; }
+.bench-cap b { display: block; font-size: .95rem; font-weight: 600; line-height: 1.3; }
+.bench-cap span { display: block; font-size: .79rem; color: #aab7c1; line-height: 1.4; }
+.bench-tools { position: absolute; z-index: 2; right: 12px; top: 12px; display: flex; gap: 6px; }
+.bench-tools button { min-width: 32px; height: 32px; padding: 0 9px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 8px; background: rgba(14, 20, 25, .72); color: #dce5eb; font: 600 .8rem var(--sans); cursor: pointer; backdrop-filter: blur(6px); }
+.bench-tools button:hover { background: rgba(50, 66, 78, .85); }
+.bench-tools button.on { color: #0c1216; background: #dce9f1; }
+.bench-foot { position: absolute; left: 0; bottom: 0; right: 0; padding: 22px 16px 10px; background: linear-gradient(0deg, rgba(6, 9, 11, .72), rgba(6, 9, 11, 0)); display: flex; justify-content: space-between; gap: 12px; font-size: .74rem; color: #a3b1bb; pointer-events: none; }
+.bench-foot b { font-family: var(--mono); font-weight: 500; color: var(--phos); }
+.bench:fullscreen { border-radius: 0; aspect-ratio: auto; margin: 0; box-shadow: none; }
+.bench.fill { position: fixed; inset: 0; z-index: 200; border-radius: 0; aspect-ratio: auto; margin: 0; box-shadow: none; }
+.bench.wait::after { content: "Setting up the bench…"; position: absolute; inset: 0; display: grid; place-items: center; color: #8896a0; font-size: .86rem; }
+.bench.none { display: none; }
+.lab-top { padding: 20px 26px 0; }
+/* parts of a lab that sit outside its tabs keep the same side margins */
+.lab-body > :not(.lab-tabs):not(.lab-panel):not(.lab-top) { margin-left: 26px; margin-right: 26px; }
+.lab-body > :first-child:not(.lab-tabs):not(.lab-panel):not(.lab-top) { margin-top: 20px; }
+.lab-body > :last-child:not(.lab-tabs):not(.lab-panel):not(.lab-top) { margin-bottom: 24px; }
+.lab-top:has(> .bench.none) { display: none; }
+@container (max-width: 700px) {
+  .bench { aspect-ratio: 4 / 3; }
+  .bench-cap { right: 16px; } .bench-cap span { display: none; }
+  .bench-tools { top: auto; bottom: 10px; right: 10px; }
+  .bench-foot { justify-content: flex-start; } .bench-foot span:first-child { display: none; }
+  .lab-panel { padding: 16px 14px 20px; }
+  .lab-top { padding: 14px 14px 0; }
+  .lab-body > :not(.lab-tabs):not(.lab-panel):not(.lab-top) { margin-left: 14px; margin-right: 14px; }
+}
+@media (max-width: 860px) { .lab-tabs { padding: 10px 12px 0; } .lab-head { padding: 16px 16px 12px; } }
+
+/* the Hydrogen lab draws its own scene: the same dark chamber */
+.lab .viewport { border: 0; border-radius: 14px; background: radial-gradient(80% 75% at 50% 45%, #233442 0%, #131c23 52%, #080c0f 100%); box-shadow: 0 0 0 1px #000, 0 0 0 5px #2b3136, 0 0 0 6px #14181b, 0 7px 0 0 rgba(255, 255, 255, .55); }
+.lab .viewport .name { color: #f2f6f8; text-shadow: 0 2px 10px rgba(0, 0, 0, .7); }
+.lab .viewport :is(.axl, .hint, .no3d), .lab .slicebox .ax { color: #a9b7c1; }
+.lab .viewport .busy { background: rgba(8, 12, 15, .5); color: #dce9f1; }
+.lab .slicebox { border: 0; background: var(--glass); box-shadow: 0 0 0 1px #000, 0 0 0 5px #2b3136, 0 0 0 6px #14181b, 0 7px 0 0 rgba(255, 255, 255, .55); }
+.lab .lab-grid { gap: 28px; padding: 6px; }
+.lab .photon { box-shadow: inset 0 0 0 1px #000; }
+.lab .spectrum { box-shadow: 0 0 0 1px #000, 0 0 0 5px #2b3136; }
+.lab .scrollx > .lplot { margin: 8px 6px 14px; }

@@ -1,5 +1,5 @@
 // Phase shifts and resonances: scatter a wave off a spherical well — phase shifts, cross-section, and the wave itself.
-import { C, Plot, cols, controls, el, linspace, note, seg, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, note, seg, slider, stats, tabs, verdict } from "../kit";
 import { inkColor, signedColor } from "../qm";
 
 /** Spherical Bessel j_l and y_l, l = 0..lmax, at x > 0 (Miller downward recurrence for j, upward for y). */
@@ -80,6 +80,7 @@ const LCOL = [C.cyan, C.violet, C.pink, C.amber, C.green, C.red, C.muted];
 
 export function mount(root: HTMLElement) {
   const s = { V0: 8, k: 1, show: "Re ψ (a snapshot of the wave)" };
+  const rig = bench(root, () => import("../scenes/lobes"), { kind: "scatter" as const, r: [] as number[], k: 1 }, { title: "Scattering from a small target", line: "The solid shape shows how much goes in each direction. Raise k and it is thrown forwards." });
   const row = controls(root);
   slider(row, "Well depth V₀ (units ħ²/2ma²)", 0, 60, 0.25, s.V0, (v) => { s.V0 = v; draw(); }, (v) => v.toFixed(2));
   slider(row, "Wave number k (units 1/a)", 0.05, 6, 0.01, s.k, (v) => { s.k = v; draw(); }, (v) => v.toFixed(2));
@@ -137,7 +138,7 @@ export function mount(root: HTMLElement) {
     // differential cross-section, drawn as a polar curve mirrored about the beam
     const P = th.map((t) => legendre(d.length - 1, Math.cos(t)));
     const ds = th.map((_, q) => { let fr = 0, fi = 0; d.forEach((r, l) => { const dd = r[i], w = ((2 * l + 1) * Math.sin(dd) * P[q][l]) / ks[i]; fr += w * Math.cos(dd); fi += w * Math.sin(dd); }); return fr * fr + fi * fi; });
-    const rm = Math.max(...ds) * 1.12 || 1;
+    const rm = Math.max(...ds) * 1.12 || 1; rig.set({ r: ds.filter((_, q) => q % 3 === 0), k: s.k });
     pp.setRange([-rm, rm], [-rm, rm]); pp.clear();
     for (const f of [0.25, 0.5, 0.75, 1]) pp.circle(0, 0, (rm / 1.12) * f, { color: "#e3dfd4", width: 1, dash: "" });
     for (let a = 0; a < 8; a++) { const t = (a * Math.PI) / 4; pp.line([0, (rm / 1.12) * Math.cos(t)], [0, (rm / 1.12) * Math.sin(t)], { color: "#e3dfd4", width: 1 }); pp.text(rm * 1.0 * Math.cos(t), rm * 1.0 * Math.sin(t), `${a * 45}°`, { size: 9.5, color: C.muted }); }

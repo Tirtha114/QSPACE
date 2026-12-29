@@ -1,5 +1,5 @@
 // Chain to field: beads on springs become a continuous field as they get closer — waves, dispersion, and a mass term.
-import { C, Plot, cols, controls, el, fft, linspace, note, player, seg, select, slider, stats, tabs } from "../kit";
+import { C, Plot, bench, cols, controls, el, fft, linspace, note, player, seg, select, slider, stats, tabs } from "../kit";
 
 /** N beads (spacing a = 1/N on a unit ring, unit wave speed); pinning gives a field mass m (ω² = m² + …). */
 function chainRun(N: number, msq: number, mode: number, kind: string, nframes = 61) {
@@ -17,6 +17,7 @@ function chainRun(N: number, msq: number, mode: number, kind: string, nframes = 
 export function mount(root: HTMLElement) {
   const [p] = tabs(root, [""]);
   const s = { kind: "Normal mode", N: 32, m: 0, mode: 2 };
+  const rig = bench(p, () => import("../scenes/lattice"), { kind: "beads" as const, frames: [] as number[][], id: "" }, { title: "Beads on springs", line: "Add beads and the chain turns into a smooth, continuous field." });
   const row = controls(p);
   select(row, "Start with", ["Normal mode", "A pluck"], s.kind, (v) => { s.kind = v; modeCtl.el.style.display = v === "Normal mode" ? "" : "none"; run(); });
   seg(row, "Number of beads N", [8, 16, 32, 64, 128], s.N, (v) => { s.N = v; run(); });
@@ -38,7 +39,7 @@ export function mount(root: HTMLElement) {
   }
   function run() {
     r = chainRun(s.N, s.m * s.m, s.mode, s.kind);
-    amp = Math.max(...r.frames.flat().map(Math.abs)) || 1;
+    amp = Math.max(...r.frames.flat().map(Math.abs)) || 1; rig.set({ frames: r.frames.map((f) => f.map((v) => v / amp)), id: JSON.stringify(s) });
     const N = s.N, a = 1 / N, kk = linspace(-Math.PI * N, Math.PI * N, 600);
     const all = kk.map((k) => Math.sqrt(s.m * s.m + k * k));
     dp.setRange([kk[0], kk[kk.length - 1]], [0, Math.max(...all) * 1.05]); dp.clear();

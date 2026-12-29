@@ -38,7 +38,7 @@ export function mount(root: HTMLElement) {
       one.legend([{ label: "μ(λ | 0)", color: C.violet }, { label: "μ(λ | +)", color: C.cyan }, { label: `overlap ≈ ${qe.toFixed(2)}`, color: C.pink }]);
       two.clear();
       const sub = lam.filter((_, i) => i % 4 === 0), os = ov.filter((_, i) => i % 4 === 0), om = Math.max(...os) ** 2 || 1;
-      two.heat(sub, sub, os.map((a) => os.map((b) => a * b)), (v) => [251 - (251 - 209) * v, 250 - (250 - 73) * v, 246 - (246 - 91) * v], om);
+      two.heat(sub, sub, os.map((a) => os.map((b) => a * b)), (v) => [15 + 217 * v, 23 + 46 * v, 29 + 63 * v], om);
       stats(st, [["both in the shared region", (qe * qe).toFixed(3), "q², by preparation independence"], ["forced error rate", `≥ ${((qe * qe) / 4).toFixed(4)}`, "the model must sometimes give the 'impossible' outcome"], ["quantum error rate", "0", "the diagonal of the first tab"]]);
       if (qe > 0.01) verdict(vd, "lose", "Inside the pink square all four preparations are possible, yet every outcome rules one out, so a model with overlap q must err at least q²/4 of the time. Quantum theory never errs, so q = 0: the two states' hidden distributions cannot overlap.");
       else verdict(vd, "win", "No overlap: the model is ψ-ontic and PBR is satisfied.");

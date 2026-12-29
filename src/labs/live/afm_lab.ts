@@ -1,5 +1,5 @@
 // Antiferromagnets: Néel's two sublattices and their susceptibility, and spins that cannot all be satisfied.
-import { C, Plot, button, cols, controls, el, linspace, note, rng, seg, select, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, button, cols, controls, el, linspace, note, rng, seg, select, slider, stats, tabs, verdict } from "../kit";
 import { brillouin } from "../solid";
 
 // S, T_N (K), θ_p (K)
@@ -25,7 +25,9 @@ export class Spins {
 export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Two opposite sublattices", "Frustration"], (i) => { if (i === 1 && !started) start(); });
   {
-    const s = { n: "MnF₂", t: 0.6 }, row = controls(p1);
+    const s = { n: "MnF₂", t: 0.6 };
+    const rig = bench(p1, () => import("../scenes/spins"), { kind: "cube" as const, n: 5, afm: true, m: 1 }, { title: "An antiferromagnetic crystal", line: "Blue up, pink down, all through the crystal. Warm it and the order shakes loose at T_N." });
+    const row = controls(p1);
     select(row, "Compound", Object.keys(SALTS), s.n, (v) => { s.n = v; draw(); });
     slider(row, "Temperature T/T_N", 0.02, 2, 0.01, s.t, (v) => { s.t = v; draw(); }, (v) => v.toFixed(2));
     const [L, R] = cols(p1, [1, 1]), mp = new Plot(L, { w: 420, h: 330, x: [0, 2], y: [-1.1, 1.1], title: "Magnetisation of each sublattice", xLabel: "T / T_N" }), xp = new Plot(R, { w: 420, h: 330, x: [0, 2], y: [0, 1], title: "Susceptibility", xLabel: "T / T_N", yLabel: "χ (relative)" }), st = el("div", "", p1);
@@ -33,7 +35,7 @@ export function mount(root: HTMLElement) {
     const T = linspace(0.02, 2, 240);
     function draw() {
       const [S, TN, th] = SALTS[s.n], f = th / TN, m = T.map((t) => neel(S, t).m), c = T.map((t) => chi(S, t, f)), top = 1 / (1 + f);
-      mp.clear(); mp.line(T, m, { color: C.cyan, width: 3 }); mp.line(T, m.map((v) => -v), { color: C.pink, width: 3 }); mp.vline(1, { color: C.amber, label: "T_N" }); const q = neel(S, s.t).m; mp.point(s.t, q, { color: C.cyan, size: 6 }); mp.point(s.t, -q, { color: C.pink, size: 6 }); mp.legend([{ label: "up sublattice", color: C.cyan }, { label: "down sublattice", color: C.pink }]);
+      mp.clear(); mp.line(T, m, { color: C.cyan, width: 3 }); mp.line(T, m.map((v) => -v), { color: C.pink, width: 3 }); mp.vline(1, { color: C.amber, label: "T_N" }); const q = neel(S, s.t).m; rig.set({ m: q }); mp.point(s.t, q, { color: C.cyan, size: 6 }); mp.point(s.t, -q, { color: C.pink, size: 6 }); mp.legend([{ label: "up sublattice", color: C.cyan }, { label: "down sublattice", color: C.pink }]);
       xp.setRange([0, 2], [0, 1.35]); xp.clear(); xp.line(T, c.map((v) => v.perp / top), { color: C.green, width: 3 }); xp.line(T, c.map((v) => v.par / top), { color: C.violet, width: 3 }); xp.line(T, c.map((v) => (v.par + 2 * v.perp) / 3 / top), { color: C.amber, width: 2, dash: "5 4" }); xp.vline(1, { color: C.amber }); xp.vline(s.t, { color: C.muted });
       xp.legend([{ label: "field across the spins", color: C.green }, { label: "field along the spins", color: C.violet }, { label: "powder average", color: C.amber, dash: "5 4" }]);
       const h = chi(S, s.t, f);
@@ -41,7 +43,9 @@ export function mount(root: HTMLElement) {
     }
     draw();
   }
-  let started = false, sp: Spins, seed = 1, hist: number[] = []; const s = { tri: 1, T: 0.05 }, row = controls(p2);
+  let started = false, sp: Spins, seed = 1, hist: number[] = []; const s = { tri: 1, T: 0.05 };
+  const rig2 = bench(p2, () => import("../scenes/spins"), { kind: "sheet" as const, n: 12, tri: true, ang: undefined as ArrayLike<number> | undefined }, { title: "Spins on a sheet", line: "Neighbours want to point opposite ways. On triangles they cannot, so they settle at 120°." });
+  const row = controls(p2);
   seg(row, "Lattice", [[1, "Triangles"], [0, "Squares"]], s.tri, (v) => { s.tri = v; start(); });
   slider(row, "Temperature T/J", 0.01, 2, 0.01, s.T, (v) => { s.T = v; if (started) { run(s.T, 60); show(); } }, (v) => v.toFixed(2), true);
   button(row, "Cool slowly from hot", () => start(), true);
@@ -51,7 +55,7 @@ export function mount(root: HTMLElement) {
   const run = (T: number, k: number) => { for (let i = 0; i < k; i++) { sp.sweep(T); hist.push(sp.energy()); } };
   function start() { started = true; sp = new Spins(12, !!s.tri, seed++); hist = []; for (let i = 0; i < 60; i++) run(2 * (s.T / 2) ** (i / 59), 6); run(s.T, 40); show(); }
   function show() {
-    const N = sp.L, tri = sp.tri, hue = [C.cyan, C.amber, C.pink]; ap.setRange(tri ? [-1, 17.6] : [-2.9, 13.9], tri ? [-3.1, 12.7] : [-1.6, 12.6]); ap.clear();
+    rig2.set({ tri: sp.tri, ang: sp.a }); const N = sp.L, tri = sp.tri, hue = [C.cyan, C.amber, C.pink]; ap.setRange(tri ? [-1, 17.6] : [-2.9, 13.9], tri ? [-3.1, 12.7] : [-1.6, 12.6]); ap.clear();
     const at = (i: number): [number, number] => { const x = i % N, y = (i / N) | 0; return tri ? [x + 0.5 * y, y * 0.866] : [x, y]; };
     for (let i = 0; i < N * N; i++) for (const j of sp.nb(i)) { const [x, y] = at(i), [u, v] = at(j); if (j > i && Math.hypot(x - u, y - v) < 1.1) ap.line([x, u], [y, v], { color: "#e2ddd0", width: 1 }); }
     for (let i = 0; i < N * N; i++) { const [x, y] = at(i), c = Math.cos(sp.a[i]) * 0.4, q = Math.sin(sp.a[i]) * 0.4, lab = tri ? ((i % N) + 2 * ((i / N) | 0)) % 3 : ((i % N) + ((i / N) | 0)) % 2; ap.arrow(x - c, y - q, x + c, y + q, { color: hue[lab === 1 && !tri ? 2 : lab], width: 2, head: 7 }); }

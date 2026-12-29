@@ -1,5 +1,5 @@
 // Superconducting qubits: levels of a Cooper-pair box, why the transmon ignores stray charge, and its slightly uneven ladder.
-import { C, Plot, controls, el, linspace, note, slider, stats, tabs, tridiagEig, verdict } from "../kit";
+import { C, Plot, bench, controls, el, linspace, note, slider, stats, tabs, tridiagEig, verdict } from "../kit";
 
 const M = 25;
 /** Lowest k levels of 4E_C(n − n_g)² − E_J cos φ in the charge basis, in units of E_C. */
@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Charge box to transmon", "Levels in the cosine well"], (i) => { if (i === 1) { if (!seen && s.r < 5) { s.r = 20; a1.set(Math.log10(20)); draw(); } seen = true; drawW(); } });
   let seen = false;
   const s = { r: 1, ng: 0.5, Ec: 0.25 }, cols5 = [C.cyan, C.pink, C.green, C.amber, C.violet];
+  const rig = bench(p1, () => import("../scenes/cryostat"), { q: [0.5], big: "", small: "", freq: 1, wobble: 0, ok: false }, { title: "A superconducting qubit in its refrigerator", line: "The cross on the chip is the qubit. Watch its frequency wander while stray charge drifts by." });
   const row = controls(p1);
   const a1 = slider(row, "E_J/E_C (logarithmic)", -0.5, 2, 0.01, Math.log10(s.r), (v) => { s.r = 10 ** v; b1.set(v); draw(); }, (v) => (10 ** v).toFixed(10 ** v < 10 ? 2 : 0));
   slider(row, "Stray charge n_g (Cooper pairs)", -1, 1, 0.01, s.ng, (v) => { s.ng = v; draw(); }, (v) => v.toFixed(2));
@@ -24,7 +25,7 @@ export function mount(root: HTMLElement) {
     lp.setRange([-1, 1], [-0.03 * (Math.max(...L.map((e) => e[4])) - base) * k, (Math.max(...L.map((e) => e[4])) - base) * k * 1.06]); lp.clear(); for (let m = 0; m < 5; m++) { lp.line(ng, L.map((e) => (e[m] - base) * k), { color: cols5[m], width: 2.8 }); lp.point(s.ng, (now[m] - base) * k, { color: cols5[m] }); } lp.vline(s.ng, { color: C.muted });
     cur ??= rr.map((r) => Math.abs(FREQ(r, 0.5).e01 - FREQ(r, 0).e01)); const floor = (v: number) => (v < 1e-9 ? NaN : v);
     dp.clear(); dp.line(rr, cur.map(floor), { color: C.cyan, width: 3 }); dp.line(rr, rr.map((r) => floor(Math.abs(dispersion(1, r) - dispersion(0, r)))), { color: C.amber, width: 1.8, dash: "5 4" }); dp.vline(Math.max(1, s.r), { color: C.violet }); dp.legend([{ label: "exact", color: C.cyan }, { label: "transmon formula", color: C.amber, dash: "5 4" }]);
-    const T1 = Math.abs(g0 - g5) * k * 1e9;
+    const T1 = Math.abs(g0 - g5) * k * 1e9; rig.set({ freq: ((g0 + g5) / 2) * k, wobble: Math.abs(g0 - g5) * k, ok: s.r >= 20, small: s.r >= 20 ? "steady: stray charge hardly matters" : "wandering with stray charge" });
     stats(st, [["Qubit frequency", `${(f.e01 * k).toFixed(3)} GHz`, `√(8E_JE_C) − E_C = ${((Math.sqrt(8 * s.r) - 1) * k).toFixed(3)} GHz`], ["Next step differs by", `${(f.anh * k * 1000).toFixed(0)} MHz`.replace("-", "−"), "anharmonicity; tends to −E_C"], ["Wobble from stray charge", T1 > 1e6 ? `${(T1 / 1e6).toFixed(1)} MHz` : T1 > 1e3 ? `${(T1 / 1e3).toFixed(1)} kHz` : T1 > 1 ? `${T1.toFixed(0)} Hz` : "under 1 Hz", "full swing as n_g drifts"]]);
     if (s.r < 5) verdict(vd, "lose", "<b>Charge qubit.</b> The levels swing with every stray electron."); else if (s.r < 20) verdict(vd, "info", "<b>In between.</b> Flatter, but noise still gets in."); else verdict(vd, "win", "<b>Transmon.</b> The levels are flat, so charge noise hardly matters, and the uneven steps still let you address one transition.");
   }

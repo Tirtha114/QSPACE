@@ -1,7 +1,7 @@
 // Phase space and least action: a cloud of starting points flows without changing its area (Liouville),
 // and bending a path shows the classical one makes the action stationary.
-import { C, Plot, cols, controls, el, linspace, note, player, rng, seg, select, sfmt, slider, stats, tabs, toggle, verdict } from "../kit";
-import { levelCurves, phaseColor, trapz } from "../qm";
+import { C, Plot, bench, cols, controls, el, linspace, note, player, rng, seg, select, sfmt, slider, stats, tabs, toggle, verdict } from "../kit";
+import { levelCurves, phaseColor, signedColor, trapz } from "../qm";
 
 type Kind = "Harmonic oscillator" | "Pendulum" | "Double well";
 const Vf = (k: Kind, x: number) => (k === "Harmonic oscillator" ? 0.5 * x * x : k === "Pendulum" ? 1 - Math.cos(x) : 0.5 * (x * x - 1) ** 2);
@@ -51,6 +51,7 @@ export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Phase-space flow (Liouville)", "Least action"]);
   {
     const s = { kind: "Pendulum" as Kind, x0: 0, p0: 1.6, fric: false };
+    const rig = bench(p1, () => import("../scenes/pendulum"), { kind: s.kind as string, x: [] as number[], id: "" }, { title: "The machine behind the picture", line: "It starts at your x₀ with momentum p₀, and follows the amber point below." });
     const row = controls(p1);
     const sx = slider(row, "Start x₀", -3, 3, 0.1, s.x0, (v) => { s.x0 = v; run(); }, (v) => v.toFixed(1), true);
     const sp = slider(row, "Start p₀", -2.2, 2.2, 0.1, s.p0, (v) => { s.p0 = v; run(); }, (v) => v.toFixed(1), true);
@@ -91,7 +92,7 @@ export function mount(root: HTMLElement) {
       const sep = s.kind === "Pendulum" ? 2 : s.kind === "Double well" ? 0.5 : null;
       const lev: number[] = []; for (let e = 0.25; e <= 4.001; e += 0.25) if (!(sep && Math.abs(e - sep) < 1e-9)) lev.push(e);
       lc = levelCurves(gV, gx, lev, 2.6); sepc = sep ? levelCurves(gV, gx, [sep], 2.6) : null;
-      play.reset(61);
+      play.reset(61); rig.set({ kind: s.kind, x: data.inner.map((f) => f[0][f[0].length - 1]), id: JSON.stringify(s) });
       const areas = data.bounds.map(([x, p]) => shoelace(x, p)), tt = linspace(0, 12, 61);
       ap.clear(); ap.line(tt, areas.map((a) => a / areas[0]), { color: C.violet, width: 3, fill: "rgba(122,79,176,0.10)" }); ap.hline(1, { color: C.muted, dash: "2 3" });
       const last = data.inner[60], n = last[0].length - 1;
@@ -134,8 +135,8 @@ export function mount(root: HTMLElement) {
       pp.legend([{ label: "your path", color: C.violet }, { label: "classical path", color: C.amber }], "tl");
       mp.clear();
       const aa = linspace(-1, 1, 81), Z = aa.map((b) => aa.map((a) => k1 * a * a + k2 * b * b)), zabs = Math.max(...Z.flat().map(Math.abs)) || 1;
-      mp.heat(aa, aa, Z.map((r) => r.map((v) => 0.5 + v / (2 * zabs))), (u) => (u < 0.5 ? [143 + (255 - 143) * (u / 0.5), 34 + (255 - 34) * (u / 0.5), 50 + (255 - 50) * (u / 0.5)] : [255 - (255 - 18) * ((u - 0.5) / 0.5), 255 - (255 - 63) * ((u - 0.5) / 0.5), 255 - (255 - 97) * ((u - 0.5) / 0.5)]) as [number, number, number], 1);
-      mp.point(0, 0, { size: 7, color: C.amber, stroke: C.text }); mp.point(s.a, s.b, { size: 7, color: C.violet, stroke: "#fff" });
+      mp.heat(aa, aa, Z.map((r) => r.map((v) => 0.5 + v / (2 * zabs))), signedColor, 1);
+      mp.point(0, 0, { size: 7, color: C.amber, stroke: C.text }); mp.point(s.a, s.b, { size: 7, color: C.violet, stroke: C.text });
       stats(st, [["S of your path", S.toFixed(4), "∫(½ẋ² − V) dt"], ["S classical", Scl.toFixed(4), "the stationary value"], ["ΔS", sfmt(S - Scl, 4), `= ${k1.toFixed(3)}·a² + ${k2.toFixed(3)}·b²`], ["Cross terms", "none", "first-order change vanishes"]]);
       if (k1 < 0 || k2 < 0) verdict(vd, "lose", `<b>Stationary, but not a minimum.</b> With T = ${T.toFixed(2)} longer than half a period (π), wiggling along <i>a</i> <b>lowers</b> the action (pink valley): the true path is a saddle point. That is why the principle is called <i>stationary</i> action, not least action.`);
       else verdict(vd, "win", "<b>The classical path is the minimum.</b> Every wiggle adds action, and only in proportion to its square: the first-order change is zero, which is exactly the Euler–Lagrange equation.");

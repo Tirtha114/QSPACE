@@ -1,5 +1,5 @@
 // Graphene: Klein tunnelling through a barrier at every angle, and moiré patterns of two twisted sheets.
-import { C, type Cx, Plot, cabs2, cadd, cmul, cols, controls, csub, cx, el, linspace, note, plane, slider, stats, tabs } from "../kit";
+import { C, type Cx, Plot, bench, cabs2, cadd, cmul, cols, controls, csub, cx, el, linspace, note, plane, slider, stats, tabs } from "../kit";
 
 const HV = 0.6582; // ħv_F in eV·nm for v_F = 10⁶ m/s
 const cdiv = (a: Cx, b: Cx): Cx => { const n = cabs2(b); return { re: (a.re * b.re + a.im * b.im) / n, im: (a.im * b.re - a.re * b.im) / n }; }, cexp = (z: Cx): Cx => { const m = Math.exp(z.re); return { re: m * Math.cos(z.im), im: m * Math.sin(z.im) }; };
@@ -35,7 +35,8 @@ export function mount(root: HTMLElement) {
     }
     draw();
   }
-  let tw = 6; slider(controls(p2), "Twist angle (degrees)", 0.5, 30, 0.01, tw, (v) => { tw = v; drawM(); }, (v) => `${v.toFixed(2)}°`);
+  let tw = 6; const rig = bench(p2, () => import("../scenes/bilayer"), { deg: tw, moire: 2 }, { title: "Two sheets of graphene", line: "Turn the pink sheet on the blue one and watch the large pattern form." });
+  slider(controls(p2), "Twist angle (degrees)", 0.5, 30, 0.01, tw, (v) => { tw = v; drawM(); }, (v) => `${v.toFixed(2)}°`);
   const [L, R] = cols(p2, [1.1, 1]), mp = new Plot(L, { w: 440, h: 440, x: [-4, 4], y: [-4, 4], title: "Two honeycomb sheets, one turned", xLabel: "nanometres", margin: { l: 34, r: 26, t: 34, b: 46 }, grid: false, zero: false }), fp = new Plot(R, { w: 400, h: 280, x: [0.5, 3], y: [-1, 1], title: "Speed of electrons in the flat bands", xLabel: "twist angle (degrees)", yLabel: "v / v_F" }), st = el("div", "", R); mp.svg.classList.add("square");
   note(p2, "Turn one sheet on the other and a large pattern appears, far bigger than the atoms. It acts as a new crystal for the electrons. As the angle shrinks the pattern grows and electrons slow down; near 1.1° they almost stop. With so little motion left, their repulsion takes charge, and in 2018 such a sheet was found to become an insulator and then a superconductor. The speed curve is the simplest estimate of Bistritzer and MacDonald. Below about 3° the picture shows only part of one pattern.");
   function sheet(rot: number, W: number, col: string) {
@@ -44,7 +45,7 @@ export function mount(root: HTMLElement) {
     mp.line(xs, ys, { color: col, width: 0.9, opacity: 0.85 });
   }
   function drawM() {
-    if (!p2.classList.contains("on")) return; const t = (tw * Math.PI) / 180, Lm = moire(t), W = 4; mp.clear(); sheet(-t / 2, W, C.cyan); sheet(t / 2, W, C.pink); if (Lm < 7) mp.arrow(-Lm / 2, 0, Lm / 2, 0, { color: C.text, width: 2.5 });
+    if (!p2.classList.contains("on")) return; const t = (tw * Math.PI) / 180, Lm = moire(t), W = 4; rig.set({ deg: tw, moire: Lm }); mp.clear(); sheet(-t / 2, W, C.cyan); sheet(t / 2, W, C.pink); if (Lm < 7) mp.arrow(-Lm / 2, 0, Lm / 2, 0, { color: C.text, width: 2.5 });
     const x = linspace(0.5, 3, 300); fp.clear(); fp.line(x, x.map((v) => flat((v * Math.PI) / 180).v), { color: C.violet, width: 3 }); fp.vline(1.08, { color: C.amber, label: "magic angle" }); const f = flat(t); if (tw <= 3) fp.point(tw, f.v, { color: C.pink, size: 7 });
     const n = (4 / ((Math.sqrt(3) / 2) * Lm * Lm)) * 100;
     stats(st, [["Period of the pattern", `${Lm.toFixed(1)} nm`, `${(Lm / 0.246).toFixed(0)} times the atomic spacing`], ["Electrons to fill a flat band", `${n.toFixed(1)}×10¹² cm⁻²`, "four per moiré cell"], ["Speed left", tw < 0.95 ? "beyond this estimate" : `${(100 * Math.abs(f.v)).toFixed(0)} %`, "of a single sheet"]]);

@@ -1,5 +1,5 @@
 // Rabi oscillations: drive a two-level atom near resonance and compare the exact answer with first-order theory.
-import { C, Plot, type V3, View3D, cols, controls, el, linspace, note, slider, stats, tabs } from "../kit";
+import { C, Plot, type V3, View3D, bench, cols, controls, el, linspace, note, slider, stats, tabs } from "../kit";
 
 function levelsSvg(om: number, de: number) {
   const off = Math.max(-26, Math.min(26, -6 * de)), t = (x: number, y: number, s: string, col: string = C.text, size = 12) => `<text x="${x}" y="${y}" font-size="${size}" fill="${col}">${s}</text>`;
@@ -23,6 +23,7 @@ const CY = [31, 111, 168], VI = [122, 79, 176], PK = [209, 73, 91];
 
 export function mount(root: HTMLElement) {
   const s = { om: 1, de: 0, tmax: 3 };
+  const rig = bench(root, () => import("../scenes/ion_trap"), { ...s }, { title: "One ion in a trap", line: "The laser drives the ion up and down. Pink glow: excited. Slowed down about a million times." });
   const row = controls(root);
   slider(row, "Rabi frequency Ω/2π (MHz)", 0.05, 5, 0.05, s.om, (v) => { s.om = v; draw(); }, (v) => v.toFixed(2));
   slider(row, "Detuning δ/2π (MHz)", -5, 5, 0.05, s.de, (v) => { s.de = v; draw(); }, (v) => v.toFixed(2));
@@ -37,7 +38,7 @@ export function mount(root: HTMLElement) {
   note(root, "On resonance the population swings all the way up and back at frequency Ω (amber lines mark the π pulses). Detuning makes the swing faster and smaller. First-order perturbation theory agrees only while the excited probability is small; at resonance it grows like t² and soon predicts probabilities above 1 (red zone). The resonance line narrows as the pulse gets longer: the time–energy uncertainty relation at work.");
   function draw() {
     const W = 2 * Math.PI * s.om, D = 2 * Math.PI * s.de, Wg = Math.hypot(W, D), t = linspace(0, s.tmax, 600);
-    svg.innerHTML = levelsSvg(s.om, s.de);
+    svg.innerHTML = levelsSvg(s.om, s.de); rig.set(s);
     stats(st, [["Generalised Rabi frequency", `${(Wg / (2 * Math.PI)).toFixed(2)} MHz`, "√(Ω² + δ²)/2π"], ["Largest transfer", ((W / Wg) ** 2).toFixed(3), "Ω²/(Ω² + δ²)"], ["π-pulse length", `${(1 / (2 * s.om)).toFixed(3)} μs`, "Ωt = π flips the atom"], ["First order valid until", `≈${(0.3 / s.om).toFixed(2)} μs`, "while P ≪ 1"]]);
     if (t1.classList.contains("on")) {
       const exact = t.map((u) => (W / Wg) ** 2 * Math.sin((Wg * u) / 2) ** 2);

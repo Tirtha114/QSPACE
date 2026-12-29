@@ -1,5 +1,5 @@
 // X-ray diffraction: powder patterns with structure factors and missing lines, and the Ewald construction.
-import { C, Plot, controls, el, linspace, note, player, select, slider, stats, tabs, toggle, verdict } from "../kit";
+import { C, Plot, bench, controls, el, linspace, note, player, select, slider, stats, tabs, toggle, verdict } from "../kit";
 
 type Atom = [number, number, number, number]; // electrons, x, y, z
 const F: [number, number, number][] = [[0, 0, 0], [0, 0.5, 0.5], [0.5, 0, 0.5], [0.5, 0.5, 0]];
@@ -38,6 +38,7 @@ export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Powder pattern", "Ewald's circle"]);
   {
     const s = { n: "Copper (face-centred)", x: "Copper tube, 1.541 Å" };
+    const rig = bench(p1, () => import("../scenes/xrd"), { lines: [] as Line[], name: "" }, { title: "X-ray diffractometer", line: "The counter swings round the sample and draws the pattern. It lights up at every reflection." });
     const row = controls(p1);
     select(row, "Crystal", Object.keys(CRYSTALS), s.n, (v) => { s.n = v; draw(); });
     select(row, "X-rays", Object.keys(XR), s.x, (v) => { s.x = v; draw(); });
@@ -46,7 +47,7 @@ export function mount(root: HTMLElement) {
     note(p1, "A powder holds crystals in every orientation, so each family of planes gives a line wherever Bragg's law 2d sin θ = λ is met. The positions give the cell size. The heights give what is inside the cell, because waves from different atoms add or cancel. Pink ticks mark reflections that Bragg's law allows but the atoms cancel exactly. Compare NaCl with KCl.");
     const x = linspace(10, 150, 1800);
     function draw() {
-      const L = powder(s.n, XR[s.x]), y = new Array(x.length).fill(0), lit = L.filter((o) => o.I > 1e-6), gone = L.filter((o) => o.I <= 1e-6), w = 0.35;
+      const L = powder(s.n, XR[s.x]), y = new Array(x.length).fill(0), lit = L.filter((o) => o.I > 1e-6), gone = L.filter((o) => o.I <= 1e-6), w = 0.35; rig.set({ lines: lit, name: s.n + s.x });
       for (const o of lit) x.forEach((v, i) => { const u = (v - o.two) / w; if (Math.abs(u) < 6) y[i] += o.I * Math.exp(-0.5 * u * u); });
       pl.o.title = `${s.n}, a = ${CRYSTALS[s.n].a} Å`; pl.setRange([10, 150], [0, Math.max(...y) * 1.18]); pl.clear();
       pl.line(x, y, { color: C.cyan, width: 2, fill: "rgba(31,111,168,.14)" });

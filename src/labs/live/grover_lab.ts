@@ -1,9 +1,10 @@
 // Grover search: amplitude amplification finds 1 item in N with about (π/4)√N queries.
-import { C, Plot, cols, controls, el, linspace, slider, stats, tabs } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, slider, stats, tabs } from "../kit";
 
 export function mount(root: HTMLElement) {
   const [p] = tabs(root, [""]);
   const s = { nq: 5, marked: 13, k: -1 };
+  const rig = bench(p, () => import("../scenes/cryostat"), { q: [] as number[], big: "", small: "", ok: true }, { title: "Grover's search on a chip", line: "Pink: this qubit will probably read 1. Blue: probably 0. Add iterations to find the answer." });
   const row = controls(p), dyn = el("div", "ctl-row", p);
   slider(row, "Qubits", 2, 10, 1, s.nq, (v) => { s.nq = v; s.marked = Math.min(13, 2 ** v - 1); s.k = -1; build(); draw(); });
   const bp = new Plot(p, { w: 760, h: 320, x: [-0.5, 31.5], y: [0, 1.05], title: " ", xLabel: "basis state" });
@@ -22,7 +23,8 @@ export function mount(root: HTMLElement) {
   }
   function draw() {
     const N = 2 ** s.nq, th = theta(), ko = kopt(), k = s.k, ps = Math.sin((2 * k + 1) * th) ** 2, rest = (1 - ps) / (N - 1);
-    const xs = Array.from({ length: N }, (_, i) => i);
+    const xs = Array.from({ length: N }, (_, i) => i), bits = s.marked.toString(2).padStart(s.nq, "0");
+    rig.set({ q: [...bits].map((b) => (b === "1" ? ps : 0) + rest * (N / 2 - (b === "1" ? 1 : 0))), big: `${(100 * ps).toFixed(1)} %`, small: `chance of reading ${bits}`, ok: ps > 0.5 });
     bp.o.title = `Measurement probabilities after k = ${k} iterations`;
     bp.setRange([-0.5, N - 0.5], [0, 1.05]); bp.clear();
     bp.bars(xs, xs.map((i) => (i === s.marked ? ps : rest)), { colors: xs.map((i) => (i === s.marked ? C.pink : C.cyan)), barWidth: 0.85 });

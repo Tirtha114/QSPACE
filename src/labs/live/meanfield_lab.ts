@@ -1,5 +1,5 @@
 // Mean-field magnet: solve Weiss's self-consistency for any spin and compare with the exact 2D Ising curve.
-import { C, Plot, controls, el, linspace, note, select, slider, stats, tabs } from "../kit";
+import { C, Plot, bench, controls, el, linspace, note, select, slider, stats, tabs } from "../kit";
 
 /** Brillouin function B_J(x); J = ∞ gives the classical Langevin function. */
 function brillouin(J: number, x: number) {
@@ -17,10 +17,12 @@ export function meanFieldM(J: number, t: number, h = 0, iters = 1500) {
 const JS: Record<string, number> = { "1/2": 0.5, "1": 1, "3/2": 1.5, "2": 2, "7/2": 3.5, "∞ (classical)": Infinity };
 
 export function mount(root: HTMLElement) {
-  const s = { jn: "1/2", h: 0 };
+  const s = { jn: "1/2", h: 0, t: 0.6 };
+  const rig = bench(root, () => import("../scenes/spins"), { kind: "cube" as const, n: 5, afm: false, m: 1 }, { title: "A ferromagnet, atom by atom", line: "Each spin feels the average of the others. Pass T_C and the agreement breaks down." });
   const row = controls(root);
   select(row, "Spin J", Object.keys(JS), s.jn, (v) => { s.jn = v; draw(); });
   slider(row, "Applied field h (units of the saturated molecular field)", 0, 0.2, 0.005, s.h, (v) => { s.h = v; draw(); }, (v) => v.toFixed(3));
+  slider(row, "Temperature T / T_C of the crystal shown", 0.02, 1.6, 0.01, s.t, (v) => { s.t = v; draw(); }, (v) => v.toFixed(2));
   const [t1, t2, t3] = tabs(root, ["Magnetisation", "Susceptibility", "Brillouin functions"], () => draw());
   const mp = new Plot(t1, { w: 760, h: 420, x: [0, 1.6], y: [0, 1.05], title: "Spontaneous magnetisation m = M/M_s", xLabel: "T / T_C (mean field)", yLabel: "m" });
   const cp = new Plot(t2, { w: 760, h: 400, x: [1, 3], y: [0, 2], title: "Inverse susceptibility above T_C", xLabel: "T / T_C", yLabel: "1/χ (reduced units)" });
@@ -29,7 +31,7 @@ export function mount(root: HTMLElement) {
   note(root, "Weiss's molecular field makes each spin feel the average magnetisation of its neighbours, so magnetisation feeds back on itself and appears spontaneously below T_C. The theory reproduces the overall shape but rises too steeply at T_C and overestimates T_C itself: compare the exact 2D Ising solution, where fluctuations matter most. A small field rounds the transition away.");
   const tcRatio = 2 / Math.log(1 + Math.SQRT2) / 4; // exact 2D Ising T_c over the mean-field T_c (square lattice)
   function draw() {
-    const J = JS[s.jn];
+    const J = JS[s.jn], m0 = Math.max(0, meanFieldM(J, s.t, s.h)); rig.set({ m: m0 });
     if (t1.classList.contains("on")) {
       const t = linspace(0.01, 1.6, 400);
       mp.clear();
@@ -38,6 +40,7 @@ export function mount(root: HTMLElement) {
       const ti = linspace(0.01, tcRatio * 0.9999, 300);
       mp.line(ti, ti.map((v) => (1 - Math.sinh(2 / (4 * v)) ** -4) ** 0.125), { color: C.pink, width: 2, dash: "6 4" });
       mp.legend([{ label: `mean field, J = ${s.jn}`, color: C.cyan }, ...(J !== 0.5 ? [{ label: "mean field, J = 1/2", color: C.muted, dash: "2 3" }] : []), { label: "exact 2D Ising (Onsager)", color: C.pink, dash: "6 4" }]);
+      mp.point(s.t, m0, { size: 6.5, color: C.amber });
       const mm = [0.5, 0.9, 0.99].map((v) => meanFieldM(J, v));
       stats(st, [["m at T = 0.5 T_C", mm[0].toFixed(3), "mean field"], ["m at 0.99 T_C", mm[2].toFixed(3), "≈ √3(1 − T/T_C)^{1/2} scaling for J = ½"], ["2D Ising T_C / mean field", tcRatio.toFixed(3), "fluctuations lower T_C by 43%"]]);
     } else if (t2.classList.contains("on")) {

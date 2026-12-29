@@ -5,6 +5,9 @@ import labs from "../../data/labs.json";
 import { PORTED } from "../../labs/registry";
 
 const live = labs.filter((l) => PORTED[l.id]).length;
+// labs with a lit 3D scene: those whose code sets up a bench or a 3D view, and the Hydrogen lab
+const code = import.meta.glob("../../labs/live/*.ts", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const in3D = new Set(["hydrogen_lab", ...Object.entries(code).filter(([, s]) => /\bbench\(|new View3D/.test(s)).map(([k]) => k.split("/").pop()!.replace(".ts", ""))]);
 ---
 <Base title="Lab bench" nav="labs" description="Every QSpace lab in one place.">
   <main class="wrap">
@@ -16,15 +19,16 @@ const live = labs.filter((l) => PORTED[l.id]).length;
     <div class="filters" id="filters">
       <button class="on" data-p="all">All</button>
       {parts.map((p) => <button data-p={p.key} style={`--h:${p.hue}`}>{p.short}</button>)}
-      <button data-p="live">● Live in browser</button>
+      <button data-p="3d">◆ In 3D</button>
+      {live !== labs.length && <button data-p="live">● Live in browser</button>}
     </div>
     <div class="labgrid" id="bench">
       {labs.map((l) => (
-        <a class:list={["labtile", { live: PORTED[l.id] }]} data-part={l.part} href={PORTED[l.id] ? `${l.home.url}#lab-${l.id}` : `${l.home.url}#the-experiment`} style={`--h:${l.hue}`}>
+        <a class:list={["labtile", { live: PORTED[l.id] }]} data-part={l.part} data-3d={in3D.has(l.id) ? "1" : undefined} href={PORTED[l.id] ? `${l.home.url}#lab-${l.id}` : `${l.home.url}#the-experiment`} style={`--h:${l.hue}`}>
           <div class="gl" set:html={l.icon} />
           <div class="n">{l.name}</div>
           <div class="l">{l.line}</div>
-          <div class="tag"><i></i>{l.home.title}{PORTED[l.id] ? <b>Live</b> : <b class="cl">Classic</b>}</div>
+          <div class="tag"><i></i>{l.home.title}{!PORTED[l.id] ? <b class="cl">Classic</b> : in3D.has(l.id) ? <b class="d3">3D</b> : <b>Live</b>}</div>
         </a>
       ))}
     </div>
@@ -37,7 +41,7 @@ const live = labs.filter((l) => PORTED[l.id]).length;
       if (!b) return;
       bar.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
       const p = b.dataset.p;
-      tiles.forEach((t) => { t.hidden = !(p === "all" || (p === "live" ? t.classList.contains("live") : t.dataset.part === p)); });
+      tiles.forEach((t) => { t.hidden = !(p === "all" || (p === "live" ? t.classList.contains("live") : p === "3d" ? t.dataset["3d"] === "1" : t.dataset.part === p)); });
     });
   </script>
 </Base>

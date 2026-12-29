@@ -31,6 +31,9 @@ within a few minutes. If a build fails, the live site stays as it was and the lo
 | `src/layouts/` | Page shell (`Base`) and the chapter page (`ChapterLayout`) |
 | `src/components/` | Callouts, figures, glossary terms and the labs |
 | `src/labs/registry.ts` | Which labs run in the browser; any other lab links to classic QSpace |
+| `src/labs/live/` | One file per lab: its physics, controls and charts |
+| `src/labs/scenes/` | 3D apparatus shown above a lab's controls, one file per scene |
+| `src/labs/kit.ts`, `gl.ts`, `bench.ts` | Building blocks: controls and charts, the shared WebGL renderer, and the parts for 3D scenes |
 | `src/scripts/` | Shared physics code (e.g. exact hydrogen orbitals) |
 | `tools/export_streamlit.py` | Regenerates the chapters and data files from the Streamlit repo |
 
@@ -56,3 +59,13 @@ The chapter that hosts it, the lab bench and the home page pick it up automatica
    in `solid.ts`, `chem.ts`, `qm.ts` and `qft.ts` next to it.
 2. Describe it in `src/data/web-labs.json` (title, one line, icon, host chapters).
 3. Run `python tools/add_web_labs.py`. Regenerating the chapters keeps these labs.
+
+## Giving a lab a 3D bench
+
+1. Write `src/labs/scenes/<name>.ts`, exporting `build(b, state)`. `b` is a `Bench` (see `bench.ts`): it has the optical table, lasers,
+   magnets, coils, detectors, meters, beams, sparks and name tags. Return `{ update(state), tick(t, dt) }`.
+2. In the lab, call `const rig = bench(panel, () => import("../scenes/<name>"), state, { title, line })` and then `rig.set({ … })`
+   whenever the numbers change. The scene must show the numbers the lab computes, never invented ones.
+
+Colours: labs name colours for paper (`C.cyan` and so on). `scr()` in `kit.ts` turns them into colours for the dark screens.
+Scenes load only when they come near the window, and a browser without WebGL simply does not show them.

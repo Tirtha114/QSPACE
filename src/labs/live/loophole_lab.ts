@@ -1,5 +1,5 @@
 // Cheat a Bell test: local models that fake a violation when particles go missing, or when the stations are too close.
-import { C, Plot, controls, el, linspace, note, rng, slider, stats, tabs, tex, verdict } from "../kit";
+import { C, Plot, bench, controls, el, linspace, note, rng, slider, stats, tabs, tex, verdict } from "../kit";
 
 export function mount(root: HTMLElement) {
   const [p1, p2, p3] = tabs(root, ["Fake it with lost particles", "Real detectors", "Locality: light cones"]);
@@ -40,6 +40,7 @@ export function mount(root: HTMLElement) {
   }
   {
     let eta = 0.85;
+    const r2 = Math.SQRT1_2, rig = bench(p2, () => import("../scenes/bell"), { a: [0, 45], b: [22.5, -22.5], E: [[r2, r2], [r2, -r2]], eta, honest: true }, { title: "Bell test with lossy counters", line: "A photon that is missed still counts, as +1. Lower the efficiency and S sinks below 2." });
     const row = controls(p2);
     slider(row, "Efficiency η of both detectors", 0.5, 1, 0.005, eta, (v) => { eta = v; draw(); }, (v) => `${(100 * v).toFixed(1)}%`);
     const pl = new Plot(p2, { w: 760, h: 340, x: [0.5, 1], y: [1.4, 3], title: "Honest CHSH with lossy detectors (no-click counted as +1)", xLabel: "detector efficiency η" });
@@ -54,7 +55,7 @@ export function mount(root: HTMLElement) {
       pl.hline(2, { color: C.text, label: "local bound 2" });
       pl.vline(2 / (1 + Math.SQRT2), { color: C.red, dash: "2 3", label: "82.8%" });
       pl.vline(2 / 3, { color: C.muted, dash: "2 3", label: "Eberhard 2/3" });
-      const S = Sq(eta);
+      const S = Sq(eta); rig.set({ eta });
       pl.point(eta, S, { size: 7, color: C.cyan, stroke: C.text });
       if (S > 2) verdict(vd, "win", `S = ${S.toFixed(3)} > 2 with η = ${(100 * eta).toFixed(1)}%: the detection loophole is closed.`);
       else verdict(vd, "lose", `S = ${S.toFixed(3)} ≤ 2 with η = ${(100 * eta).toFixed(1)}%: losses hide the violation; a local model can explain the data.`);

@@ -1,5 +1,5 @@
 // BB84: send random qubits in random bases, let Eve listen in, and see her footprint in the error rate.
-import { C, Plot, button, controls, el, linspace, note, rng, slider, stats, tabs } from "../kit";
+import { C, Plot, bench, button, controls, el, linspace, note, rng, slider, stats, tabs } from "../kit";
 
 const h2 = (q: number) => (q <= 0 || q >= 1 ? 0 : -q * Math.log2(q) - (1 - q) * Math.log2(1 - q));
 /** Error rate in sifted rounds: intercept–resend on a fraction f, bit-flip noise e. */
@@ -21,6 +21,7 @@ function simulate(n: number, f: number, e: number, seed: number) {
 
 export function mount(root: HTMLElement) {
   const s = { n: 2000, f: 0, e: 0.01, seed: 7 };
+  const rig = bench(root, () => import("../scenes/qkd"), { rounds: [] as ReturnType<typeof simulate>["rounds"], q: 0, f: 0 }, { title: "Quantum key distribution", line: "The same photons as in the table below, one at a time. Let Eve listen and watch the error rate." });
   const row = controls(root);
   slider(row, "Qubits sent", 200, 5000, 100, s.n, (v) => { s.n = v; draw(); });
   slider(row, "Fraction Eve intercepts", 0, 1, 0.05, s.f, (v) => { s.f = v; draw(); }, (v) => v.toFixed(2));
@@ -34,7 +35,7 @@ export function mount(root: HTMLElement) {
   note(root, "Whenever Eve guesses the wrong basis she resends the wrong kind of state, and Bob then gets a random result. That happens in a quarter of the rounds she touches, so full interception shows up as a 25% error rate. Channel noise looks the same to Alice and Bob, so they must assume every error is Eve's and shorten the key accordingly: above about 11% nothing secure is left.");
   const KET = ["|0⟩", "|1⟩", "|+⟩", "|−⟩"], ff = linspace(0, 1, 101);
   function draw() {
-    const res = simulate(s.n, s.f, s.e, s.seed);
+    const res = simulate(s.n, s.f, s.e, s.seed); rig.set({ rounds: res.rounds, q: res.q, f: s.f });
     stats(st, [["Sifted rounds", `${res.sift} / ${s.n}`, "bases matched, about half"], ["Observed error rate", `${(100 * res.q).toFixed(1)}%`, `theory ${(100 * qber(s.f, s.e)).toFixed(1)}%`], ["Raw key bits", String(res.key), "sifted rounds not used for checking"], ["Secure fraction", Math.max(0, 1 - 2 * h2(res.q)).toFixed(2), "1 − 2h(Q), zero above ~11%"]]);
     if (t1.classList.contains("on")) {
       tbl.innerHTML = `<table class="res"><tr><th></th><th>Alice sends</th><th>Eve</th><th>Bob's basis</th><th>Bob's bit</th><th>Kept?</th><th>Agrees with Alice?</th></tr>${res.rounds.slice(0, 16).map((q, i) => `<tr><td>${i + 1}</td><td>${KET[q.aBit + 2 * q.aBasis]}</td><td>${q.eve ? `measures ${"ZX"[q.eBasis]}` : "—"}</td><td>${"ZX"[q.bBasis]}</td><td>${q.bBit}</td><td>${q.keep ? "yes" : "discard"}</td><td>${q.keep ? (q.aBit === q.bBit ? "✓" : `<span style="color:${C.pink}">✗</span>`) : ""}</td></tr>`).join("")}</table>`;

@@ -1,5 +1,5 @@
 // Electrical transport: resistivity from phonons and impurities, the Lorenz ratio, and the shifted Fermi sea.
-import { C, Plot, controls, el, linspace, note, player, select, slider, stats, tabs } from "../kit";
+import { C, Plot, bench, controls, el, linspace, note, player, select, slider, stats, tabs } from "../kit";
 import { SI, sci, simpson } from "../solid";
 import { sommerfeld } from "./free_electron_lab";
 
@@ -16,6 +16,7 @@ export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Resistance and heat flow", "A shifted Fermi sea"]);
   {
     const s = { m: "Cu", imp: 0.02, T: 20 };
+    const rig = bench(p1, () => import("../scenes/cold_wire"), { rho: 0.02, T: 20, ph: 0, imp: 0.02, name: "Cu", txt: "" }, { title: "A wire on a cold finger", line: "Shaking ions (amber) and foreign atoms (pink) cause resistance. Cold leaves only the second." });
     const row = controls(p1);
     select(row, "Metal", Object.keys(MET), s.m, (v) => { s.m = v; draw(); });
     slider(row, "Impurity resistivity (μΩ·cm)", 0, 1, 0.002, s.imp, (v) => { s.imp = v; draw(); }, (v) => v.toFixed(3));
@@ -32,12 +33,14 @@ export function mount(root: HTMLElement) {
       pl.line(T, ph, { color: C.pink, width: 2, dash: "7 4" }); pl.line(T, tot, { color: C.cyan, width: 3 }); pl.vline(s.T, { color: C.violet }); pl.point(s.T, at(s.T) + s.imp, { color: C.violet });
       pl.legend([{ label: "total", color: C.cyan }, { label: "phonons only", color: C.pink, dash: "7 4" }, { label: "∝ T⁵", color: C.amber, dash: "3 4" }, { label: "∝ T", color: C.green, dash: "3 4" }], "tl");
       lp.clear(); lp.hline(1, { color: C.muted }); lp.line(T, T.map(lor), { color: C.violet, width: 3 }); lp.point(s.T, lor(s.T), { color: C.violet });
+      rig.set({ rho: at(s.T) + s.imp, T: s.T, ph: at(s.T), imp: s.imp, name: s.m, txt: at(s.T) + s.imp < 0.01 ? sci(at(s.T) + s.imp, 2) : (at(s.T) + s.imp).toFixed(3) });
       const f = sommerfeld(s.m), rho = at(s.T) + s.imp, slope = Math.log(at(s.T * 1.02) / at(s.T / 1.02)) / Math.log(1.02 ** 2), mfp = (f.vF * f.tau * r273) / rho;
       stats(st, [["Resistivity", `${rho < 0.01 ? sci(rho, 2) : rho.toFixed(3)} μΩ·cm`, `at ${s.T} K`], ["Phonon part grows as", `T^${slope.toFixed(2)}`, "5 when cold, 1 when warm"], ["Mean free path", mfp > 1e-6 ? `${(mfp * 1e6).toFixed(1)} μm` : `${(mfp * 1e9).toFixed(0)} nm`, "at this temperature"], ["ρ(300 K)/ρ(4 K)", ((at(300) + s.imp) / (at(4) + s.imp)).toFixed(0), "residual ratio: a purity test"]]);
     }
     draw();
   }
   const s = { E: 0.5, tau: 1, f: 0 }, ton = 60, N = 140; // times in units of 0.05 τ₀
+  const rig2 = bench(p2, () => import("../scenes/fermi_sphere"), { t: 0.004, mu: 1, shift: 0, name: "" }, { title: "The whole sea slides", line: "Blue: states that stay filled. Pink: newly filled at the front. Press play, or move the slider." });
   const row = controls(p2);
   slider(row, "Electric field (exaggerated)", 0, 1, 0.05, s.E, (v) => { s.E = v; draw(); }, (v) => v.toFixed(2));
   slider(row, "Relaxation time τ (relative)", 0.3, 2, 0.1, s.tau, (v) => { s.tau = v; draw(); }, (v) => v.toFixed(1));
@@ -51,7 +54,7 @@ export function mount(root: HTMLElement) {
   note(p2, "The field pushes every electron the same way, so the whole sphere slides. Collisions carry electrons from its leading edge (pink) back to the empty trailing edge (blue), and the two effects balance. Switch the field off and the shift fades away in about one τ. Only electrons at the surface change places: a metal's conductivity belongs to its Fermi surface.");
   const tt = linspace(0, 7, 300);
   function draw() {
-    const t = s.f * 0.05, d = shift(t, s.E, s.tau), th = linspace(0, 2 * Math.PI, 160);
+    const t = s.f * 0.05, d = shift(t, s.E, s.tau); rig2.set({ shift: d }); const th = linspace(0, 2 * Math.PI, 160);
     pl.clear(); pl.poly(th.map((a) => d + Math.cos(a)), th.map(Math.sin), { fill: "rgba(209,73,91,.35)" }); pl.poly(th.map(Math.cos), th.map(Math.sin), { fill: "rgba(31,111,168,.35)" });
     const A = Math.acos(d / 2), right = linspace(-A, A, 80), left = linspace(Math.PI - A, Math.PI + A, 80);
     pl.poly([...right.map((a) => Math.cos(a)), ...left.map((a) => d + Math.cos(a))], [...right.map(Math.sin), ...left.map(Math.sin)], { fill: "#d5dbe3" }); // overlap of the two discs

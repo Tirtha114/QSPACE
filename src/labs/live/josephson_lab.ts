@@ -1,5 +1,5 @@
 // Josephson junction: integrate the RSJ model, irradiate it with microwaves, and interfere two junctions in a SQUID.
-import { C, Plot, controls, el, linspace, note, select, slider, stats, tabs } from "../kit";
+import { C, Plot, bench, controls, el, linspace, note, select, slider, stats, tabs } from "../kit";
 
 const cache = new Map<string, { i: number[]; v: number[] }>();
 /** Overdamped RSJ junction dφ/dτ = i + i_ac sin Ωτ − sin φ, by RK4; returns the time-averaged voltage for each bias. */
@@ -26,6 +26,7 @@ export function mount(root: HTMLElement) {
   const [t1, t2] = tabs(root, ["I–V and Shapiro steps", "SQUID interference"], (k) => { if (k === 1) drawS(); });
   {
     const s = { iac: 0.8, om: 0.8 };
+    const rig = bench(t1, () => import("../scenes/junction"), { i: [] as number[], v: [] as number[], ...s }, { title: "One Josephson junction", line: "The current is swept up and down. Under microwaves the voltage climbs in steps." });
     const row = controls(t1);
     slider(row, "Microwave amplitude I_ac / I_c", 0, 2, 0.05, s.iac, (v) => { s.iac = v; draw(); }, (v) => v.toFixed(2), true);
     slider(row, "Drive frequency Ω (units of 2eI_cR/ħ)", 0.3, 2, 0.05, s.om, (v) => { s.om = v; draw(); }, (v) => v.toFixed(2), true);
@@ -34,7 +35,7 @@ export function mount(root: HTMLElement) {
     note(t1, "Without microwaves the junction carries supercurrent up to I_c at zero voltage, then follows V = R√(I² − I_c²). Under irradiation the phase locks to the drive and the current is flat over a range of bias at voltages V = nhf/2e: Shapiro steps, whose positions depend only on frequency and fundamental constants. Arrays of such junctions define the volt.");
     const vv = linspace(0, 3, 200);
     function draw() {
-      const { i, v } = rsjIV(s.iac, s.om);
+      const { i, v } = rsjIV(s.iac, s.om); rig.set({ i, v, ...s });
       pl.clear();
       for (let n = 1; n < 6; n++) if (n * s.om < 3) pl.vline(n * s.om, { color: C.amber, width: 1, dash: "2 3" });
       pl.line(vv, vv.map((x) => Math.sqrt(1 + x * x)), { color: C.muted, width: 1.5, dash: "2 3" });
@@ -47,6 +48,7 @@ export function mount(root: HTMLElement) {
     draw();
   }
   const q = { asym: 0, mode: "DC SQUID (two junctions)" };
+  const rig2 = bench(t2, () => import("../scenes/squid"), { asym: 0, dc: true }, { title: "A SQUID", line: "Flux through the hole puts the two arms in and out of step. Brighter dots: more supercurrent." });
   const row = controls(t2);
   slider(row, "Junction asymmetry (I₁ − I₂)/(I₁ + I₂)", 0, 0.9, 0.05, q.asym, (v) => { q.asym = v; drawS(); }, (v) => v.toFixed(2));
   select(row, "Device", ["DC SQUID (two junctions)", "Single wide junction (Fraunhofer)"], q.mode, (v) => { q.mode = v; drawS(); });
@@ -56,7 +58,7 @@ export function mount(root: HTMLElement) {
   const phi = linspace(-3, 3, 1200);
   function drawS() {
     if (!t2.classList.contains("on")) return;
-    const dc = q.mode.startsWith("DC"), i1 = 0.5 * (1 + q.asym), i2 = 0.5 * (1 - q.asym);
+    const dc = q.mode.startsWith("DC"), i1 = 0.5 * (1 + q.asym), i2 = 0.5 * (1 - q.asym); rig2.set({ asym: q.asym, dc });
     const ic = phi.map((f) => (dc ? Math.sqrt((i1 - i2) ** 2 + 4 * i1 * i2 * Math.cos(Math.PI * f) ** 2) : Math.abs(f === 0 ? 1 : Math.sin(Math.PI * f) / (Math.PI * f))));
     sp.o.title = dc ? "SQUID critical current: I_c(Φ) = √((I₁−I₂)² + 4I₁I₂cos²(πΦ/Φ₀))" : "Single junction: I_c(Φ) = I_c0 |sin(πΦ/Φ₀)/(πΦ/Φ₀)|";
     sp.clear();

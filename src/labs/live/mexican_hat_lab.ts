@@ -13,7 +13,7 @@ function ballPath(mu2: number, lam: number, ang: number, gamma = 0.35, T = 40, d
   }
   return out;
 }
-const HAT = [[20, 50, 77], [31, 111, 168], [207, 224, 238], [251, 243, 230]], HPOS = [0, 0.25, 0.6, 1];
+const HAT = [[40, 70, 190], [36, 140, 210], [60, 190, 180], [235, 190, 90]], HPOS = [0, 0.25, 0.6, 1];
 const hatColor = (u: number) => { let j = 0; while (j < 2 && u > HPOS[j + 1]) j++; const t = Math.max(0, Math.min(1, (u - HPOS[j]) / (HPOS[j + 1] - HPOS[j]))); return `rgb(${HAT[j].map((c, k) => Math.round(c + (HAT[j + 1][k] - c) * t)).join(",")})`; };
 
 export function mount(root: HTMLElement) {
@@ -25,26 +25,24 @@ export function mount(root: HTMLElement) {
     slider(row, "Which way the ball is nudged", 0, 359, 1, s.ang, (v) => { s.ang = v; draw(); }, (v) => `${v}°`);
     const [L, R] = cols(p1, [1.35, 1]);
     const v3 = new View3D(L, 480, { sphere: false });
-    v3.el = 0.4;
+    v3.el = 0.7;
     const sp = new Plot(R, { w: 380, h: 260, x: [-2.6, 2.6], y: [-1.3, 3], title: "A slice through the middle", xLabel: "φ₁", yLabel: "V" });
     const st = el("div", "", R), vd = el("div", "", p1);
-    const g = linspace(-2.6, 2.6, 41), rr = linspace(-2.6, 2.6, 300);
-    // screen coordinates: φ in [−2.6, 2.6] → [−1, 1]; V in [−1.2, 4] → a box 0.55 as tall
-    const P = (x: number, y: number, z: number): V3 => [x / 2.6, y / 2.6, (Math.min(z, 4) - 1.4) * 0.2115];
+    const rr = linspace(-2.6, 2.6, 300);
+    // screen coordinates: distances shrink by 2.25; heights V are stretched a little so the crown shows
+    const P = (x: number, y: number, z: number): V3 => [x / 2.25, y / 2.25, (Math.min(z, 4) + 0.3) * 0.5];
     function draw() {
       const mu2 = 1 - s.T * s.T, v = Math.sqrt(Math.max(mu2, 0) / (2 * lam)), V = (x: number, y: number) => { const r2 = x * x + y * y; return -mu2 * r2 + lam * r2 * r2; };
       v3.clear();
-      for (let i = 0; i < g.length; i++) for (let j = 0; j + 1 < g.length; j++) {
-        const za = V(g[j], g[i]), zb = V(g[j + 1], g[i]);
-        if (za < 4 || zb < 4) v3.line([P(g[j], g[i], za), P(g[j + 1], g[i], zb)], hatColor((Math.min(za, 4) + 1.2) / 5.2), 1.2);
-        const zc = V(g[i], g[j]), zd = V(g[i], g[j + 1]);
-        if (zc < 4 || zd < 4) v3.line([P(g[i], g[j], zc), P(g[i], g[j + 1], zd)], hatColor((Math.min(zc, 4) + 1.2) / 5.2), 1.2);
-      }
+      // the hat out to the height where its brim would start to hide the crown
+      let rim = 0.4; while (rim < 2.6 && (V(rim, 0) < 0.25 || rim < 0.75)) rim += 0.01;
+      const rs = linspace(0, rim, 60), th = linspace(0, 2 * Math.PI, 97);
+      v3.surface(rs.map((r) => th.map((a) => P(r * Math.cos(a), r * Math.sin(a), V(r, 0)))), rs.map((r) => th.map(() => hatColor((V(r, 0) + 1.05) / 1.5))));
       if (v > 0.05) { const t = linspace(0, 2 * Math.PI, 120); v3.line(t.map((a) => P(v * Math.cos(a), v * Math.sin(a), V(v, 0) + 0.02)), C.pink, 3, [6, 4]); }
       const path = ballPath(mu2, lam, (s.ang * Math.PI) / 180), end = path[path.length - 1];
       v3.line(path.map(([x, y]) => P(x, y, V(x, y) + 0.05)), C.amber, 3.5);
       v3.points([P(end[0], end[1], V(end[0], end[1]) + 0.12)], C.amber, 6);
-      v3.text(P(2.9, 0, -1.2), "φ₁"); v3.text(P(0, 2.9, -1.2), "φ₂"); v3.text(P(0, 0, 4.2), "V");
+      v3.text(P(2.9, 0, -0.9), "φ₁"); v3.text(P(0, 2.9, -0.9), "φ₂"); v3.text(P(0, 0, 0.9), "V");
       v3.draw();
       sp.clear();
       sp.line(rr, rr.map((x) => V(x, 0)), { color: C.cyan, width: 3 });

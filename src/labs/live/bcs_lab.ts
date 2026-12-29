@@ -1,5 +1,5 @@
 // BCS superconductor: the energy gap, its temperature dependence and the tunnelling spectrum.
-import { C, Plot, cols, controls, el, linspace, note, slider, stats, tabs } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, note, slider, stats, tabs } from "../kit";
 
 const KB_MEV = 0.08617333;
 /** Δ(T)/Δ(0): an accurate interpolation of the BCS gap equation solution. */
@@ -13,6 +13,7 @@ function csqrt(re: number, im: number): [number, number] {
 export function mount(root: HTMLElement) {
   const [p] = tabs(root, [""]);
   const s = { Tc: 9.2, tr: 0.3, g: 0.05 };
+  const rig = bench(p, () => import("../scenes/levitation"), { t: s.tr, Tc: s.Tc, gap: bcsGap(s.tr) }, { title: "Magnet over a superconductor", line: "Warm the disc past T_c and the magnet drops. Blue lines: its field, kept out of the cold disc." });
   const row = controls(p);
   slider(row, "Critical temperature T_c (K)", 1, 100, 0.1, s.Tc, (v) => { s.Tc = v; draw(); }, (v) => v.toFixed(1));
   slider(row, "Temperature T / T_c", 0, 1.2, 0.01, s.tr, (v) => { s.tr = v; draw(); }, (v) => v.toFixed(2));
@@ -25,6 +26,7 @@ export function mount(root: HTMLElement) {
   const ts = linspace(0, 1.2, 300);
   function draw() {
     const d0 = 1.764 * KB_MEV * s.Tc, d = d0 * bcsGap(s.tr);
+    rig.set({ t: s.tr, Tc: s.Tc, gap: bcsGap(s.tr) });
     stats(st, [["Δ(0)", `${d0.toFixed(3)} meV`, "1.764 k_B T_c"], ["Δ(T)", `${d.toFixed(3)} meV`, `at T = ${(s.tr * s.Tc).toFixed(1)} K`], ["2Δ(0) / k_B T_c", "3.53", "universal BCS ratio"], ["State", s.tr < 1 ? "Superconducting" : "Normal metal", ""]]);
     gp.clear();
     gp.line(ts, ts.map(bcsGap), { color: C.cyan, width: 3, fill: "rgba(31,95,139,.12)" });

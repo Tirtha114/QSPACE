@@ -1,10 +1,11 @@
 // SSH chain: change the hopping pattern of a 1D chain and watch zero-energy edge states appear.
-import { C, Plot, cols, controls, el, linspace, slider, tabs, verdict } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, slider, tabs, verdict } from "../kit";
 import { symEig } from "../qm";
 
 export function mount(root: HTMLElement) {
   const [p] = tabs(root, [""]);
   const s = { v: 0.5, w: 1, N: 20 };
+  const rig = bench(p, () => import("../scenes/lattice"), { kind: "ssh" as const, prof: [] as number[], bonds: [s.v, s.w] as [number, number] }, { title: "A chain with strong and weak bonds", line: "Thick rods are strong bonds. The glow is the state nearest zero energy. Make w larger than v." });
   const row = controls(p);
   slider(row, "Intra-cell hopping v", 0, 2, 0.05, s.v, (x) => { s.v = x; draw(); }, (x) => x.toFixed(2));
   slider(row, "Inter-cell hopping w", 0, 2, 0.05, s.w, (x) => { s.w = x; draw(); }, (x) => x.toFixed(2));
@@ -29,7 +30,7 @@ export function mount(root: HTMLElement) {
     const zero = E.map((e) => Math.abs(e) < 0.05 * Math.max(v, w, 1e-3));
     sp.setRange([-1, n], [-lim, lim]); sp.clear();
     E.forEach((e, i) => sp.point(i, e, { size: 4, color: zero[i] ? C.amber : C.violet, stroke: "none" }));
-    const prof = V.map((r) => r[i0] ** 2), sites = prof.map((_, i) => i);
+    const prof = V.map((r) => r[i0] ** 2); rig.set({ prof, bonds: [v, w] as [number, number] }); const sites = prof.map((_, i) => i);
     pp.o.title = `|ψ|² of the state closest to E = 0 (E = ${E[i0] >= 0 ? "+" : "−"}${Math.abs(E[i0]).toExponential(2)})`;
     pp.setRange([-0.6, n - 0.4], [0, Math.max(...prof) * 1.1]); pp.clear();
     pp.bars(sites, prof, { colors: sites.map((i) => (i % 2 ? C.pink : C.cyan)), barWidth: 0.9 });

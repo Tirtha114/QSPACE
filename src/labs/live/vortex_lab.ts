@@ -1,5 +1,5 @@
 // Ginzburg–Landau theory: one vortex, the energy of a normal–superconducting wall, and the vortex lattice.
-import { C, Plot, cols, controls, el, linspace, note, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, note, slider, stats, tabs, verdict } from "../kit";
 import { inkColor } from "../qm";
 import { besselK, solveTri } from "../solid";
 
@@ -78,13 +78,15 @@ export function mount(root: HTMLElement) {
     stats(st2, [["Wall energy δ", `${w.delta.toFixed(3)} λ`.replace("-", "−"), "in units of μ₀H_c²/2 per area"], ["Coherence length", `ξ = ${xi.toFixed(2)} λ`, "how fast ψ can change"]]);
     if (Math.abs(k2 - Math.SQRT1_2) < 0.012) verdict(vd2, "info", "<b>The dividing line.</b> The wall costs nothing."); else if (w.delta > 0) verdict(vd2, "info", "<b>Type I.</b> Walls cost energy: the field is shut out completely until superconductivity collapses. Lead, tin, aluminium."); else verdict(vd2, "win", "<b>Type II.</b> Walls pay for themselves: the field enters as vortices. Niobium, all magnet wire, all high-temperature superconductors.");
   }
-  let B = 1, ang = 60; const row3 = controls(p3);
+  let B = 1, ang = 60;
+  const rig = bench(p3, () => import("../scenes/vortex_slab"), { a: 40, ang: 60, B: 1 }, { title: "Vortices in a superconductor", line: "Each tube carries one flux quantum, with a current round it. More field: more tubes, not bigger ones." });
+  const row3 = controls(p3);
   slider(row3, "Magnetic field (tesla)", 0.1, 10, 0.1, B, (v) => { B = v; drawL(); }, (v) => v.toFixed(1)); slider(row3, "Angle of the lattice", 60, 90, 1, ang, (v) => { ang = v; drawL(); }, (v) => `${v}°`);
-  const [A2, B2] = cols(p3, [1.1, 1]), hp = new Plot(A2, { w: 440, h: 440, x: [0, 150], y: [0, 150], title: "Superconducting electrons |ψ|² (white = none)", xLabel: "nanometres", margin: { l: 34, r: 26, t: 34, b: 46 } }), st3 = el("div", "", B2); hp.svg.classList.add("square");
-  note(B2, "Each white hole is a vortex with one flux quantum, so the field alone fixes how many there are. Vortices repel and settle into a regular pattern. The triangular one wins, but only by about 2%, so a crystal's own symmetry can turn it square. This solution holds just below the upper critical field, where Abrikosov found it in 1957.");
+  const [A2, B2] = cols(p3, [1.1, 1]), hp = new Plot(A2, { w: 440, h: 440, x: [0, 150], y: [0, 150], title: "Superconducting electrons |ψ|² (dark = none)", xLabel: "nanometres", margin: { l: 34, r: 26, t: 34, b: 46 } }), st3 = el("div", "", B2); hp.svg.classList.add("square");
+  note(B2, "Each dark hole is a vortex with one flux quantum, so the field alone fixes how many there are. Vortices repel and settle into a regular pattern. The triangular one wins, but only by about 2%, so a crystal's own symmetry can turn it square. This solution holds just below the upper critical field, where Abrikosov found it in 1957.");
   function drawL() {
     if (!p3.classList.contains("on")) return;
-    const th = (ang * Math.PI) / 180, a = Math.sqrt(2067.834 / B / Math.sin(th)), l = lattice(th, a), g = linspace(0, 150, 170); const z = g.map((y) => g.map((x) => l.at(x - 40, y - 40))), top = Math.max(...z.map((r) => Math.max(...r)));
+    const th = (ang * Math.PI) / 180, a = Math.sqrt(2067.834 / B / Math.sin(th)); rig.set({ a, ang, B }); const l = lattice(th, a), g = linspace(0, 150, 170); const z = g.map((y) => g.map((x) => l.at(x - 40, y - 40))), top = Math.max(...z.map((r) => Math.max(...r)));
     hp.clear(); hp.heat(g, g, z, (v) => inkColor(v * 0.75), top);
     stats(st3, [["Distance between vortices", `${a.toFixed(1)} nm`, "one flux quantum per cell"], ["Vortices in the picture", (22500 / (2067.834 / B)).toFixed(0), "150 nm × 150 nm"], ["Abrikosov's number β", l.beta.toFixed(4), "lowest wins: 1.1596 at 60°, 1.1803 at 90°"]]);
   }
