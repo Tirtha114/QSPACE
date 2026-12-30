@@ -2,7 +2,7 @@
 title: "Quantum Contextuality"
 key: "Quantum Contextuality"
 part: "foundations"
-order: 14
+order: 15
 summary: "The Kochen–Specker theorem explained from scratch: contexts, the assumptions, an 18-vector counting proof you can check by hand, the Peres–Mermin square worked out, the KCBS inequality, and contextuality as a resource for quantum computing."
 plain: "Suppose every measurement outcome were already written into the system before you looked, like answers on a hidden sheet, and the answer to one question did not depend on which other questions you asked alongside it. In three or more dimensions quantum mechanics rules this out. The proof is a simple counting argument: you would need to fill an odd number of boxes using items that each cover exactly two boxes. No hidden answer sheet can reproduce the quantum predictions."
 refs: ["Lecture notes, *Quantum Foundations* (course notes used for this site)", "A. Cabello, J. M. Estebaranz and G. García-Alcaine, Phys. Lett. A 212, 183 (1996)", "N. D. Mermin, 'Hidden variables and the two theorems of John Bell', Rev. Mod. Phys. 65, 803 (1993)", "C. Budroni, A. Cabello, O. Gühne, M. Kleinmann and J.-Å. Larsson, 'Kochen–Specker contextuality', Rev. Mod. Phys. 94, 045007 (2022)", "V. Scarani, *Bell Nonlocality* (Oxford University Press, 2019), Appendix D (LV models for single systems; §D.3 contextuality)"]

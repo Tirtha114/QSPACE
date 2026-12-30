@@ -2,7 +2,7 @@
 title: "Quantum Nonlocality"
 key: "Quantum Nonlocality"
 part: "foundations"
-order: 17
+order: 18
 summary: "Three nested families of correlations (local, quantum, no-signalling), the PR box, Tsirelson's bound proved step by step, Fine's theorem, inequalities beyond CHSH, and how the quantum set is mapped out."
 plain: "Correlations between two separated parties come in three nested families. Local ones can be produced by shared instructions. Quantum ones can be produced with entanglement and go further. No-signalling ones only forbid sending messages, and go further still, all the way to an imaginary 'PR box' that wins the CHSH game every time. Quantum theory stops at a precise limit, 2√2, proved here with a neat sum-of-squares trick. Why nature stops exactly there is one of the deep open questions."
 refs: ["V. Scarani, *Bell Nonlocality* (Oxford University Press, 2019), ch. 2 (§2.2–2.5), ch. 4, ch. 6 (the set of quantum behaviours, NPA) and ch. 9 (no-signalling polytope, PR box)", "N. Brunner, D. Cavalcanti, S. Pironio, V. Scarani and S. Wehner, 'Bell nonlocality', Rev. Mod. Phys. 86, 419 (2014)", "S. Popescu and D. Rohrlich, Found. Phys. 24, 379 (1994)", "M. Navascués, S. Pironio and A. Acín, Phys. Rev. Lett. 98, 010401 (2007)", "Lecture notes, *Quantum Foundations* (course notes used for this site)"]

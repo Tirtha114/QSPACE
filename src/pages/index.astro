@@ -3,11 +3,18 @@ import Base from "../layouts/Base.astro";
 import HeroCloud from "../components/HeroCloud.astro";
 import parts from "../data/parts.json";
 import labs from "../data/labs.json";
-import { PORTED } from "../labs/registry";
 
 const nChapters = parts.reduce((s, p) => s + p.chapters.length, 0);
 const first = parts[0].chapters[0];
-const featured = labs.filter((l) => PORTED[l.id]);
+const fresh = ["photoelectric_lab", "laser_lab", "mri_lab", "transistor_lab", "surface_code_lab", "particle_lab", "bec_lab", "molecule_builder_lab"].map((id) => labs.find((l) => l.id === id)!).filter(Boolean);
+const ways: [string, string, string, string][] = [
+  ["/paths/", "Reading paths", "Nine routes through the library, from “I know nothing yet” to quantum computing.", "#1f6fa8"],
+  ["/cards/", "Flashcards and tests", "Learn the ideas for good, a few cards a day, and test yourself on each chapter.", "#2a8f66"],
+  ["/map/", "Map of ideas", "See which chapter needs which, and where you are.", "#7a4fb0"],
+  ["/formulas/", "Formula sheet and glossary", "Every important formula and word, with a link to its explanation.", "#c4762a"],
+  ["/stories/", "People and stories", "Who found it, how, and what went wrong on the way.", "#d1495b"],
+  ["/teach/", "For teachers", "Lesson plans, worksheets to print, and labs to show in class.", "#3a7d8c"],
+];
 const sample = ["bloch_sphere", "chsh_game", "tunnelling_lab", "diagram_counter_lab", "josephson_lab", "ssh_lab"]
   .map((id) => labs.find((l) => l.id === id)).filter(Boolean).slice(0, 6);
 const showcase = sample.length >= 4 ? sample : labs.slice(0, 6);
@@ -23,13 +30,14 @@ const showcase = sample.length >= 4 ? sample : labs.slice(0, 6);
           <a class="btn solid" href={first.url}>Start reading →</a>
           <a class="btn" href="/labs/">Open the lab bench</a>
         </div>
+        <a id="continue" href="/" hidden></a>
         <div class="homestats"><div><b>{nChapters}</b>chapters</div><div><b>{labs.length}</b>labs</div><div><b>{parts.length}</b>parts</div></div>
       </div>
       <div class="hero-card"><HeroCloud /></div>
     </section>
 
     <section class="wrap">
-      <div class="shead"><h2>The library</h2><span>Nine parts, read in order or dip in anywhere</span></div>
+      <div class="shead"><h2>The library</h2><span>Ten parts, read in order or dip in anywhere</span></div>
       <div class="partgrid">
         {parts.map((p) => (
           <a class="partcard" href={`/${p.key}/`} style={`--h:${p.hue}`}>
@@ -38,30 +46,36 @@ const showcase = sample.length >= 4 ? sample : labs.slice(0, 6);
             <p>{p.blurb}</p>
             <ul>{p.chapters.slice(0, 4).map((c) => <li>{c.title}</li>)}</ul>
             <div class="meta">{p.chapters.length} chapters · {new Set(p.chapters.flatMap((c) => c.labs)).size} labs <span>→</span></div>
+            <div class="partbar" data-chs={p.chapters.map((c) => c.url).join(" ")} hidden></div>
           </a>
         ))}
       </div>
     </section>
 
-    {featured.length > 0 && (
-      <section class="wrap">
-        <div class="shead"><h2>Runs in your browser</h2><span>Labs rebuilt for the new QSpace react instantly</span></div>
-        <div class="labgrid">
-          {featured.map((l) => (
-            <a class="labtile live" href={`${l.home.url}#lab-${l.id}`} style={`--h:${l.hue}`}>
-              <div class="gl" set:html={l.icon} /><div class="n">{l.name}</div><div class="l">{l.line}</div>
-              <div class="tag"><i></i>{l.home.title}<b>Live</b></div>
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
+    <section class="wrap">
+      <div class="shead"><h2>Learn your way</h2><a href="/study/">All study tools →</a></div>
+      <div class="partgrid">
+        {ways.map(([url, name, text, hue]) => <a class="partcard" href={url} style={`--h:${hue}`}><div class="name">{name}</div><p>{text}</p></a>)}
+      </div>
+    </section>
 
     <section class="wrap">
-      <div class="shead"><h2>From the lab bench</h2><a href="/labs/">All {labs.length} labs →</a></div>
+      <div class="shead"><h2>New on the lab bench</h2><a href="/labs/">All {labs.length} labs →</a></div>
+      <div class="labgrid">
+        {fresh.map((l) => (
+          <a class="labtile live" href={`/labs/${l.id}/`} style={`--h:${l.hue}`}>
+            <div class="gl" set:html={l.icon} /><div class="n">{l.name}</div><div class="l">{l.line}</div>
+            <div class="tag"><i></i>{l.home.title}<b class="d3">New</b></div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="shead"><h2>Favourites</h2><span>Good places to begin</span></div>
       <div class="labgrid">
         {showcase.map((l) => (
-          <a class="labtile" href={PORTED[l!.id] ? `${l!.home.url}#lab-${l!.id}` : l!.home.url} style={`--h:${l!.hue}`}>
+          <a class="labtile" href={`/labs/${l!.id}/`} style={`--h:${l!.hue}`}>
             <div class="gl" set:html={l!.icon} /><div class="n">{l!.name}</div><div class="l">{l!.line}</div>
             <div class="tag"><i></i>{l!.home.title}</div>
           </a>

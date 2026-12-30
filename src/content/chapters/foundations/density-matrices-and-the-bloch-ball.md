@@ -2,7 +2,7 @@
 title: "Density Matrices and the Bloch Ball"
 key: "Density Matrices and the Bloch Ball"
 part: "foundations"
-order: 9
+order: 10
 summary: "How to describe a system when we are not sure which state it is in: density matrices, which matrices qualify, one matrix with many recipes, the Bloch ball, and the state of one part of a pair."
 plain: "Often we do not know exactly which state a system is in: a machine might prepare one state or another depending on a coin toss. The density matrix packages that uncertainty into a single matrix that still gives every measurement probability. Surprisingly, very different recipes can give the same density matrix, and then no experiment can ever tell them apart. For one qubit, all density matrices fill a solid ball: the pure states sit on its surface and the completely random state at its centre."
 refs: ["M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), §2.4 (density operator) and §2.4.3 (reduced density operator)", "V. Scarani, *Bell Nonlocality* (Oxford University Press, 2019), Appendix C (states, entanglement, POVMs)", "Lecture notes, *Quantum Foundations* (course notes used for this site)"]

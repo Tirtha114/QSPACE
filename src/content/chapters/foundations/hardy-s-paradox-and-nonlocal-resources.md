@@ -2,7 +2,7 @@
 title: "Hardy’s Paradox and Nonlocal Resources"
 key: "Hardy's Paradox and Nonlocal Resources"
 part: "foundations"
-order: 18
+order: 19
 summary: "Hardy's all-or-nothing Bell test and its 9% quantum maximum, why every pure entangled state is nonlocal, the Horodecki formula for two qubits, entangled states with local models, and why nonlocality and entanglement are different resources."
 plain: "Hardy found a Bell test in which a single kind of event, if it ever happens, already rules out every local explanation: no inequality and no averaging, just a coincidence that local instructions forbid. Quantum mechanics makes it happen about one time in eleven. More broadly, every entangled pure state violates some Bell inequality, but some entangled mixed states never do, at least in simple tests. Entanglement and nonlocality turn out to be related but different things."
 refs: ["V. Scarani, *Bell Nonlocality* (Oxford University Press, 2019), ch. 3 (§3.3, mixed entangled states as nonlocal resources), ch. 4 (§4.4, Hardy's test) and Appendix G.2", "L. Hardy, 'Nonlocality for two particles without inequalities for almost all entangled states', Phys. Rev. Lett. 71, 1665 (1993)", "R. F. Werner, Phys. Rev. A 40, 4277 (1989)", "N. Brunner et al., 'Bell nonlocality', Rev. Mod. Phys. 86, 419 (2014)"]

@@ -1,0 +1,18 @@
+{
+ "parts": [
+  {"key": "light", "title": "Light, Heat and Particles", "short": "Light and particles", "roman": "X", "hue": "#6d7d1f",
+   "blurb": "From the experiments that started quantum physics to its newest tools: quantum statistics and heat engines, photons one by one, lasers, matter a billionth of a degree above absolute zero, atomic clocks and sensors, and the nucleus and its particles."}
+ ],
+ "chapters": [
+  {"part": "foundations", "slug": "maths-refresher", "at": 1},
+  {"part": "light", "slug": "the-experiments-that-started-it", "at": 1},
+  {"part": "light", "slug": "quantum-statistical-mechanics", "at": 2},
+  {"part": "light", "slug": "quantum-thermodynamics", "at": 3},
+  {"part": "light", "slug": "quantum-optics", "at": 4},
+  {"part": "light", "slug": "lasers", "at": 5},
+  {"part": "light", "slug": "cold-atoms-and-condensates", "at": 6},
+  {"part": "light", "slug": "quantum-sensing", "at": 7},
+  {"part": "light", "slug": "nuclear-physics", "at": 8},
+  {"part": "light", "slug": "particle-physics", "at": 9}
+ ]
+}

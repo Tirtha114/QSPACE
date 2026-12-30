@@ -6,7 +6,7 @@ order: 4
 summary: "Why non-orthogonal states cannot be told apart, the no-cloning theorem with proof and its limits, optimal (Helstrom) discrimination, and the trace distance and fidelity."
 plain: "If someone hands you a qubit that is either in state A or state B, you can identify it reliably only if A and B are perfectly opposite. Otherwise every test sometimes fails. A related rule: there is no machine that copies an unknown quantum state. Both facts are the basis of quantum cryptography, because an eavesdropper can't copy what flies past and can't read it without leaving traces."
 refs: ["M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), Box 12.1, §2.2.4 and ch. 9", "V. Vedral, *Introduction to Quantum Information Science* (Oxford, 2006), ch. 5", "Lecture notes, *Quantum Information Theory* (course notes and assignments used for this site)"]
-labs: []
+labs: ["cloning_lab"]
 minutes: 4
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=distinguishability-and-no-cloning"
 ---

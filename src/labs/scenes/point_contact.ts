@@ -1,0 +1,8 @@
+// A split-gate device seen from above: electron sheet, two gates, and the computed flow as a glowing picture.
+import { mat, type Bench } from "../bench";
+
+export interface S { w: number; modes: number; img: number[][] }
+export function build(b: Bench, s0: S) {
+  b.table(22, 13); b.view(0.12, 0.72, 11.6, [0, 0.5, 0]); b.box(8.6, 0.5, 5.6, mat.paint(0x2c343b, 0.5), [0, 0.3, 0], undefined, 0.06); const F = b.film(8.2, 5.1, 512, "#05090c"); F.obj.rotation.x = -Math.PI / 2; F.obj.position.y = 0.562; b.add(F.obj); const up = b.group([0, 0, 0]), dn = b.group([0, 0, 0]); for (const [g, s] of [[up, -1], [dn, 1]] as const) { b.box(1.5, 0.22, 2.2, mat.gold(), [0, 0.72, s * 1.62], g, 0.05); b.cyl(0.38, 0.22, mat.gold(), [0, 0.72, s * 0.55], g); b.box(0.76, 0.22, 0.3, mat.gold(), [0, 0.72, s * 0.62], g, 0.02); } for (const x of [-3.9, 3.9]) b.box(0.4, 0.24, 4.8, mat.copper(), [x, 0.7, 0], undefined, 0.04); const m = b.meter([0, 0.55, -3.9], 0, "Conductance", 3.4, 1.5); b.tag([0, 0.9, -1.6], "Gate", 26); b.tag([0, 0.9, 1.8], "Gate", 26); b.tag([-3.9, 0.9, 0], "Contact", 24); b.tag([3.9, 0.9, 0], "Contact", 24); let s = s0;
+  return { update(q: S) { s = q; const d = 0.1 + (q.w / 140) * 0.86; up.position.z = -d + 0.17; dn.position.z = d - 0.17; m.say(q.modes.toFixed(2), "lanes open"); const g = F.g, N = q.img[0]?.length ?? 0, M = q.img.length; g.globalCompositeOperation = "source-over"; g.fillStyle = "#05090c"; g.fillRect(0, 0, F.w, F.h); for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const v = q.img[j][i]; if (v < 0.02) continue; g.fillStyle = `rgba(${Math.round(60 + 150 * v)},${Math.round(150 + 100 * v)},255,${Math.min(1, 1.1 * v)})`; g.fillRect((i * F.w) / N, (j * F.h) / M, F.w / N + 1, F.h / M + 1); } F.dirty(); }, tick() { void s; } };
+}

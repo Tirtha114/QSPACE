@@ -6,7 +6,7 @@ Writes
   src/content/chapters/<part>/<chapter>.md   one Markdown file per chapter (KaTeX-ready)
   src/data/parts.json                        the nine parts and their chapters, in order
   src/data/labs.json                         every lab: names, icon, which chapters host it
-and then adds the web-only labs back with add_web_labs.py.
+and then adds the web-only chapters and labs back with add_web_chapters.py and add_web_labs.py.
 
 A chapter that already has a hand-made .mdx file is left alone: the .mdx wins.
 Re-run it whenever the Streamlit content changes; it is idempotent.
@@ -154,4 +154,5 @@ n_ch = sum(len(p["chapters"]) for p in parts_json)
 print(f"parts: {len(parts_json)}   chapters: {n_ch} ({written} written, {kept} hand-made kept)   labs: {len(labs_json)}")
 
 # labs that exist only on the web site are listed in src/data/web-labs.json: put them back in
+runpy.run_path(os.path.join(SITE, "tools", "add_web_chapters.py"))
 runpy.run_path(os.path.join(SITE, "tools", "add_web_labs.py"))

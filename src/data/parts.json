@@ -8,6 +8,16 @@
   "blurb": "A full course on what quantum theory says about reality, starting from zero: complex numbers, vectors, Hilbert space and matrices first, then states and measurements, ontological models, contextuality, Bell nonlocality, whether ψ is real, and the interpretations of quantum mechanics.",
   "chapters": [
    {
+    "slug": "maths-refresher",
+    "title": "Maths Refresher",
+    "key": "Maths Refresher",
+    "summary": "The school maths that the rest of the library uses: powers and logarithms, angles and waves, derivatives, integrals, a first differential equation, sums, and how to read physical formulas.",
+    "labs": [
+     "maths_lab"
+    ],
+    "url": "/foundations/maths-refresher/"
+   },
+   {
     "slug": "complex-numbers",
     "title": "Complex Numbers",
     "key": "Complex Numbers",
@@ -126,7 +136,8 @@
     "summary": "Two rules for change in one theory, the chain of measuring devices, Wigner's friend worked out with numbers, what decoherence explains and what it does not, and Maudlin's trilemma.",
     "labs": [
      "decoherence_lab",
-     "wigner_friend_lab"
+     "wigner_friend_lab",
+     "zeno_lab"
     ],
     "url": "/foundations/measurement-problem/"
    },
@@ -655,7 +666,9 @@
     "title": "Quantum Circuits and Universality",
     "key": "Quantum Circuits and Universality",
     "summary": "Classical logic and complexity classes (P, NP, BQP), the circuit model, CNOT and controlled gates, measuring in any basis, deferred measurement, universal gate sets, and the limits of quantum parallelism.",
-    "labs": [],
+    "labs": [
+     "circuit_lab"
+    ],
     "url": "/information/quantum-circuits-and-universality/"
    },
    {
@@ -673,7 +686,9 @@
     "title": "Distinguishability and No-Cloning",
     "key": "Distinguishability and No-Cloning",
     "summary": "Why non-orthogonal states cannot be told apart, the no-cloning theorem with proof and its limits, optimal (Helstrom) discrimination, and the trace distance and fidelity.",
-    "labs": [],
+    "labs": [
+     "cloning_lab"
+    ],
     "url": "/information/distinguishability-and-no-cloning/"
    },
    {
@@ -721,7 +736,9 @@
     "title": "The Quantum Fourier Transform and Shor’s Algorithm",
     "key": "Quantum Fourier Transform and Shor's Algorithm",
     "summary": "The quantum Fourier transform and its circuit, phase estimation, order finding with continued fractions, the reduction from factoring, a worked example, and what it takes to break RSA.",
-    "labs": [],
+    "labs": [
+     "shor_lab"
+    ],
     "url": "/information/quantum-fourier-transform-and-shor-s-algorithm/"
    },
    {
@@ -750,7 +767,8 @@
     "key": "Quantum Channels and Open Systems",
     "summary": "What a quantum channel is, the Stinespring, Kraus and Choi descriptions, the standard noise channels on the Bloch ball, T1 and T2, the Lindblad equation, and a worked example.",
     "labs": [
-     "decoherence_lab"
+     "decoherence_lab",
+     "zeno_lab"
     ],
     "url": "/information/quantum-channels-and-open-systems/"
    },
@@ -760,7 +778,8 @@
     "key": "Quantum Information Theory",
     "summary": "Shannon entropy from three simple requirements, joint and conditional entropy and mutual information, von Neumann entropy and its properties, negative conditional entropy, the Holevo bound, random access codes and Schumacher compression.",
     "labs": [
-     "porac_game"
+     "porac_game",
+     "compression_lab"
     ],
     "url": "/information/quantum-information-theory/"
    },
@@ -769,7 +788,9 @@
     "title": "Quantum Shannon Theory",
     "key": "Quantum Shannon Theory",
     "summary": "The capacities of quantum channels for classical bits, assisted bits, private bits and qubits; superadditivity; data processing and Fano inequalities; entanglement concentration and distillation; key rates; and Landauer's principle.",
-    "labs": [],
+    "labs": [
+     "compression_lab"
+    ],
     "url": "/information/quantum-shannon-theory/"
    },
    {
@@ -778,7 +799,8 @@
     "key": "Quantum Error Correction",
     "summary": "Why correction is possible despite no-cloning, the bit-flip and phase-flip codes, Shor's nine-qubit code, the Knill–Laflamme conditions, stabiliser codes and Steane's code, the threshold theorem and the surface code.",
     "labs": [
-     "qec_lab"
+     "qec_lab",
+     "surface_code_lab"
     ],
     "url": "/information/quantum-error-correction/"
    },
@@ -788,7 +810,8 @@
     "key": "Fault-Tolerant Quantum Computation",
     "summary": "Classical linear codes and the CSS construction, the Steane code in detail, the stabiliser formalism and Gottesman–Knill, how errors spread and transversal gates, fault-tolerant syndrome extraction, magic states, Eastin–Knill, thresholds, lattice surgery and qLDPC codes.",
     "labs": [
-     "qec_lab"
+     "qec_lab",
+     "surface_code_lab"
     ],
     "url": "/information/fault-tolerant-quantum-computation/"
    },
@@ -949,7 +972,9 @@
     "key": "Semiconductor Junctions and Devices",
     "summary": "The p–n junction in equilibrium and under bias, the Shockley diode equation, solar cells, Schottky barriers, MOS structures and transistors, heterostructures, LEDs and lasers.",
     "labs": [
-     "semiconductor_lab"
+     "semiconductor_lab",
+     "junction_lab",
+     "transistor_lab"
     ],
     "url": "/solid/semiconductor-junctions-and-devices/"
    },
@@ -959,7 +984,8 @@
     "key": "Dielectrics, Optics and Ferroelectrics",
     "summary": "Local fields and Clausius–Mossotti, electronic, ionic and orientational polarisability, the Lyddane–Sachs–Teller relation and polaritons, Kramers–Kronig, excitons, Raman scattering, and Landau theory of ferroelectrics.",
     "labs": [
-     "dielectric_lab"
+     "dielectric_lab",
+     "raman_lab"
     ],
     "url": "/solid/dielectrics-optics-and-ferroelectrics/"
    },
@@ -969,7 +995,9 @@
     "key": "Surfaces, Nanostructures and Quantum Transport",
     "summary": "Surfaces, work functions and surface states; two-dimensional electron gases and the quantum Hall effect; conductance as transmission (Landauer) and its quantisation; resonant tunnelling; quantum dots and Coulomb blockade.",
     "labs": [
-     "qhall_lab"
+     "qhall_lab",
+     "qdot_lab",
+     "qpc_lab"
     ],
     "url": "/solid/surfaces-nanostructures-and-quantum-transport/"
    },
@@ -1050,7 +1078,8 @@
     "summary": "Magnons in ferro- and antiferromagnets, Bloch's T^{3/2} law, the Bloch equations, NMR and MRI, EPR, ferromagnetic resonance with the Kittel formula and Gilbert damping, and local probes.",
     "labs": [
      "magnon_lab",
-     "bloch_sphere"
+     "bloch_sphere",
+     "mri_lab"
     ],
     "url": "/magnetism/spin-waves-and-magnetic-resonance/"
    },
@@ -1060,7 +1089,8 @@
     "key": "Micromagnetism, Domains and Hysteresis",
     "summary": "The micromagnetic energy, anisotropy, exchange length and domain walls, why magnets form domains, single-domain particles, Stoner–Wohlfarth switching and the astroid, Brown's paradox, superparamagnetism and imaging.",
     "labs": [
-     "sw_lab"
+     "sw_lab",
+     "domains_lab"
     ],
     "url": "/magnetism/micromagnetism-domains-and-hysteresis/"
    },
@@ -1212,7 +1242,8 @@
     "summary": "From Chern insulators to time-reversal-invariant topological insulators: the Haldane and Kane–Mele models, the Z₂ invariant, HgTe quantum wells, 3D topological insulators with Dirac surface states, Weyl and Dirac semimetals with Fermi arcs, crystalline and higher-order topology, and the tenfold way.",
     "labs": [
      "haldane_lab",
-     "ssh_lab"
+     "ssh_lab",
+     "topo_surface_lab"
     ],
     "url": "/materials/topological-materials/"
    },
@@ -1253,7 +1284,8 @@
     "key": "Electron–Phonon Coupling, Polarons and Charge Density Waves",
     "summary": "The electron–phonon interaction and mass enhancement, large (Fröhlich) and small (Holstein) polarons, the Peierls instability and charge-density waves, sliding CDWs, solitons in polyacetylene, and Jahn–Teller physics.",
     "labs": [
-     "ssh_lab"
+     "ssh_lab",
+     "cdw_lab"
     ],
     "url": "/materials/electron-phonon-coupling-polarons-and-charge-density-waves/"
    }
@@ -1315,7 +1347,8 @@
     "key": "Chemical Bonding",
     "summary": "Valence-bond and molecular-orbital pictures of the H₂ bond and how they meet, resonance, hybridisation and VSEPR, electronegativity and polarity, dispersion and hydrogen bonds, multicentre bonding, and modern bond analysis.",
     "labs": [
-     "lcao_lab"
+     "lcao_lab",
+     "molecule_builder_lab"
     ],
     "url": "/chemistry/chemical-bonding/"
    },
@@ -1365,7 +1398,8 @@
     "key": "Forces, Dynamics and Response",
     "summary": "Hellmann–Feynman forces and Pulay corrections, the stress theorem, structure optimisation and prediction, Born–Oppenheimer and Car–Parrinello molecular dynamics, machine-learned potentials, phonons by frozen phonons and perturbation theory, Born charges, and free energies.",
     "labs": [
-     "molecular_dynamics_lab"
+     "molecular_dynamics_lab",
+     "rovib_lab"
     ],
     "url": "/chemistry/forces-dynamics-and-response/"
    },
@@ -1385,9 +1419,115 @@
     "key": "Computational Chemistry",
     "summary": "Computational chemistry in practice: potential energy surfaces, optimisation and transition states, vibrational frequencies and thermochemistry, reaction rates and transition-state theory, Marcus electron-transfer theory, solvation and QM/MM, semiempirical methods, accuracy versus cost, and machine learning.",
     "labs": [
-     "reaction_lab"
+     "reaction_lab",
+     "rovib_lab"
     ],
     "url": "/chemistry/computational-chemistry/"
+   }
+  ]
+ },
+ {
+  "key": "light",
+  "title": "Light, Heat and Particles",
+  "short": "Light and particles",
+  "roman": "X",
+  "hue": "#6d7d1f",
+  "blurb": "From the experiments that started quantum physics to its newest tools: quantum statistics and heat engines, photons one by one, lasers, matter a billionth of a degree above absolute zero, atomic clocks and sensors, and the nucleus and its particles.",
+  "chapters": [
+   {
+    "slug": "the-experiments-that-started-it",
+    "title": "The Experiments That Started It",
+    "key": "The Experiments That Started It",
+    "summary": "How quantum physics was born between 1900 and 1927: black-body radiation, the photoelectric effect, line spectra, the Franck–Hertz experiment, Compton scattering and electron waves, each with its numbers.",
+    "labs": [
+     "blackbody_lab",
+     "photoelectric_lab",
+     "franck_hertz_lab"
+    ],
+    "url": "/light/the-experiments-that-started-it/"
+   },
+   {
+    "slug": "quantum-statistical-mechanics",
+    "title": "Quantum Statistical Mechanics",
+    "key": "Quantum Statistical Mechanics",
+    "summary": "How many quantum particles share energy: the Boltzmann factor and the partition function, why identical particles count differently, the Fermi–Dirac and Bose–Einstein distributions, and the three great quantum gases.",
+    "labs": [
+     "statistics_lab"
+    ],
+    "url": "/light/quantum-statistical-mechanics/"
+   },
+   {
+    "slug": "quantum-thermodynamics",
+    "title": "Quantum Thermodynamics",
+    "key": "Quantum Thermodynamics",
+    "summary": "Heat, work and information for small quantum systems: engines made of one atom, the Carnot limit, fluctuation theorems, Maxwell's demon and Landauer's price for forgetting.",
+    "labs": [
+     "heat_engine_lab"
+    ],
+    "url": "/light/quantum-thermodynamics/"
+   },
+   {
+    "slug": "quantum-optics",
+    "title": "Quantum Optics",
+    "key": "Quantum Optics",
+    "summary": "Light as a quantum system: photon-number, coherent, thermal and squeezed states, the beam splitter, photon counting and g⁽²⁾, the Hong–Ou–Mandel dip, and delayed-choice erasers.",
+    "labs": [
+     "hom_lab",
+     "photon_stats_lab",
+     "eraser_lab"
+    ],
+    "url": "/light/quantum-optics/"
+   },
+   {
+    "slug": "lasers",
+    "title": "Lasers",
+    "key": "Lasers",
+    "summary": "How light is amplified by stimulated emission: Einstein's coefficients, why two levels are not enough, the rate equations and threshold, cavities and linewidth, short pulses, and the main types of laser.",
+    "labs": [
+     "laser_lab"
+    ],
+    "url": "/light/lasers/"
+   },
+   {
+    "slug": "cold-atoms-and-condensates",
+    "title": "Cold Atoms and Condensates",
+    "key": "Cold Atoms and Condensates",
+    "summary": "Cooling a gas to a billionth of a degree with light and evaporation, Bose–Einstein condensation, the Gross–Pitaevskii equation, vortices, tunable interactions, Fermi gases and crystals made of light.",
+    "labs": [
+     "bec_lab"
+    ],
+    "url": "/light/cold-atoms-and-condensates/"
+   },
+   {
+    "slug": "quantum-sensing",
+    "title": "Quantum Sensing and Atomic Clocks",
+    "key": "Quantum Sensing and Atomic Clocks",
+    "summary": "Using fragile quantum states as measuring tools: Ramsey's method and atomic clocks, the standard quantum limit and Heisenberg scaling, atom interferometers, diamond spins, and seeing an object without touching it.",
+    "labs": [
+     "clock_lab",
+     "bomb_lab"
+    ],
+    "url": "/light/quantum-sensing/"
+   },
+   {
+    "slug": "nuclear-physics",
+    "title": "Nuclear Physics",
+    "key": "Nuclear Physics",
+    "summary": "The atomic nucleus: its size and binding energy, the liquid-drop formula, the shell model and magic numbers, alpha, beta and gamma decay, and why both fission and fusion release energy.",
+    "labs": [
+     "nuclear_lab"
+    ],
+    "url": "/light/nuclear-physics/"
+   },
+   {
+    "slug": "particle-physics",
+    "title": "Particle Physics",
+    "key": "Particle Physics",
+    "summary": "A tour of the particle world from the experimenter's side: how accelerators and detectors work, how to read an event, resonances and lifetimes, counting neutrino families at LEP, finding the Higgs boson, and what is missing.",
+    "labs": [
+     "particle_lab"
+    ],
+    "url": "/light/particle-physics/"
    }
   ]
  }

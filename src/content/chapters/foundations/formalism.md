@@ -2,7 +2,7 @@
 title: "Formalism"
 key: "Formalism"
 part: "foundations"
-order: 8
+order: 9
 summary: "The four rules of quantum theory (states, measurements, evolution, composite systems), worked through slowly, with the Stern–Gerlach experiment, the linear algebra behind them, and particles on a line."
 plain: "Quantum theory is a short list of rules. A system's state is a unit vector. A measurement is a set of projectors, one per possible answer, and the chance of each answer is the squared length of the state's shadow on that projector. Left alone, the state turns smoothly by a unitary operator. Two systems together live in the tensor product of their spaces. Everything else on this site, from atoms to quantum computers, is built from these four rules. This chapter states them carefully, shows them at work, and points out the one place where they do not quite fit together."
 refs: ["M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), ch. 2 (§2.1–2.2)", "R. Shankar, *Principles of Quantum Mechanics*, 2nd ed. (Springer, 1994), ch. 1 and 4", "Lecture notes, *Quantum Foundations* (course notes used for this site)"]

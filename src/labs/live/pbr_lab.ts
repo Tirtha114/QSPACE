@@ -1,5 +1,5 @@
 // The PBR argument: four product states, one entangled measurement, and why their hidden states cannot overlap.
-import { C, Plot, cols, controls, el, linspace, note, slider, stats, tabs, verdict } from "../kit";
+import { C, Plot, bench, cols, controls, el, linspace, note, seg, slider, stats, tabs, verdict } from "../kit";
 
 const r = Math.SQRT1_2;
 const k0 = [1, 0], k1 = [0, 1], kp = [r, r], km = [r, -r];
@@ -12,6 +12,10 @@ const NAMES = ["|0⟩|0⟩", "|0⟩|+⟩", "|+⟩|0⟩", "|+⟩|+⟩"];
 export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["The measurement", "The argument"]);
   {
+    const UP = [0, 0, 1], X = [1, 0, 0], PAIR = [[UP, UP], [UP, X], [X, UP], [X, X]];
+    const rig = bench(p1, () => import("../scenes/bloch_row"), { v: PAIR[0], names: ["System A", "System B"], cols: [0x4fb0f2, 0xff6379] }, { title: "Two systems, prepared separately", line: "Each one is put into |0⟩ (up) or |+⟩ (sideways). Then both go into one entangled measurement." });
+    seg(controls(p1), "Prepare", NAMES, NAMES[0], (v) => { const i = NAMES.indexOf(v); rig.set({ v: PAIR[i] }); verdict(say, "info", `Outcome ${i + 1} never occurs now. If it did, it would say “not ${NAMES[i]}”, and that would be wrong.`); });
+    const say = el("div", "", p1); verdict(say, "info", `Outcome 1 never occurs now. If it did, it would say “not ${NAMES[0]}”, and that would be wrong.`);
     const P = BASIS.map((b) => PRODS.map((v) => b.reduce((s, x, i) => s + x * v[i], 0) ** 2));
     const shade = (v: number) => `rgba(31,111,168,${Math.min(1, v / 0.5) * 0.85})`;
     el("div", "", p1).innerHTML = `<table class="res"><tr><th>outcome ↓ / prepared →</th>${NAMES.map((n) => `<th>${n}</th>`).join("")}</tr>${P.map((row, k) => `<tr><td style="text-align:left">outcome ${k + 1}<br><small style="color:var(--muted)">not ${NAMES[k]}</small></td>${row.map((v) => `<td style="background:${shade(v)};color:${v > 0.3 ? "#fff" : "#1b1f24"};font-weight:600">${v.toFixed(3)}</td>`).join("")}</tr>`).join("")}</table>`;

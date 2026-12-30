@@ -1,0 +1,27 @@
+---
+// A one-page worksheet for a lab: predict, follow the steps, record, meet the challenges, conclude.
+import Base from "../../../layouts/Base.astro";
+import labs from "../../../data/labs.json";
+import { GUIDES } from "../../../data/guides";
+export function getStaticPaths() { return labs.map((l) => ({ params: { id: l.id }, props: { lab: l } })); }
+const { lab } = Astro.props; const g = GUIDES[lab.id];
+---
+<Base title={`Worksheet: ${lab.title}`} hue={lab.hue} nav="study" description={`Printable worksheet for the lab ${lab.title}.`}>
+  <main class="wrap narrow worksheet">
+    <p class="noprint cta"><button class="btn solid" id="pr">Print</button><a class="btn" href={`/labs/${lab.id}/`}>Open the lab</a><button class="btn" id="key" aria-pressed="false">Show the answers</button></p>
+    <h1>{lab.title}</h1><p class="who">Name: <span></span> Class: <span></span> Date: <span></span></p><p>{lab.line}</p>
+    {g ? <Fragment>
+      <h2>1. Predict</h2><p set:html={g.ask.q} /><ul class="tick">{g.ask.o.map((o, i) => <li class:list={[{ right: i === g.ask.a }]} set:html={o} />)}</ul><p class="lines">My reason:</p>
+      <h2>2. Look round</h2><ol>{g.tour.map((s) => <li set:html={s.say} />)}</ol>
+      <h2>3. Measure</h2><p>Choose one control to change and one readout to watch. Keep everything else the same. The lab's notebook can record for you.</p>
+      <table class="grid"><thead><tr><th>#</th><th>I set</th><th>I read</th><th>#</th><th>I set</th><th>I read</th></tr></thead><tbody>{[1, 2, 3, 4, 5].map((n) => <tr><td>{n}</td><td></td><td></td><td>{n + 5}</td><td></td><td></td></tr>)}</tbody></table>
+      {g.goals.length > 0 && <Fragment><h2>4. Challenges</h2><ol>{g.goals.map((q) => <li><Fragment set:html={q.t} /><span class="ansline">The settings I found:</span><small class="answer">{q.hint}</small></li>)}</ol></Fragment>}
+      <h2>{g.goals.length ? 5 : 4}. Conclude</h2><p class="lines two">Was your prediction right? What have you learnt?</p><p class="answer"><b>Answer to the prediction: {g.ask.o[g.ask.a].replace(/<[^>]+>/g, "")}.</b> <Fragment set:html={g.ask.why} /></p>
+    </Fragment> : <p>This lab has no guide yet. Open it and explore.</p>}
+    <footer class="wsfoot">QSpace · {lab.title}</footer>
+  </main>
+</Base>
+<script>
+  document.getElementById("pr")!.addEventListener("click", () => print());
+  const k = document.getElementById("key")!; k.addEventListener("click", () => { const on = document.body.classList.toggle("answers"); k.setAttribute("aria-pressed", String(on)); k.textContent = on ? "Hide the answers" : "Show the answers"; });
+</script>

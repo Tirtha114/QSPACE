@@ -6,7 +6,7 @@ order: 7
 summary: "The electron–phonon interaction and mass enhancement, large (Fröhlich) and small (Holstein) polarons, the Peierls instability and charge-density waves, sliding CDWs, solitons in polyacetylene, and Jahn–Teller physics."
 plain: "An electron moving through a crystal tugs on the atoms around it, and the distortion it drags along makes it heavier. In ionic crystals the electron and its cloud of distortion form a new particle, a polaron. In one-dimensional metals the coupling goes further: the lattice spontaneously ripples with the wavelength of the electrons, opening a gap and turning the metal into an insulator."
 refs: ["C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 14", "N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Harcourt, 1976), ch. 26", "R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 20", "G. Grüner, *Density Waves in Solids* (Addison-Wesley, 1994)"]
-labs: ["ssh_lab"]
+labs: ["ssh_lab", "cdw_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=electron-phonon-coupling-polarons-and-charge-density-waves"
 ---

@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import parts from "../../data/parts.json";
+import { LEARN } from "../../data/learn";
+---
+<Base title="Exercises" nav="study" description="Quizzes and worked examples for every chapter of QSpace, with instant checking.">
+  <main class="wrap">
+    <header class="parthead"><div class="no"><a href="/study/">Study</a></div><h1>Exercises</h1><p>Every chapter ends with a worked example and a quiz. Or take a mixed test of a whole part: ten questions drawn at random.</p></header>
+    {parts.map((p) => (
+      <section class="exset" style={`--h:${p.hue}`}>
+        <div class="shead"><h2>{p.title}</h2><a class="btn" href={`/exercises/${p.key}/`}>Mixed test of 10</a></div>
+        <ul>{p.chapters.map((c) => <li><a href={`${c.url}#check-yourself`}>{c.title}</a><span data-quizof={c.url}>{LEARN[c.url]?.quiz.length ?? 0} questions</span></li>)}</ul>
+      </section>
+    ))}
+  </main>
+</Base>
+<script>
+  import { load } from "../../scripts/store";
+  const q = load().quiz; document.querySelectorAll<HTMLElement>("[data-quizof]").forEach((e) => { const s = q[e.dataset.quizof!]; if (s) { e.textContent = `best ${s.best} of ${s.of}`; e.classList.add(s.best === s.of ? "full" : "some"); } });
+  document.querySelectorAll<HTMLAnchorElement>('.exset .btn').forEach((a) => { const s = q[`exam:${a.getAttribute("href")!.split("/").at(-2)}`]; if (s) a.textContent = `Mixed test · best ${s.best} of ${s.of}`; });
+</script>

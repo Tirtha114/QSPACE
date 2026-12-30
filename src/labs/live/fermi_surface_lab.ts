@@ -1,5 +1,5 @@
 // Fermi surfaces: how filling and hopping shape the contour, and what quantum oscillations measure.
-import { C, Plot, cols, controls, el, fft, fmt, linspace, note, slider, stats, tabs, verdict } from "../kit";
+import { bench, C, cols, controls, el, fft, fmt, linspace, note, Plot, slider, stats, tabs, verdict } from "../kit";
 import { bisect, sci } from "../solid";
 
 /** Square-lattice band with next-neighbour hopping (t = 1), minimum at Γ. */
@@ -13,7 +13,7 @@ export const RD = (m: number, TD: number, B: number) => Math.exp((-14.693 * m * 
 export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Shape and filling", "Quantum oscillations"]);
   {
-    const s = { n: 0.8, tp: 0 }, row = controls(p1);
+    const s = { n: 0.8, tp: 0 }, GK = 61, sheet = (tp: number) => [linspace(-1.3, 1.3, GK).map((y) => linspace(-1.3, 1.3, GK).map((x) => band(x * Math.PI, y * Math.PI, tp)))], first = sheet(0), rig = bench(p1, () => import("../scenes/band_sheet"), { sheets: first, mu: -0.4, lo: -4, hi: 4, sea: true, id: "0" }, { title: "The energy landscape of the electrons", line: "Height is energy. Electrons fill it like water. The shoreline is the Fermi surface." }), row = controls(p1);
     slider(row, "Electrons per atom", 0.05, 1.95, 0.01, s.n, (v) => { s.n = v; draw(); }, (v) => v.toFixed(2));
     slider(row, "Diagonal hopping t′/t", 0, 0.45, 0.01, s.tp, (v) => { s.tp = v; draw(); }, (v) => v.toFixed(2));
     const [L, R] = cols(p1, [1.1, 1]), pl = new Plot(L, { w: 440, h: 440, x: [-1.5, 1.5], y: [-1.5, 1.5], title: "Occupied states (blue) and Fermi contour", xTicks: 0.5, yTicks: 0.5, margin: { l: 34, r: 26, t: 34, b: 26 } }), st = el("div", "", R), vd = el("div", "", R);
@@ -28,6 +28,7 @@ export function mount(root: HTMLElement) {
       pl.line(xs, ys, { color: C.pink, width: 2.6 }); pl.line([-1, 1, 1, -1, -1], [-1, -1, 1, 1, -1], { color: C.text, width: 1.5, dash: "5 4" });
       pl.text(0, 0, "Γ", { size: 13, weight: 600 }); pl.text(1, 1.1, "M", { size: 13, weight: 600 }); pl.text(1.1, 0, "X", { size: 13, weight: 600 });
       const vh = band(Math.PI, 0, s.tp), hole = mu > vh, area = hole ? 1 - s.n / 2 : s.n / 2, a = 0.387, Fq = (4135.667 * area) / (a * a);
+      { const Q = sheet(s.tp), all = Q[0].flat(); rig.set({ sheets: Q, mu, lo: Math.min(...all), hi: Math.max(...all), id: String(s.tp) }); }
       stats(st, [["Fermi level", `${fmt(mu, 2)} t`, `saddle at X: ${fmt(vh, 2)} t`], ["Area inside the orbit", `${(100 * area).toFixed(0)} % of the zone`, hole ? "around the corner M" : "around the centre Γ"], ["Oscillation frequency", `${(Fq / 1000).toFixed(1)} kT`, "Onsager's rule for a = 3.87 Å, as in cuprates"]]);
       if (Math.abs(mu - vh) < 0.012) verdict(vd, "info", "<b>Right at the change.</b> The contour touches the zone edge and the density of states has a sharp peak."); else verdict(vd, hole ? "lose" : "win", hole ? "<b>Hole-like.</b> The orbit encloses empty states, so the Hall effect has the “wrong” sign." : "<b>Electron-like.</b> The orbit encloses occupied states.");
     }

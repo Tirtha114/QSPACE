@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import { PATHS } from "../data/paths";
+import { chapterAt, labAt } from "../lib/chapters";
+const step = (u: string) => (u.startsWith("lab:") ? { url: `/labs/${u.slice(4)}/`, title: labAt(u.slice(4))?.title ?? "", lab: true } : { url: u, title: chapterAt(u)!.title, lab: false });
+---
+<Base title="Learning paths" nav="study" description="Short routes through the QSpace library, such as quantum computing in ten chapters.">
+  <main class="wrap">
+    <header class="parthead"><div class="no"><a href="/study/">Study</a></div><h1>Learning paths</h1><p>Pick a goal and follow the steps. Finished chapters get a tick.</p></header>
+    <nav class="filters">{PATHS.map((p) => <a class="tbtn" href={`#${p.id}`}>{p.title}</a>)}</nav>
+    {PATHS.map((p) => (
+      <section class="path" id={p.id} style={`--h:${p.hue}`}>
+        <h2>{p.title}</h2><p class="pw"><b>{p.who}.</b> {p.line}</p>
+        <div class="partbar" style="max-width:420px" data-chs={p.steps.filter(([u]) => !u.startsWith("lab:")).map(([u]) => u).join(" ")} hidden></div>
+        <ol>{p.steps.map(([u, why]) => { const s = step(u); return <li><a href={s.url} data-ch={s.lab ? undefined : s.url} class:list={[{ lab: s.lab }]}><small>{s.lab ? "Lab · " : ""}{why}</small><b>{s.title}</b></a></li>; })}</ol>
+      </section>
+    ))}
+  </main>
+</Base>

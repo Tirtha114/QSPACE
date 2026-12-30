@@ -2,7 +2,7 @@
 title: "ψ-Ontology"
 key: "Psi-Ontology"
 part: "foundations"
-order: 23
+order: 24
 summary: "Is the quantum state real or just knowledge? ψ-ontic versus ψ-epistemic models, overlaps and the Helstrom bound, antidistinguishability, the PBR theorem proved for |0⟩ and |+⟩, and the 2/d overlap bound."
 plain: "Is the quantum state a real physical thing, like an electric field, or a summary of our knowledge, like the probabilities in a weather forecast? If it were knowledge, two different quantum states could sometimes correspond to the same underlying reality, which would neatly explain why non-orthogonal states are hard to tell apart. A series of theorems shows that this explanation can't work: under mild assumptions the quantum state must be real, or very nearly so."
 refs: ["M. F. Pusey, J. Barrett and T. Rudolph, 'On the reality of the quantum state', Nat. Phys. 8, 475 (2012)", "M. S. Leifer, 'Is the quantum state real? An extended review of ψ-ontology theorems', Quanta 3, 67 (2014)", "J. Barrett, E. G. Cavalcanti, R. Lal and O. J. E. Maroney, Phys. Rev. Lett. 112, 250403 (2014)", "M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), Box 2.3 and §9.2 (distinguishing states)", "Lecture notes, *Quantum Foundations* (course notes used for this site)"]

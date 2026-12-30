@@ -2,7 +2,7 @@
 title: "Measurement Incompatibility"
 key: "Measurement Incompatibility"
 part: "foundations"
-order: 11
+order: 12
 summary: "Why some measurements cannot be done together: the uncertainty relation derived step by step, joint measurability, the 1/√2 noise threshold for spin along x and z, and its link to Bell nonlocality."
 plain: "Some pairs of quantum measurements cannot be done at the same time. This is not because our instruments are clumsy: no device, however clever, could give both answers with the right statistics. There are two separate ideas here. One is uncertainty: no state has sharp values for both. The other is joint measurability: no single device can produce both outcomes at once. Make the measurements noisy enough and they become compatible again, and the exact noise level where that happens for spin along x and z is the same level where Bell nonlocality switches off."
 refs: ["Lecture notes, *Quantum Foundations* (course notes used for this site)", "P. Busch, P. Lahti, J.-P. Pellonpää and K. Ylinen, *Quantum Measurement* (Springer, 2016)", "O. Gühne et al., 'Incompatible measurements in quantum information science', Rev. Mod. Phys. 95, 011003 (2023)", "V. Scarani, *Bell Nonlocality* (Oxford University Press, 2019), ch. 3 (quantum behaviours) and Appendix C.3 (POVMs)"]

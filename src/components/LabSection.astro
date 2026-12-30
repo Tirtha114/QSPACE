@@ -1,17 +1,20 @@
 ---
 import labs from "../data/labs.json";
 import { PORTED } from "../labs/registry";
+import { GUIDES } from "../data/guides";
 import LiveLab from "./LiveLab.astro";
 
-interface Props { ids: string[] }
-const { ids } = Astro.props;
+interface Props { ids: string[]; alone?: boolean }
+const { ids, alone = false } = Astro.props;
 const byId = Object.fromEntries(labs.map((l) => [l.id, l]));
+// a guide travels with its lab as data; "<" is written so that it can never end the script element
+const json = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c");
 ---
 {ids.map((id) => {
   const L = byId[id];
   const Comp = PORTED[id];
   return (
-    <div class="labslot" id={`lab-${id}`}>
+    <div class="labslot" id={`lab-${id}`} data-lab={id} data-title={L?.title} data-alone={alone ? "" : undefined}>
       {Comp === "live" ? <LiveLab lab={L} /> : Comp ? <Comp /> : L && (
         <div class="labcard" style={`--h:${L.hue}`}>
           <div class="gl" set:html={L.icon} />
@@ -24,6 +27,10 @@ const byId = Object.fromEntries(labs.map((l) => [l.id, l]));
           <a class="go" href={L.classic} target="_blank" rel="noopener">Open in classic QSpace ↗</a>
         </div>
       )}
+      {GUIDES[id] && <script type="application/json" class="guide" is:inline set:html={json(GUIDES[id])} />}
     </div>
   );
 })}
+<script>
+  import "../scripts/labtools";
+</script>

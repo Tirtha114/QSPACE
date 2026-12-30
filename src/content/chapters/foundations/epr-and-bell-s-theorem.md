@@ -2,7 +2,7 @@
 title: "EPR and Bell’s Theorem"
 key: "EPR and Bell's Theorem"
 part: "foundations"
-order: 16
+order: 17
 summary: "The EPR argument, the CHSH game with its 75% classical limit proved and the 85% quantum strategy worked out, Bell's assumptions stated carefully, and the Bell–CHSH inequality and its violation."
 plain: "Einstein, Podolsky and Rosen argued that quantum mechanics must be incomplete: two particles can be so correlated that measuring one tells you the other's value for certain, so (they said) the value must have been there all along. Bell turned this into a test. If the outcomes come from instructions the particles carry from their common source, a simple two-player game can be won at most 75% of the time. Players sharing entangled particles win about 85%. Experiments side with quantum mechanics, so at least one of the innocent-looking assumptions behind the 75% limit must be false."
 refs: ["V. Scarani, *Bell Nonlocality* (Oxford University Press, 2019), ch. 1–3 (first encounter, formalising Bell nonlocality, CHSH in quantum theory) and Appendix A", "M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), §2.6 (EPR and the Bell inequality)", "J. S. Bell, *Speakable and Unspeakable in Quantum Mechanics*, 2nd ed. (Cambridge, 2004)", "Lecture notes, *Quantum Foundations* (course notes used for this site)"]

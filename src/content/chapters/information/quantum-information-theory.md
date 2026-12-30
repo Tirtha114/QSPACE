@@ -6,7 +6,7 @@ order: 13
 summary: "Shannon entropy from three simple requirements, joint and conditional entropy and mutual information, von Neumann entropy and its properties, negative conditional entropy, the Holevo bound, random access codes and Schumacher compression."
 plain: "Information can be measured: a surprising event carries more of it than an expected one, and the average surprise is the entropy. Quantum states have an entropy too, and some of its properties are strange: a pair of entangled particles can be in a perfectly known state while each particle alone is maximally uncertain. Despite the infinite variety of qubit states, one qubit can never carry more than one bit of retrievable information, though in some games it beats a bit."
 refs: ["M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), ch. 11–12", "V. Vedral, *Introduction to Quantum Information Science* (Oxford, 2006), ch. 3 and 5", "M. M. Wilde, *Quantum Information Theory*, 2nd ed. (Cambridge, 2017)", "Lecture notes, *Quantum Information Theory* (course notes and assignments used for this site)"]
-labs: ["porac_game"]
+labs: ["porac_game", "compression_lab"]
 minutes: 7
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=quantum-information-theory"
 ---

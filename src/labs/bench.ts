@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { dispose, dropShadow, env, frame, paint, renderer, rim, span } from "./gl";
 import type { Rig, RigModule } from "./kit";
+import { sound } from "./sound";
 
 export { THREE, dispose, span, rim };
 export type P3 = [number, number, number];
@@ -133,8 +134,8 @@ export class Bench {
     const lamp = mat.glow(color, 1); this.cyl(0.07, 0.05, lamp, [0.6, 0.31, 0], g);
     const halo = this.halo([0, 0, 0], color, 1.6, g);
     this.post(x + 0.45 * Math.cos(turn), z - 0.45 * Math.sin(turn), y - 0.28);
-    const base = new THREE.Color(color); let level = 0;
-    return { g, flash: () => (level = 1), tick: (dt: number) => { level *= Math.exp(-dt * 7); lamp.color.copy(base).multiplyScalar(0.12 + 2.6 * level); halo.material.opacity = 0.85 * level; } };
+    const base = new THREE.Color(color), pitch = 0.8 + 0.5 * base.r; let level = 0;
+    return { g, flash: () => { level = 1; sound.click(pitch); }, tick: (dt: number) => { level *= Math.exp(-dt * 7); lamp.color.copy(base).multiplyScalar(0.12 + 2.6 * level); halo.material.opacity = 0.85 * level; } };
   }
   /** A light spot that always faces you. */
   halo(p: P3, color: THREE.ColorRepresentation, size = 1, parent?: THREE.Object3D) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: spot(), color, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, toneMapped: false })); s.scale.setScalar(size); s.userData.keep = false; return this.add(s, p, parent); }
@@ -195,7 +196,7 @@ export class Bench {
     const cw = Math.round(res * Math.min(1, w / h)), ch = Math.round(res * Math.min(1, h / w)), c = canvas(Math.max(8, cw), Math.max(8, ch), (g) => { g.fillStyle = tint; g.fillRect(0, 0, cw, ch); }), g = c.getContext("2d")!, t = texture(c);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, toneMapped: false, side: THREE.DoubleSide }));
     return { obj: m, g, w: c.width, h: c.height, dirty: () => { t.needsUpdate = true; }, wipe: () => { g.globalCompositeOperation = "source-over"; g.fillStyle = tint; g.fillRect(0, 0, c.width, c.height); t.needsUpdate = true; },
-      hit: (u: number, v: number, color = "150,255,190", r = 5, a = 0.8) => { const x = ((u + 1) / 2) * c.width, y = ((1 - v) / 2) * c.height, q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(${color},${a})`); q.addColorStop(0.35, `rgba(${color},${a * 0.45})`); q.addColorStop(1, `rgba(${color},0)`); g.globalCompositeOperation = "lighter"; g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); t.needsUpdate = true; } };
+      hit: (u: number, v: number, color = "150,255,190", r = 5, a = 0.8) => { sound.click(1.3, 0.45); const x = ((u + 1) / 2) * c.width, y = ((1 - v) / 2) * c.height, q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(${color},${a})`); q.addColorStop(0.35, `rgba(${color},${a * 0.45})`); q.addColorStop(1, `rgba(${color},0)`); g.globalCompositeOperation = "lighter"; g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); t.needsUpdate = true; } };
   }
   /** A bench instrument whose front screen you draw on: draw(g, width, height). Redraws only when `say` gets new text or `paint` is called. */
   meter(p: P3, turn: number, name: string, w = 2.6, h = 1.5) {
@@ -248,6 +249,7 @@ export class BenchView<S extends object> {
     const btn = (t: string, title: string, f: (e: HTMLButtonElement) => void, on = false) => { const e = document.createElement("button"); e.type = "button"; e.textContent = t; e.title = title; e.setAttribute("aria-label", title); e.classList.toggle("on", on); e.addEventListener("click", () => { f(e); this.poke(); }); tools.appendChild(e); };
     if (this.b.tags.length) btn("Names", "Show or hide the names of the parts", (e) => { this.names = !this.names; e.classList.toggle("on", this.names); }, this.names);
     btn("+", "Closer", () => (this.want.zoom = Math.max(this.b.near, this.want.zoom * 0.8))); btn("−", "Further away", () => (this.want.zoom = Math.min(this.b.far, this.want.zoom * 1.25)));
+    btn("⤓", "Save a picture", () => { const n = host.querySelector(".bench-cap b")?.textContent ?? "bench"; cv.toBlob((b) => { if (!b) return; const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `qspace ${n.replace(/[^\p{L}\p{N}]+/gu, " ").trim()}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }); });
     // full screen where the browser allows it, otherwise the whole window (iPhones, embedded pages)
     let gap: Comment | null = null; const esc = (e: KeyboardEvent) => { if (e.key === "Escape") fill(false); }; const fill = (on: boolean) => { if (on === !!gap) return; if (on) { gap = document.createComment("bench"); host.replaceWith(gap); document.body.appendChild(host); } else { gap!.replaceWith(host); gap = null; } host.classList.toggle("fill", on); document.documentElement.style.overflow = on ? "hidden" : ""; if (on) addEventListener("keydown", esc); else removeEventListener("keydown", esc); this.poke(); };
     btn("⤢", "Full screen", () => { if (gap) fill(false); else if (document.fullscreenElement) document.exitFullscreen(); else if (host.requestFullscreen) Promise.race([host.requestFullscreen(), new Promise((_, no) => setTimeout(no, 1000))]).catch(() => { if (!document.fullscreenElement) fill(true); }); else fill(true); });
@@ -255,6 +257,7 @@ export class BenchView<S extends object> {
     cv.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); this.touched = true; });
     cv.addEventListener("pointermove", (e) => { if (!drag) return; this.want.az -= (e.clientX - drag[0]) * 0.006; this.want.el = Math.max(this.b.lo, Math.min(this.b.hi, this.want.el + (e.clientY - drag[1]) * 0.005)); drag = [e.clientX, e.clientY]; this.poke(); });
     for (const n of ["pointerup", "pointercancel"]) cv.addEventListener(n, () => (drag = null));
+    cv.addEventListener("keydown", (e) => { const d = ({ ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1], "+": [0, 0, 0.8], "-": [0, 0, 1.25] } as Record<string, number[]>)[e.key]; if (!d) return; e.preventDefault(); this.touched = true; this.want.az += d[0] * 0.14; this.want.el = Math.max(this.b.lo, Math.min(this.b.hi, this.want.el + d[1] * 0.1)); if (d[2]) this.want.zoom = Math.max(this.b.near, Math.min(this.b.far, this.want.zoom * d[2])); this.poke(); });
     new ResizeObserver(() => this.poke()).observe(host);
     // let the graphics card prepare its programs in the background first, so the page keeps scrolling smoothly
     renderer().compileAsync(this.b.scene, this.b.cam).catch(() => {}).then(() => { this.ready = true; this.poke(); });

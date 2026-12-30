@@ -1,0 +1,2182 @@
+[
+{
+"id": "action",
+"t": "action",
+"d": "The Lagrangian added up over time. Nature's path is one where small detours do not change it.",
+"u": "/mechanics/classical-mechanics-toolkit/"
+},
+{
+"id": "activation-energy",
+"t": "activation energy",
+"d": "The height of the barrier that a reaction must cross.",
+"u": "/chemistry/computational-chemistry/"
+},
+{
+"id": "adiabatic-theorem",
+"t": "adiabatic theorem",
+"d": "If a system is changed slowly enough, it stays in its level.",
+"u": "/mechanics/adiabatic-theorem-and-berry-phase/"
+},
+{
+"id": "aharonovbohm-effect",
+"t": "Aharonov–Bohm effect",
+"d": "An electron's phase is shifted by a magnetic field enclosed by its path, even if it never touches the field.",
+"u": "/mechanics/charged-particles-and-spin-in-fields/"
+},
+{
+"id": "amplitude",
+"t": "amplitude",
+"d": "The complex number behind a probability. Amplitudes of alternatives are added first, and the length of the sum is then squared.",
+"u": "/foundations/complex-numbers/",
+"a": [
+"probability amplitude"
+]
+},
+{
+"id": "anderson-localisation",
+"t": "Anderson localisation",
+"d": "Waves in a disordered medium can be trapped by interference alone.",
+"u": "/solid/defects-disorder-and-localization/",
+"a": [
+"Anderson localization"
+]
+},
+{
+"id": "andreev-reflection",
+"t": "Andreev reflection",
+"d": "An electron enters a superconductor as part of a pair, and a hole comes back the same way.",
+"u": "/supercond/andreev-reflection-and-tunnelling/"
+},
+{
+"id": "angular-momentum",
+"t": "angular momentum",
+"d": "A measure of turning motion. In quantum physics it comes in steps.",
+"u": "/mechanics/three-dimensional-problems-and-angular-momentum/"
+},
+{
+"id": "anomaly",
+"t": "anomaly",
+"d": "A symmetry of the classical theory that does not survive in the quantum theory.",
+"u": "/qft/anomalies/",
+"a": [
+"anomalies"
+]
+},
+{
+"id": "antiferromagnet",
+"t": "antiferromagnet",
+"d": "A material in which neighbouring spins point in opposite directions.",
+"u": "/magnetism/antiferromagnetism-and-frustration/",
+"a": [
+"antiferromagnets",
+"antiferromagnetism"
+]
+},
+{
+"id": "antiparticle",
+"t": "antiparticle",
+"d": "A partner with the same mass and opposite charge.",
+"u": "/mechanics/the-dirac-equation/",
+"a": [
+"antiparticles",
+"antimatter"
+]
+},
+{
+"id": "aromatic",
+"t": "aromatic",
+"d": "Extra stable because of a ring with 4n + 2 shared electrons.",
+"u": "/chemistry/molecular-orbitals/",
+"a": [
+"aromaticity"
+]
+},
+{
+"id": "asymptotic-freedom",
+"t": "asymptotic freedom",
+"d": "The strong force becomes weak when quarks are very close together.",
+"u": "/qft/non-abelian-gauge-theory/"
+},
+{
+"id": "atomic-number",
+"t": "atomic number",
+"d": "The number of protons in a nucleus. It decides which element an atom is.",
+"u": "/chemistry/atomic-structure/"
+},
+{
+"id": "band-gap",
+"t": "band gap",
+"d": "A range of energies in which a crystal has no states.",
+"u": "/solid/bloch-s-theorem-and-energy-bands/",
+"a": [
+"band gaps",
+"energy gap"
+]
+},
+{
+"id": "beam-splitter",
+"t": "beam splitter",
+"d": "A half-silvered mirror that sends a photon both ways at once.",
+"u": "/light/quantum-optics/",
+"a": [
+"beam splitters"
+]
+},
+{
+"id": "bell-pair",
+"t": "Bell pair",
+"d": "Two qubits in a maximally entangled state.",
+"u": "/information/quantum-entanglement/",
+"a": [
+"Bell pairs",
+"Bell state",
+"Bell states"
+]
+},
+{
+"id": "bell-s-theorem",
+"t": "Bell's theorem",
+"d": "No theory in which results are fixed by local causes in the shared past can give all predictions of quantum mechanics.",
+"u": "/foundations/epr-and-bell-s-theorem/"
+},
+{
+"id": "berry-curvature",
+"t": "Berry curvature",
+"d": "A property of electron bands that acts like a magnetic field in momentum space.",
+"u": "/materials/berry-phase-and-band-topology/"
+},
+{
+"id": "berry-phase",
+"t": "Berry phase",
+"d": "A phase that depends only on the path a system was led along, not on how long it took.",
+"u": "/mechanics/adiabatic-theorem-and-berry-phase/",
+"a": [
+"geometric phase"
+]
+},
+{
+"id": "binding-energy",
+"t": "binding energy",
+"d": "The energy needed to take something apart completely.",
+"u": "/light/nuclear-physics/"
+},
+{
+"id": "black-body-radiation",
+"t": "black-body radiation",
+"d": "The light that any hot body gives off, whose colours depend only on its temperature.",
+"u": "/light/the-experiments-that-started-it/"
+},
+{
+"id": "bloch-sphere",
+"t": "Bloch sphere",
+"d": "A globe on which each point is a state of a qubit. States inside the ball are mixed.",
+"u": "/foundations/density-matrices-and-the-bloch-ball/",
+"a": [
+"Bloch ball"
+]
+},
+{
+"id": "bloch-s-theorem",
+"t": "Bloch's theorem",
+"d": "Electron waves in a crystal are plane waves times a pattern that repeats with the lattice.",
+"u": "/solid/bloch-s-theorem-and-energy-bands/",
+"a": [
+"Bloch theorem"
+]
+},
+{
+"id": "bohmian-mechanics",
+"t": "Bohmian mechanics",
+"d": "A theory in which particles always have positions and are guided by the wavefunction.",
+"u": "/foundations/interpretations/",
+"a": [
+"pilot wave"
+]
+},
+{
+"id": "bohr-radius",
+"t": "Bohr radius",
+"d": "The natural size of the hydrogen atom, 0.0529 nanometres.",
+"u": "/mechanics/three-dimensional-problems-and-angular-momentum/"
+},
+{
+"id": "boltzmann-factor",
+"t": "Boltzmann factor",
+"d": "The weight e to the power −E/kT of a state with energy E at temperature T.",
+"u": "/light/quantum-statistical-mechanics/"
+},
+{
+"id": "born-approximation",
+"t": "Born approximation",
+"d": "Scattering treated as a single weak hit: the amplitude is the Fourier transform of the potential.",
+"u": "/mechanics/scattering-theory/"
+},
+{
+"id": "born-rule",
+"t": "Born rule",
+"d": "The probability of a result is the squared length of its amplitude.",
+"u": "/foundations/vectors-and-inner-products/",
+"a": [
+"Born's rule"
+]
+},
+{
+"id": "bornoppenheimer-approximation",
+"t": "Born–Oppenheimer approximation",
+"d": "Nuclei are treated as standing still while the electrons are worked out.",
+"u": "/chemistry/the-many-electron-problem/",
+"a": [
+"Born–Oppenheimer"
+]
+},
+{
+"id": "boseeinstein-condensate",
+"t": "Bose–Einstein condensate",
+"d": "A gas so cold that a large share of its atoms is in one and the same state.",
+"u": "/light/cold-atoms-and-condensates/",
+"a": [
+"Bose–Einstein condensation",
+"Bose–Einstein condensates"
+]
+},
+{
+"id": "boson",
+"t": "boson",
+"d": "A particle with whole-number spin. Any number of bosons may share a state.",
+"u": "/mechanics/identical-particles/",
+"a": [
+"bosons"
+]
+},
+{
+"id": "bound-state",
+"t": "bound state",
+"d": "A state in which the particle stays near one place because it lacks the energy to leave.",
+"u": "/mechanics/one-dimensional-problems/",
+"a": [
+"bound states"
+]
+},
+{
+"id": "bra",
+"t": "bra",
+"d": "The partner of a ket, written ⟨ψ",
+"u": "/foundations/vectors-and-inner-products/",
+"a": [
+". A bra and a ket together give a number."
+]
+},
+{
+"id": "bragg-s-law",
+"t": "Bragg's law",
+"d": "Waves reflect strongly from crystal planes when the path difference is a whole number of wavelengths.",
+"u": "/solid/reciprocal-lattice-and-diffraction/",
+"a": [
+"Bragg"
+]
+},
+{
+"id": "bravais-lattice",
+"t": "Bravais lattice",
+"d": "One of the 14 ways to repeat a point regularly in space.",
+"u": "/solid/crystal-lattices-and-symmetry/",
+"a": [
+"Bravais lattices"
+]
+},
+{
+"id": "brillouin-zone",
+"t": "Brillouin zone",
+"d": "The cell around the origin of the reciprocal lattice. It holds every different electron wave once.",
+"u": "/solid/reciprocal-lattice-and-diffraction/",
+"a": [
+"Brillouin zones"
+]
+},
+{
+"id": "carnot-efficiency",
+"t": "Carnot efficiency",
+"d": "The highest efficiency that any heat engine can have between two temperatures.",
+"u": "/light/quantum-thermodynamics/"
+},
+{
+"id": "casimir-effect",
+"t": "Casimir effect",
+"d": "Two uncharged metal plates in a vacuum attract each other because they change the zero-point waves between them.",
+"u": "/qft/field-quantization/",
+"a": [
+"Casimir force"
+]
+},
+{
+"id": "charge-density-wave",
+"t": "charge density wave",
+"d": "A regular ripple in the density of electrons, frozen into the crystal.",
+"u": "/materials/electron-phonon-coupling-polarons-and-charge-density-waves/",
+"a": [
+"charge density waves"
+]
+},
+{
+"id": "chemical-potential",
+"t": "chemical potential",
+"d": "The free energy gained by adding one more particle.",
+"u": "/light/quantum-statistical-mechanics/"
+},
+{
+"id": "chern-number",
+"t": "Chern number",
+"d": "A whole number that counts the twist of an energy band.",
+"u": "/materials/berry-phase-and-band-topology/",
+"a": [
+"Chern numbers"
+]
+},
+{
+"id": "chirality",
+"t": "chirality",
+"d": "The left- or right-handedness of a spinor. The weak force acts on left-handed particles only.",
+"u": "/qft/the-dirac-field/"
+},
+{
+"id": "chsh-inequality",
+"t": "CHSH inequality",
+"d": "A limit of 2 on a certain combination of correlations that every local theory obeys. Quantum theory reaches 2.83.",
+"u": "/foundations/epr-and-bell-s-theorem/",
+"a": [
+"CHSH"
+]
+},
+{
+"id": "clifford-gates",
+"t": "Clifford gates",
+"d": "A set of gates that alone can be simulated quickly on an ordinary computer.",
+"u": "/information/quantum-circuits-and-universality/",
+"a": [
+"Clifford"
+]
+},
+{
+"id": "cnot",
+"t": "CNOT",
+"d": "A gate that flips the second qubit if the first is 1.",
+"u": "/information/quantum-circuits-and-universality/",
+"a": [
+"controlled-NOT"
+]
+},
+{
+"id": "coherence-length",
+"t": "coherence length",
+"d": "The distance over which a superconductor's order can change.",
+"u": "/supercond/ginzburg-landau-theory-and-vortices/"
+},
+{
+"id": "coherent-state",
+"t": "coherent state",
+"d": "The state of an oscillator that comes closest to a classical swing. Laser light is in such a state.",
+"u": "/mechanics/the-harmonic-oscillator/",
+"a": [
+"coherent states"
+]
+},
+{
+"id": "collapse",
+"t": "collapse",
+"d": "The sudden change of a state when a measurement gives a result.",
+"u": "/foundations/formalism/",
+"a": [
+"wavefunction collapse"
+]
+},
+{
+"id": "commutator",
+"t": "commutator",
+"d": "AB − BA: the difference between doing two things in one order and in the other. If it is zero, both can be known together.",
+"u": "/foundations/operators-and-matrices/",
+"a": [
+"commutators",
+"commute"
+]
+},
+{
+"id": "complex-conjugate",
+"t": "complex conjugate",
+"d": "The mirror image of a complex number: the sign of its imaginary part is flipped.",
+"u": "/foundations/complex-numbers/"
+},
+{
+"id": "compton-wavelength",
+"t": "Compton wavelength",
+"d": "The length below which a particle can no longer be pinned down without making new ones.",
+"u": "/qft/why-quantum-fields/"
+},
+{
+"id": "conductance-quantum",
+"t": "conductance quantum",
+"d": "The conductance 2e²/h of a single open channel.",
+"u": "/solid/surfaces-nanostructures-and-quantum-transport/"
+},
+{
+"id": "confinement",
+"t": "confinement",
+"d": "Quarks and gluons are never found alone, only bound into neutral groups.",
+"u": "/qft/non-abelian-gauge-theory/"
+},
+{
+"id": "contextuality",
+"t": "contextuality",
+"d": "Results of measurements cannot be read off from values that exist beforehand and do not depend on what else is measured.",
+"u": "/foundations/quantum-contextuality/",
+"a": [
+"contextual"
+]
+},
+{
+"id": "cooper-pair",
+"t": "Cooper pair",
+"d": "Two electrons bound together by a weak attraction.",
+"u": "/supercond/bcs-theory/",
+"a": [
+"Cooper pairs"
+]
+},
+{
+"id": "coulomb-blockade",
+"t": "Coulomb blockade",
+"d": "One electron on a small island keeps the next from entering.",
+"u": "/solid/surfaces-nanostructures-and-quantum-transport/"
+},
+{
+"id": "covalent-bond",
+"t": "covalent bond",
+"d": "A bond made by sharing electrons.",
+"u": "/chemistry/chemical-bonding/",
+"a": [
+"covalent bonds"
+]
+},
+{
+"id": "critical-exponent",
+"t": "critical exponent",
+"d": "A number that says how a quantity grows or vanishes near a critical point.",
+"u": "/materials/phase-transitions-and-critical-phenomena/",
+"a": [
+"critical exponents"
+]
+},
+{
+"id": "critical-point",
+"t": "critical point",
+"d": "The place where the difference between two phases vanishes and fluctuations of all sizes appear.",
+"u": "/materials/phase-transitions-and-critical-phenomena/"
+},
+{
+"id": "cross-section",
+"t": "cross section",
+"d": "The effective area that a target offers for a certain process.",
+"u": "/mechanics/scattering-theory/",
+"a": [
+"cross sections"
+]
+},
+{
+"id": "curie-temperature",
+"t": "Curie temperature",
+"d": "The temperature above which a ferromagnet loses its order.",
+"u": "/magnetism/ferromagnetism/"
+},
+{
+"id": "de-broglie-wavelength",
+"t": "de Broglie wavelength",
+"d": "The wavelength of a particle: Planck's constant divided by its momentum.",
+"u": "/light/the-experiments-that-started-it/"
+},
+{
+"id": "debye-temperature",
+"t": "Debye temperature",
+"d": "The temperature above which all vibrations of a crystal are awake.",
+"u": "/solid/thermal-properties-of-crystals/"
+},
+{
+"id": "decoherence",
+"t": "decoherence",
+"d": "The loss of visible interference when a system leaks information into its surroundings.",
+"u": "/foundations/measurement-problem/"
+},
+{
+"id": "degenerate",
+"t": "degenerate",
+"d": "Having the same energy as another state.",
+"u": "/mechanics/symmetries-and-conservation-laws/",
+"a": [
+"degeneracy"
+]
+},
+{
+"id": "density-functional-theory",
+"t": "density functional theory",
+"d": "A method that computes molecules and materials from the electron density alone.",
+"u": "/chemistry/density-functional-theory/",
+"a": [
+"DFT"
+]
+},
+{
+"id": "density-matrix",
+"t": "density matrix",
+"d": "A description of a system whose state is not fully known, or that is part of a larger entangled whole.",
+"u": "/foundations/density-matrices-and-the-bloch-ball/",
+"a": [
+"density matrices",
+"density operator"
+]
+},
+{
+"id": "density-of-states",
+"t": "density of states",
+"d": "How many states there are per unit of energy.",
+"u": "/solid/free-electrons-in-metals/"
+},
+{
+"id": "dephasing",
+"t": "dephasing",
+"d": "The loss of a definite phase between two states, without any loss of energy.",
+"u": "/information/quantum-channels-and-open-systems/"
+},
+{
+"id": "derivative",
+"t": "derivative",
+"d": "How fast a quantity changes: the slope of its graph.",
+"u": "/foundations/maths-refresher/",
+"a": [
+"derivatives"
+]
+},
+{
+"id": "diamagnetism",
+"t": "diamagnetism",
+"d": "Weak repulsion from a magnet, present in every material.",
+"u": "/magnetism/diamagnetism-and-paramagnetism/",
+"a": [
+"diamagnetic"
+]
+},
+{
+"id": "differential-equation",
+"t": "differential equation",
+"d": "An equation that links a quantity to its own rate of change. Its solution is a function, not a number.",
+"u": "/foundations/maths-refresher/"
+},
+{
+"id": "dirac-equation",
+"t": "Dirac equation",
+"d": "The wave equation for electrons that obeys special relativity. Spin and antimatter come out of it.",
+"u": "/mechanics/the-dirac-equation/"
+},
+{
+"id": "dislocation",
+"t": "dislocation",
+"d": "A line-shaped flaw in a crystal. Metals bend because dislocations glide.",
+"u": "/solid/defects-disorder-and-localization/",
+"a": [
+"dislocations"
+]
+},
+{
+"id": "doping",
+"t": "doping",
+"d": "Adding a few foreign atoms to a semiconductor to give it extra electrons or holes.",
+"u": "/solid/semiconductors/"
+},
+{
+"id": "drude-model",
+"t": "Drude model",
+"d": "Electrons in a metal pictured as a gas that bumps into obstacles.",
+"u": "/solid/free-electrons-in-metals/"
+},
+{
+"id": "edge-state",
+"t": "edge state",
+"d": "A state that runs along the border of a material and cannot turn back.",
+"u": "/materials/quantum-hall-effects/",
+"a": [
+"edge states"
+]
+},
+{
+"id": "effective-field-theory",
+"t": "effective field theory",
+"d": "A theory that is meant to hold only up to a certain energy, and says so.",
+"u": "/qft/qft-foundations/"
+},
+{
+"id": "effective-mass",
+"t": "effective mass",
+"d": "The mass that an electron in a crystal seems to have when it is pushed.",
+"u": "/solid/semiclassical-electron-dynamics/"
+},
+{
+"id": "ehrenfest-theorem",
+"t": "Ehrenfest theorem",
+"d": "Averages of position and momentum obey Newton-like equations.",
+"u": "/mechanics/uncertainty-and-the-classical-limit/",
+"a": [
+"Ehrenfest's theorem"
+]
+},
+{
+"id": "eigenstate",
+"t": "eigenstate",
+"d": "A state that an operator only multiplies by a number. In it, the matching measurement has a certain result.",
+"u": "/foundations/eigenvalues-and-special-operators/",
+"a": [
+"eigenstates",
+"eigenvector",
+"eigenvectors"
+]
+},
+{
+"id": "eigenvalue",
+"t": "eigenvalue",
+"d": "The factor by which an operator stretches one of its special states. Eigenvalues are the possible results of a measurement.",
+"u": "/foundations/eigenvalues-and-special-operators/",
+"a": [
+"eigenvalues"
+]
+},
+{
+"id": "electron-correlation",
+"t": "electron correlation",
+"d": "The part of the electrons' avoidance of each other that an average field misses.",
+"u": "/chemistry/the-many-electron-problem/"
+},
+{
+"id": "entanglement",
+"t": "entanglement",
+"d": "Two systems share a joint state although neither has a state of its own.",
+"u": "/information/quantum-entanglement/",
+"a": [
+"entangled"
+]
+},
+{
+"id": "entropy",
+"t": "entropy",
+"d": "A measure of how many microscopic arrangements fit what you know: the missing information.",
+"u": "/light/quantum-statistical-mechanics/"
+},
+{
+"id": "euler-s-formula",
+"t": "Euler's formula",
+"d": "The link between the exponential and rotation: e to the power iθ equals cos θ + i sin θ.",
+"u": "/foundations/complex-numbers/"
+},
+{
+"id": "exchange-interaction",
+"t": "exchange interaction",
+"d": "A coupling between spins that comes from Pauli's principle and electric repulsion, not from magnetism.",
+"u": "/magnetism/exchange-interactions/"
+},
+{
+"id": "exchangecorrelation-functional",
+"t": "exchange–correlation functional",
+"d": "The one unknown piece of density functional theory, for which good approximations exist.",
+"u": "/chemistry/density-functional-theory/"
+},
+{
+"id": "exciton",
+"t": "exciton",
+"d": "An electron and a hole bound together.",
+"u": "/solid/dielectrics-optics-and-ferroelectrics/",
+"a": [
+"excitons"
+]
+},
+{
+"id": "expectation-value",
+"t": "expectation value",
+"d": "The average result of many measurements on systems prepared alike.",
+"u": "/mechanics/quantum-states-and-schrodinger-equation/",
+"a": [
+"expectation values"
+]
+},
+{
+"id": "fermi-energy",
+"t": "Fermi energy",
+"d": "The energy of the highest filled state of a gas of fermions at zero temperature.",
+"u": "/mechanics/identical-particles/",
+"a": [
+"Fermi level"
+]
+},
+{
+"id": "fermi-surface",
+"t": "Fermi surface",
+"d": "The boundary between filled and empty states in the space of electron momenta.",
+"u": "/solid/bloch-s-theorem-and-energy-bands/",
+"a": [
+"Fermi surfaces"
+]
+},
+{
+"id": "fermi-s-golden-rule",
+"t": "Fermi's golden rule",
+"d": "The rate of a transition is 2π/ħ times the coupling squared times the density of final states.",
+"u": "/mechanics/time-dependent-perturbation-theory/",
+"a": [
+"golden rule"
+]
+},
+{
+"id": "fermion",
+"t": "fermion",
+"d": "A particle with half-odd spin. No two fermions can be in the same state.",
+"u": "/mechanics/identical-particles/",
+"a": [
+"fermions"
+]
+},
+{
+"id": "ferroelectric",
+"t": "ferroelectric",
+"d": "A crystal with a built-in electric polarisation that a voltage can flip.",
+"u": "/solid/dielectrics-optics-and-ferroelectrics/",
+"a": [
+"ferroelectrics"
+]
+},
+{
+"id": "ferromagnet",
+"t": "ferromagnet",
+"d": "A material whose spins line up by themselves, such as iron.",
+"u": "/magnetism/ferromagnetism/",
+"a": [
+"ferromagnets",
+"ferromagnetism"
+]
+},
+{
+"id": "feynman-diagram",
+"t": "Feynman diagram",
+"d": "A drawing that stands for one term in the calculation of an amplitude.",
+"u": "/qft/feynman-diagrams/",
+"a": [
+"Feynman diagrams"
+]
+},
+{
+"id": "fidelity",
+"t": "fidelity",
+"d": "How close two states are, from 0 to 1.",
+"u": "/information/distinguishability-and-no-cloning/"
+},
+{
+"id": "fine-structure",
+"t": "fine structure",
+"d": "Small splittings of atomic levels caused by relativity and by the electron's spin.",
+"u": "/mechanics/time-independent-perturbation-theory/"
+},
+{
+"id": "fine-structure-constant",
+"t": "fine-structure constant",
+"d": "The strength of electromagnetism, about 1/137.",
+"u": "/qft/radiative-corrections/"
+},
+{
+"id": "fixed-point",
+"t": "fixed point",
+"d": "A theory that looks the same at every scale.",
+"u": "/qft/the-renormalization-group/",
+"a": [
+"fixed points"
+]
+},
+{
+"id": "flux-quantum",
+"t": "flux quantum",
+"d": "The smallest portion of magnetic flux in a superconductor, h/2e.",
+"u": "/supercond/superconductivity/",
+"a": [
+"flux quanta"
+]
+},
+{
+"id": "fock-space",
+"t": "Fock space",
+"d": "The space of states with any number of particles.",
+"u": "/qft/field-quantization/"
+},
+{
+"id": "frustration",
+"t": "frustration",
+"d": "Not all couplings can be satisfied at the same time, as with three opposing spins on a triangle.",
+"u": "/magnetism/antiferromagnetism-and-frustration/"
+},
+{
+"id": "g-factor",
+"t": "g-factor",
+"d": "The number that links a particle's magnetism to its spin: very nearly 2 for the electron.",
+"u": "/mechanics/the-dirac-equation/"
+},
+{
+"id": "gauge-invariance",
+"t": "gauge invariance",
+"d": "The freedom to change the description of a field without changing anything that can be measured.",
+"u": "/qft/photons-and-gauge-invariance/",
+"a": [
+"gauge symmetry"
+]
+},
+{
+"id": "ghz-state",
+"t": "GHZ state",
+"d": "An entangled state of three or more qubits, all 0 or all 1 at once.",
+"u": "/foundations/steering-and-multipartite-nonlocality/",
+"a": [
+"GHZ states"
+]
+},
+{
+"id": "giant-magnetoresistance",
+"t": "giant magnetoresistance",
+"d": "The resistance of thin magnetic layers changes strongly when their directions change.",
+"u": "/magnetism/spintronics-and-magnetic-recording/",
+"a": [
+"GMR"
+]
+},
+{
+"id": "gluon",
+"t": "gluon",
+"d": "The carrier of the strong force. Unlike the photon it carries the charge it responds to.",
+"u": "/qft/non-abelian-gauge-theory/",
+"a": [
+"gluons"
+]
+},
+{
+"id": "goldstone-boson",
+"t": "Goldstone boson",
+"d": "A massless wave that appears whenever a continuous symmetry is broken by the ground state.",
+"u": "/qft/symmetry-breaking-and-the-higgs-mechanism/",
+"a": [
+"Goldstone bosons"
+]
+},
+{
+"id": "graphene",
+"t": "graphene",
+"d": "A single layer of carbon atoms in a honeycomb pattern.",
+"u": "/materials/graphene-and-two-dimensional-materials/"
+},
+{
+"id": "ground-state",
+"t": "ground state",
+"d": "The state of lowest energy.",
+"u": "/mechanics/one-dimensional-problems/",
+"a": [
+"ground states"
+]
+},
+{
+"id": "grover-s-algorithm",
+"t": "Grover's algorithm",
+"d": "A quantum search that needs about the square root of the usual number of steps.",
+"u": "/information/quantum-algorithms/",
+"a": [
+"Grover's search"
+]
+},
+{
+"id": "hadamard-gate",
+"t": "Hadamard gate",
+"d": "The gate that turns 0 and 1 into equal superpositions.",
+"u": "/information/qubits-and-gates/",
+"a": [
+"Hadamard"
+]
+},
+{
+"id": "half-life",
+"t": "half-life",
+"d": "The time in which half of a sample decays.",
+"u": "/light/nuclear-physics/",
+"a": [
+"half-lives"
+]
+},
+{
+"id": "hall-effect",
+"t": "Hall effect",
+"d": "A sideways voltage that appears when a current flows through a magnetic field.",
+"u": "/solid/semiclassical-electron-dynamics/"
+},
+{
+"id": "hamiltonian",
+"t": "Hamiltonian",
+"d": "The energy written with positions and momenta. In quantum mechanics it is the operator that drives change in time.",
+"u": "/mechanics/classical-mechanics-toolkit/",
+"a": [
+"Hamiltonians"
+]
+},
+{
+"id": "harmonic-oscillator",
+"t": "harmonic oscillator",
+"d": "Anything that is pulled back in proportion to its displacement, like a weight on a spring. Its quantum levels are equally spaced.",
+"u": "/mechanics/the-harmonic-oscillator/",
+"a": [
+"harmonic oscillators"
+]
+},
+{
+"id": "hartreefock",
+"t": "Hartree–Fock",
+"d": "A method in which each electron moves in the average field of the others, with Pauli's principle built in.",
+"u": "/chemistry/hartree-fock-theory/"
+},
+{
+"id": "hawking-radiation",
+"t": "Hawking radiation",
+"d": "The faint thermal glow of a black hole.",
+"u": "/qft/qft-foundations/"
+},
+{
+"id": "heat-capacity",
+"t": "heat capacity",
+"d": "The heat needed to warm something by one degree.",
+"u": "/solid/thermal-properties-of-crystals/"
+},
+{
+"id": "heisenberg-limit",
+"t": "Heisenberg limit",
+"d": "The best precision that N entangled particles allow: an error proportional to 1/N.",
+"u": "/light/quantum-sensing/"
+},
+{
+"id": "helicity",
+"t": "helicity",
+"d": "The spin of a particle along its direction of motion.",
+"u": "/qft/the-dirac-field/"
+},
+{
+"id": "hermitian",
+"t": "Hermitian",
+"d": "Equal to its own conjugate transpose. Hermitian operators have real eigenvalues and stand for measurable quantities.",
+"u": "/foundations/eigenvalues-and-special-operators/",
+"a": [
+"self-adjoint"
+]
+},
+{
+"id": "hidden-variable",
+"t": "hidden variable",
+"d": "A supposed property, not part of quantum theory, that would decide the results in advance.",
+"u": "/foundations/ontological-models/",
+"a": [
+"hidden variables"
+]
+},
+{
+"id": "higgs-boson",
+"t": "Higgs boson",
+"d": "The ripple of the field that gives elementary particles their mass, found in 2012.",
+"u": "/qft/symmetry-breaking-and-the-higgs-mechanism/"
+},
+{
+"id": "hilbert-space",
+"t": "Hilbert space",
+"d": "The space of all possible states of a quantum system: vectors with complex numbers, an inner product and no gaps.",
+"u": "/foundations/hilbert-space/"
+},
+{
+"id": "hole",
+"t": "hole",
+"d": "A missing electron in a nearly full band. It behaves like a positive particle.",
+"u": "/solid/semiclassical-electron-dynamics/",
+"a": [
+"holes"
+]
+},
+{
+"id": "holevo-bound",
+"t": "Holevo bound",
+"d": "One qubit can carry at most one ordinary bit.",
+"u": "/information/quantum-information-theory/",
+"a": [
+"Holevo's bound"
+]
+},
+{
+"id": "hubbard-model",
+"t": "Hubbard model",
+"d": "A model with two terms: electrons hop, and repel each other when they share a site.",
+"u": "/materials/strongly-correlated-systems/"
+},
+{
+"id": "hydrogen-bond",
+"t": "hydrogen bond",
+"d": "An attraction between a hydrogen atom on one molecule and an electron-rich atom on another.",
+"u": "/chemistry/chemical-bonding/",
+"a": [
+"hydrogen bonds"
+]
+},
+{
+"id": "hyperfine-structure",
+"t": "hyperfine structure",
+"d": "Very small splittings caused by the magnetism of the nucleus.",
+"u": "/mechanics/time-independent-perturbation-theory/",
+"a": [
+"hyperfine"
+]
+},
+{
+"id": "hysteresis",
+"t": "hysteresis",
+"d": "A magnet's state depends on its past: the way back differs from the way there.",
+"u": "/magnetism/micromagnetism-domains-and-hysteresis/"
+},
+{
+"id": "independent",
+"t": "independent",
+"d": "Two events are independent if knowing one tells you nothing about the other.",
+"u": "/foundations/probability-basics/",
+"no": true
+},
+{
+"id": "inner-product",
+"t": "inner product",
+"d": "A number that measures how much two vectors agree. It is zero when they are at right angles.",
+"u": "/foundations/vectors-and-inner-products/",
+"a": [
+"inner products"
+]
+},
+{
+"id": "integral",
+"t": "integral",
+"d": "The sum of very many very small pieces: the area under a graph.",
+"u": "/foundations/maths-refresher/",
+"a": [
+"integrals"
+]
+},
+{
+"id": "interference",
+"t": "interference",
+"d": "Waves or amplitudes that meet add up: they strengthen each other where they agree and cancel where they oppose.",
+"u": "/foundations/complex-numbers/"
+},
+{
+"id": "invariant-mass",
+"t": "invariant mass",
+"d": "The mass worked out from the energies and momenta of a group of particles. All observers agree on it.",
+"u": "/light/particle-physics/"
+},
+{
+"id": "josephson-junction",
+"t": "Josephson junction",
+"d": "Two superconductors separated by a thin barrier through which pairs can tunnel.",
+"u": "/supercond/josephson-effects/",
+"a": [
+"Josephson junctions"
+]
+},
+{
+"id": "ket",
+"t": "ket",
+"d": "Dirac's symbol for a state, written",
+"u": "/foundations/vectors-and-inner-products/",
+"a": [
+"ψ⟩."
+]
+},
+{
+"id": "kondo-effect",
+"t": "Kondo effect",
+"d": "A magnetic impurity binds the electrons around it into a singlet when it is cold.",
+"u": "/materials/strongly-correlated-systems/"
+},
+{
+"id": "ladder-operator",
+"t": "ladder operator",
+"d": "An operator that moves a system one step up or down its ladder of levels.",
+"u": "/mechanics/the-harmonic-oscillator/",
+"a": [
+"ladder operators"
+]
+},
+{
+"id": "lagrangian",
+"t": "Lagrangian",
+"d": "Kinetic minus potential energy. The path a system takes makes its sum over time stationary.",
+"u": "/mechanics/classical-mechanics-toolkit/",
+"a": [
+"Lagrangians"
+]
+},
+{
+"id": "landau-level",
+"t": "Landau level",
+"d": "One of the equally spaced energies of a charged particle circling in a magnetic field.",
+"u": "/mechanics/charged-particles-and-spin-in-fields/",
+"a": [
+"Landau levels"
+]
+},
+{
+"id": "landauer-s-principle",
+"t": "Landauer's principle",
+"d": "Erasing one bit of information gives off a least amount of heat, kT ln 2.",
+"u": "/light/quantum-thermodynamics/"
+},
+{
+"id": "larmor-precession",
+"t": "Larmor precession",
+"d": "The steady turning of a magnetic moment about the direction of a field.",
+"u": "/mechanics/charged-particles-and-spin-in-fields/"
+},
+{
+"id": "lepton",
+"t": "lepton",
+"d": "A particle that does not feel the strong force, such as the electron or a neutrino.",
+"u": "/qft/the-standard-model/",
+"a": [
+"leptons"
+]
+},
+{
+"id": "logarithm",
+"t": "logarithm",
+"d": "The power to which a base must be raised to give a number. The logarithm of 1000 to base 10 is 3.",
+"u": "/foundations/maths-refresher/"
+},
+{
+"id": "magnetic-domain",
+"t": "magnetic domain",
+"d": "A region in which all spins point the same way.",
+"u": "/magnetism/micromagnetism-domains-and-hysteresis/",
+"a": [
+"magnetic domains"
+]
+},
+{
+"id": "magnon",
+"t": "magnon",
+"d": "The quantum of a spin wave.",
+"u": "/magnetism/spin-waves-and-magnetic-resonance/",
+"a": [
+"magnons"
+]
+},
+{
+"id": "mandelstam-variables",
+"t": "Mandelstam variables",
+"d": "Three numbers, s, t and u, that describe energy and angle of a collision in a way all observers agree on.",
+"u": "/qft/scattering-amplitudes-and-cross-sections/"
+},
+{
+"id": "many-worlds-interpretation",
+"t": "many-worlds interpretation",
+"d": "The view that all results of a measurement happen, each in its own branch.",
+"u": "/foundations/interpretations/",
+"a": [
+"many worlds"
+]
+},
+{
+"id": "mean-free-path",
+"t": "mean free path",
+"d": "The average distance between two collisions.",
+"u": "/solid/transport-and-the-boltzmann-equation/"
+},
+{
+"id": "measurement-problem",
+"t": "measurement problem",
+"d": "The open question why smooth quantum evolution leads to single definite results.",
+"u": "/foundations/measurement-problem/"
+},
+{
+"id": "meissner-effect",
+"t": "Meissner effect",
+"d": "A superconductor pushes a magnetic field out of its inside.",
+"u": "/supercond/superconductivity/"
+},
+{
+"id": "mixed-state",
+"t": "mixed state",
+"d": "A state with some uncertainty about which pure state it is.",
+"u": "/foundations/density-matrices-and-the-bloch-ball/",
+"a": [
+"mixed states"
+]
+},
+{
+"id": "molecular-orbital",
+"t": "molecular orbital",
+"d": "An electron wave that spreads over a whole molecule.",
+"u": "/chemistry/molecular-orbitals/",
+"a": [
+"molecular orbitals"
+]
+},
+{
+"id": "mott-insulator",
+"t": "Mott insulator",
+"d": "A material that should conduct but does not, because electrons block each other.",
+"u": "/materials/strongly-correlated-systems/",
+"a": [
+"Mott insulators"
+]
+},
+{
+"id": "natural-units",
+"t": "natural units",
+"d": "Units in which ħ and c are 1, so that mass, energy and one over length are the same thing.",
+"u": "/qft/why-quantum-fields/"
+},
+{
+"id": "neutrino",
+"t": "neutrino",
+"d": "A very light, neutral particle that hardly interacts with anything.",
+"u": "/qft/the-standard-model/",
+"a": [
+"neutrinos"
+]
+},
+{
+"id": "no-cloning-theorem",
+"t": "no-cloning theorem",
+"d": "An unknown quantum state cannot be copied.",
+"u": "/information/distinguishability-and-no-cloning/",
+"a": [
+"no-cloning"
+]
+},
+{
+"id": "no-signalling",
+"t": "no-signalling",
+"d": "The rule that a choice made in one place cannot change the statistics seen in another at once.",
+"u": "/foundations/quantum-nonlocality/"
+},
+{
+"id": "node",
+"t": "node",
+"d": "A place where a wave is always zero.",
+"u": "/mechanics/one-dimensional-problems/",
+"a": [
+"nodes"
+]
+},
+{
+"id": "noether-s-theorem",
+"t": "Noether's theorem",
+"d": "Every continuous symmetry of a system gives a quantity that is conserved.",
+"u": "/mechanics/symmetries-and-conservation-laws/"
+},
+{
+"id": "nuclear-fission",
+"t": "nuclear fission",
+"d": "The splitting of a heavy nucleus.",
+"u": "/light/nuclear-physics/",
+"a": [
+"fission"
+]
+},
+{
+"id": "nuclear-fusion",
+"t": "nuclear fusion",
+"d": "The merging of light nuclei.",
+"u": "/light/nuclear-physics/",
+"a": [
+"fusion"
+]
+},
+{
+"id": "observable",
+"t": "observable",
+"d": "A quantity that can be measured. Its operator is Hermitian.",
+"u": "/foundations/formalism/",
+"a": [
+"observables"
+]
+},
+{
+"id": "one-time-pad",
+"t": "one-time pad",
+"d": "A cipher that cannot be broken: a random key as long as the message, used once.",
+"u": "/information/quantum-key-distribution/"
+},
+{
+"id": "operator",
+"t": "operator",
+"d": "A machine that turns one state into another. Observables and time evolution are operators.",
+"u": "/foundations/operators-and-matrices/",
+"no": true
+},
+{
+"id": "optical-lattice",
+"t": "optical lattice",
+"d": "A crystal made of light, in which atoms can be trapped.",
+"u": "/light/cold-atoms-and-condensates/",
+"a": [
+"optical lattices"
+]
+},
+{
+"id": "orbital",
+"t": "orbital",
+"d": "The wavefunction of a single electron in an atom or molecule.",
+"u": "/mechanics/three-dimensional-problems-and-angular-momentum/",
+"a": [
+"orbitals"
+]
+},
+{
+"id": "order-parameter",
+"t": "order parameter",
+"d": "A quantity that is zero in one phase and not zero in the other, such as magnetisation.",
+"u": "/materials/phase-transitions-and-critical-phenomena/"
+},
+{
+"id": "orthonormal",
+"t": "orthonormal",
+"d": "At right angles to each other and of length one.",
+"u": "/foundations/vectors-and-inner-products/"
+},
+{
+"id": "orthonormal-basis",
+"t": "orthonormal basis",
+"d": "A set of perpendicular unit vectors from which every state can be built.",
+"u": "/foundations/hilbert-space/"
+},
+{
+"id": "paramagnetism",
+"t": "paramagnetism",
+"d": "Weak attraction to a magnet: separate moments line up a little with the field.",
+"u": "/magnetism/diamagnetism-and-paramagnetism/",
+"a": [
+"paramagnet",
+"paramagnetic"
+]
+},
+{
+"id": "parity",
+"t": "parity",
+"d": "How a state behaves in a mirror: even states stay the same, odd ones change sign.",
+"u": "/mechanics/symmetries-and-conservation-laws/"
+},
+{
+"id": "partial-trace",
+"t": "partial trace",
+"d": "The recipe for finding the state of one part of a joint system by averaging over the other part.",
+"u": "/foundations/density-matrices-and-the-bloch-ball/"
+},
+{
+"id": "partition-function",
+"t": "partition function",
+"d": "The sum of the Boltzmann factors of all states. All of thermodynamics follows from it.",
+"u": "/light/quantum-statistical-mechanics/"
+},
+{
+"id": "path-integral",
+"t": "path integral",
+"d": "Feynman's way to compute an amplitude: add up a phase for every possible path.",
+"u": "/mechanics/path-integrals/",
+"a": [
+"path integrals"
+]
+},
+{
+"id": "pauli-exclusion-principle",
+"t": "Pauli exclusion principle",
+"d": "Two identical fermions can never occupy the same state.",
+"u": "/mechanics/identical-particles/",
+"a": [
+"Pauli principle",
+"exclusion principle"
+]
+},
+{
+"id": "pauli-matrices",
+"t": "Pauli matrices",
+"d": "Three 2×2 matrices that describe spin ½ along x, y and z.",
+"u": "/foundations/eigenvalues-and-special-operators/"
+},
+{
+"id": "perturbation-theory",
+"t": "perturbation theory",
+"d": "A method that starts from a solvable problem and adds corrections step by step.",
+"u": "/mechanics/time-independent-perturbation-theory/"
+},
+{
+"id": "phase",
+"t": "phase",
+"d": "The angle of a complex number, or how far along its cycle a wave is. Only differences between phases can be observed.",
+"u": "/foundations/complex-numbers/"
+},
+{
+"id": "phase-shift",
+"t": "phase shift",
+"d": "How far an outgoing wave is moved compared with one that met no target.",
+"u": "/mechanics/scattering-theory/",
+"a": [
+"phase shifts"
+]
+},
+{
+"id": "phase-space",
+"t": "phase space",
+"d": "The space whose points give position and momentum together.",
+"u": "/mechanics/classical-mechanics-toolkit/"
+},
+{
+"id": "phonon",
+"t": "phonon",
+"d": "The quantum of sound: one step of excitation of a lattice wave.",
+"u": "/solid/lattice-vibrations-and-phonons/",
+"a": [
+"phonons"
+]
+},
+{
+"id": "photoelectric-effect",
+"t": "photoelectric effect",
+"d": "Light frees electrons from a metal, but only if its frequency is high enough.",
+"u": "/light/the-experiments-that-started-it/"
+},
+{
+"id": "photon",
+"t": "photon",
+"d": "The quantum of light: one step of excitation of the electromagnetic field.",
+"u": "/qft/photons-and-gauge-invariance/",
+"a": [
+"photons"
+]
+},
+{
+"id": "plasmon",
+"t": "plasmon",
+"d": "A wave in which all the electrons of a metal swing together.",
+"u": "/solid/electron-interactions-and-screening/",
+"a": [
+"plasmons"
+]
+},
+{
+"id": "polaron",
+"t": "polaron",
+"d": "An electron together with the distortion of the crystal that it drags along.",
+"u": "/materials/electron-phonon-coupling-polarons-and-charge-density-waves/",
+"a": [
+"polarons"
+]
+},
+{
+"id": "population-inversion",
+"t": "population inversion",
+"d": "More atoms in the upper level than in the lower one: the condition for a laser.",
+"u": "/light/lasers/"
+},
+{
+"id": "povm",
+"t": "POVM",
+"d": "The most general kind of measurement: a set of positive operators that add up to one.",
+"u": "/foundations/generalised-measurements/",
+"a": [
+"POVMs"
+]
+},
+{
+"id": "product-state",
+"t": "product state",
+"d": "A joint state in which each part has a state of its own. The opposite is entangled.",
+"u": "/foundations/tensor-products/",
+"a": [
+"product states"
+]
+},
+{
+"id": "projector",
+"t": "projector",
+"d": "An operator that keeps the part of a state along a chosen direction and removes the rest.",
+"u": "/foundations/eigenvalues-and-special-operators/",
+"a": [
+"projectors"
+]
+},
+{
+"id": "propagator",
+"t": "propagator",
+"d": "The amplitude for getting from one point to another in a given time.",
+"u": "/mechanics/path-integrals/",
+"a": [
+"propagators"
+]
+},
+{
+"id": "pseudopotential",
+"t": "pseudopotential",
+"d": "A smooth stand-in for a nucleus and its inner electrons.",
+"u": "/chemistry/pseudopotentials-and-basis-sets/",
+"a": [
+"pseudopotentials"
+]
+},
+{
+"id": "pure-state",
+"t": "pure state",
+"d": "A state about which everything is known that can be known.",
+"u": "/foundations/density-matrices-and-the-bloch-ball/",
+"a": [
+"pure states"
+]
+},
+{
+"id": "purity",
+"t": "purity",
+"d": "A number between 1/d and 1 that says how pure a state is.",
+"u": "/foundations/density-matrices-and-the-bloch-ball/"
+},
+{
+"id": "pn-junction",
+"t": "p–n junction",
+"d": "The border between a region with extra holes and one with extra electrons. It lets current pass one way.",
+"u": "/solid/semiconductor-junctions-and-devices/"
+},
+{
+"id": "quantum-channel",
+"t": "quantum channel",
+"d": "The most general change a quantum state can undergo, noise included.",
+"u": "/information/quantum-channels-and-open-systems/",
+"a": [
+"quantum channels"
+]
+},
+{
+"id": "quantum-dot",
+"t": "quantum dot",
+"d": "A box for electrons so small that it has separate levels, like an atom.",
+"u": "/solid/surfaces-nanostructures-and-quantum-transport/",
+"a": [
+"quantum dots"
+]
+},
+{
+"id": "quantum-error-correction",
+"t": "quantum error correction",
+"d": "Protecting quantum information by spreading it over many qubits and measuring only the errors.",
+"u": "/information/quantum-error-correction/",
+"a": [
+"error correction"
+]
+},
+{
+"id": "quantum-field",
+"t": "quantum field",
+"d": "A field whose waves come in whole steps. Each step is a particle.",
+"u": "/qft/why-quantum-fields/",
+"a": [
+"quantum fields"
+]
+},
+{
+"id": "quantum-fourier-transform",
+"t": "quantum Fourier transform",
+"d": "The quantum version of splitting a signal into its frequencies.",
+"u": "/information/quantum-fourier-transform-and-shor-s-algorithm/"
+},
+{
+"id": "quantum-gate",
+"t": "quantum gate",
+"d": "A controlled change of one or a few qubits.",
+"u": "/information/qubits-and-gates/",
+"a": [
+"quantum gates"
+]
+},
+{
+"id": "quantum-hall-effect",
+"t": "quantum Hall effect",
+"d": "In a strong field the Hall resistance of a thin layer comes in exact steps of h/e² divided by a whole number.",
+"u": "/materials/quantum-hall-effects/"
+},
+{
+"id": "quantum-key-distribution",
+"t": "quantum key distribution",
+"d": "Sharing a secret key so that any eavesdropper leaves traces.",
+"u": "/information/quantum-key-distribution/",
+"a": [
+"QKD"
+]
+},
+{
+"id": "quantum-number",
+"t": "quantum number",
+"d": "A label, usually a whole or half number, that tells states apart.",
+"u": "/mechanics/three-dimensional-problems-and-angular-momentum/",
+"a": [
+"quantum numbers"
+]
+},
+{
+"id": "quantum-teleportation",
+"t": "quantum teleportation",
+"d": "Moving an unknown state to a distant system with a shared entangled pair and two ordinary bits.",
+"u": "/information/teleportation-and-superdense-coding/",
+"a": [
+"teleportation"
+]
+},
+{
+"id": "quantum-zeno-effect",
+"t": "quantum Zeno effect",
+"d": "Looking at a system very often keeps it from changing.",
+"u": "/information/quantum-channels-and-open-systems/",
+"a": [
+"Zeno effect"
+]
+},
+{
+"id": "quark",
+"t": "quark",
+"d": "A building block of protons and neutrons. There are six kinds.",
+"u": "/qft/the-standard-model/",
+"a": [
+"quarks"
+]
+},
+{
+"id": "quasicrystal",
+"t": "quasicrystal",
+"d": "An ordered solid whose pattern never repeats.",
+"u": "/solid/crystal-lattices-and-symmetry/",
+"a": [
+"quasicrystals"
+]
+},
+{
+"id": "quasiparticle",
+"t": "quasiparticle",
+"d": "A particle together with the disturbance it carries along, which behaves like one particle.",
+"u": "/solid/electron-interactions-and-screening/",
+"a": [
+"quasiparticles"
+]
+},
+{
+"id": "qubit",
+"t": "qubit",
+"d": "A quantum system with two basic states: the unit of quantum information.",
+"u": "/information/qubits-and-gates/",
+"a": [
+"qubits"
+]
+},
+{
+"id": "rabi-oscillation",
+"t": "Rabi oscillation",
+"d": "The regular swing of a two-level system between its states when it is driven at the right frequency.",
+"u": "/mechanics/time-dependent-perturbation-theory/",
+"a": [
+"Rabi oscillations"
+]
+},
+{
+"id": "ramsey-fringes",
+"t": "Ramsey fringes",
+"d": "The pattern seen when two short pulses with a wait in between are tuned across a resonance.",
+"u": "/light/quantum-sensing/"
+},
+{
+"id": "reciprocal-lattice",
+"t": "reciprocal lattice",
+"d": "The lattice of wave vectors that fit a crystal. Each point is a possible diffraction spot.",
+"u": "/solid/reciprocal-lattice-and-diffraction/"
+},
+{
+"id": "relaxation-time",
+"t": "relaxation time",
+"d": "The average time between collisions.",
+"u": "/solid/transport-and-the-boltzmann-equation/"
+},
+{
+"id": "renormalisation",
+"t": "renormalisation",
+"d": "Rewriting a theory in terms of measured quantities, so that infinities and unknown short-distance physics drop out.",
+"u": "/qft/renormalization/",
+"a": [
+"renormalization"
+]
+},
+{
+"id": "renormalisation-group",
+"t": "renormalisation group",
+"d": "The study of how the laws of a system change when you look at it more and more coarsely.",
+"u": "/qft/the-renormalization-group/",
+"a": [
+"renormalization group"
+]
+},
+{
+"id": "s-matrix",
+"t": "S-matrix",
+"d": "The table of amplitudes for all possible outcomes of a collision.",
+"u": "/qft/scattering-amplitudes-and-cross-sections/"
+},
+{
+"id": "schmidt-decomposition",
+"t": "Schmidt decomposition",
+"d": "Every pure state of two systems written as a sum of matching pairs.",
+"u": "/information/quantum-entanglement/"
+},
+{
+"id": "schrodinger-equation",
+"t": "Schrödinger equation",
+"d": "The law that says how a quantum state changes in time.",
+"u": "/mechanics/quantum-states-and-schrodinger-equation/"
+},
+{
+"id": "screening",
+"t": "screening",
+"d": "Mobile charges gather around a charge and hide it from afar.",
+"u": "/solid/electron-interactions-and-screening/"
+},
+{
+"id": "selection-rule",
+"t": "selection rule",
+"d": "A rule that says which jumps between states are possible.",
+"u": "/mechanics/symmetries-and-conservation-laws/",
+"a": [
+"selection rules"
+]
+},
+{
+"id": "semiconductor",
+"t": "semiconductor",
+"d": "A material with a small band gap, whose conductivity can be tuned over many powers of ten.",
+"u": "/solid/semiconductors/",
+"a": [
+"semiconductors"
+]
+},
+{
+"id": "shannon-entropy",
+"t": "Shannon entropy",
+"d": "The average surprise of a message, in bits.",
+"u": "/information/quantum-information-theory/"
+},
+{
+"id": "shor-s-algorithm",
+"t": "Shor's algorithm",
+"d": "A quantum method that finds the factors of large numbers quickly.",
+"u": "/information/quantum-fourier-transform-and-shor-s-algorithm/"
+},
+{
+"id": "shot-noise",
+"t": "shot noise",
+"d": "The random spread that comes from counting independent particles.",
+"u": "/light/quantum-optics/"
+},
+{
+"id": "singlet",
+"t": "singlet",
+"d": "A state of two spins with total spin zero. Whatever axis you choose, the two always give opposite results.",
+"u": "/foundations/epr-and-bell-s-theorem/",
+"a": [
+"singlet state"
+]
+},
+{
+"id": "slater-determinant",
+"t": "Slater determinant",
+"d": "A wavefunction built from orbitals that changes sign when two electrons are swapped.",
+"u": "/chemistry/hartree-fock-theory/",
+"a": [
+"Slater determinants"
+]
+},
+{
+"id": "spin",
+"t": "spin",
+"d": "The built-in angular momentum of a particle. It does not come from any turning motion.",
+"u": "/mechanics/three-dimensional-problems-and-angular-momentum/"
+},
+{
+"id": "spin-liquid",
+"t": "spin liquid",
+"d": "A magnet whose spins never freeze but stay entangled down to absolute zero.",
+"u": "/magnetism/quantum-magnetism/",
+"a": [
+"spin liquids"
+]
+},
+{
+"id": "spinor",
+"t": "spinor",
+"d": "The object that describes a particle of spin ½. It must be turned twice around to come back to itself.",
+"u": "/qft/the-dirac-field/",
+"a": [
+"spinors"
+]
+},
+{
+"id": "spontaneous-emission",
+"t": "spontaneous emission",
+"d": "An excited atom gives off a photon by itself at a random moment.",
+"u": "/mechanics/time-dependent-perturbation-theory/"
+},
+{
+"id": "spontaneous-symmetry-breaking",
+"t": "spontaneous symmetry breaking",
+"d": "The laws have a symmetry, but the state of lowest energy does not.",
+"u": "/qft/symmetry-breaking-and-the-higgs-mechanism/",
+"a": [
+"symmetry breaking"
+]
+},
+{
+"id": "squeezed-state",
+"t": "squeezed state",
+"d": "Light with less noise than the vacuum in one quantity and more in another.",
+"u": "/light/quantum-optics/",
+"a": [
+"squeezed light",
+"squeezed states"
+]
+},
+{
+"id": "squid",
+"t": "SQUID",
+"d": "A superconducting ring with two junctions, the most sensitive detector of magnetic fields.",
+"u": "/supercond/josephson-effects/",
+"a": [
+"SQUIDs"
+]
+},
+{
+"id": "standard-deviation",
+"t": "standard deviation",
+"d": "The typical distance of results from their average.",
+"u": "/foundations/probability-basics/"
+},
+{
+"id": "stationary-state",
+"t": "stationary state",
+"d": "A state of definite energy. Nothing you can measure in it changes with time.",
+"u": "/mechanics/quantum-states-and-schrodinger-equation/",
+"a": [
+"stationary states"
+]
+},
+{
+"id": "sterngerlach-experiment",
+"t": "Stern–Gerlach experiment",
+"d": "Atoms fly through an uneven magnetic field and split into separate beams, which shows that spin comes in steps.",
+"u": "/foundations/formalism/",
+"a": [
+"Stern–Gerlach"
+]
+},
+{
+"id": "stimulated-emission",
+"t": "stimulated emission",
+"d": "Light makes an excited atom give off a second photon that is identical to the first.",
+"u": "/mechanics/time-dependent-perturbation-theory/"
+},
+{
+"id": "superconducting-gap",
+"t": "superconducting gap",
+"d": "The least energy needed to break a pair.",
+"u": "/supercond/bcs-theory/"
+},
+{
+"id": "superconductor",
+"t": "superconductor",
+"d": "A material that carries current without resistance and expels magnetic fields.",
+"u": "/supercond/superconductivity/",
+"a": [
+"superconductors"
+]
+},
+{
+"id": "superexchange",
+"t": "superexchange",
+"d": "Exchange between two magnetic atoms through an atom in between.",
+"u": "/magnetism/exchange-interactions/"
+},
+{
+"id": "superfluid",
+"t": "superfluid",
+"d": "A fluid that flows without friction.",
+"u": "/light/cold-atoms-and-condensates/",
+"a": [
+"superfluidity"
+]
+},
+{
+"id": "superposition",
+"t": "superposition",
+"d": "A sum of states. A system in a superposition is not secretly in one of them: the parts can interfere.",
+"u": "/foundations/complex-numbers/"
+},
+{
+"id": "surface-code",
+"t": "surface code",
+"d": "An error-correcting code on a flat grid of qubits in which only neighbours are compared.",
+"u": "/information/fault-tolerant-quantum-computation/"
+},
+{
+"id": "syndrome",
+"t": "syndrome",
+"d": "The result of the checks in an error-correcting code: it points to the error without revealing the data.",
+"u": "/information/quantum-error-correction/",
+"a": [
+"syndromes"
+]
+},
+{
+"id": "taylor-series",
+"t": "Taylor series",
+"d": "A smooth function written as a sum of powers. The first few terms are often enough.",
+"u": "/foundations/maths-refresher/",
+"a": [
+"Taylor expansion"
+]
+},
+{
+"id": "tensor-product",
+"t": "tensor product",
+"d": "The way to combine the state spaces of two systems. Dimensions multiply.",
+"u": "/foundations/tensor-products/",
+"a": [
+"tensor products"
+]
+},
+{
+"id": "threshold-theorem",
+"t": "threshold theorem",
+"d": "Below a certain error rate, a quantum computation can be made as reliable as you like.",
+"u": "/information/fault-tolerant-quantum-computation/"
+},
+{
+"id": "tight-binding",
+"t": "tight binding",
+"d": "A picture in which electrons sit on atoms and hop between them.",
+"u": "/solid/nearly-free-electrons-and-tight-binding/",
+"a": [
+"tight-binding"
+]
+},
+{
+"id": "topological-insulator",
+"t": "topological insulator",
+"d": "A material that insulates inside and always conducts at its surface.",
+"u": "/materials/topological-materials/",
+"a": [
+"topological insulators"
+]
+},
+{
+"id": "topological-invariant",
+"t": "topological invariant",
+"d": "A whole number that cannot change as long as the energy gap stays open.",
+"u": "/materials/berry-phase-and-band-topology/",
+"a": [
+"topological invariants"
+]
+},
+{
+"id": "trace",
+"t": "trace",
+"d": "The sum of the diagonal elements of a matrix. It does not depend on the basis.",
+"u": "/foundations/operators-and-matrices/"
+},
+{
+"id": "transition-state",
+"t": "transition state",
+"d": "The highest point on the easiest path from one molecule to another.",
+"u": "/chemistry/computational-chemistry/",
+"a": [
+"transition states"
+]
+},
+{
+"id": "transmon",
+"t": "transmon",
+"d": "The most common superconducting qubit: a Josephson junction with a large capacitor.",
+"u": "/supercond/superconducting-qubits/",
+"a": [
+"transmons"
+]
+},
+{
+"id": "trotter-formula",
+"t": "Trotter formula",
+"d": "Chopping time into small slices so that the parts of a Hamiltonian can be applied one after another.",
+"u": "/information/quantum-simulation/",
+"a": [
+"Trotter"
+]
+},
+{
+"id": "tsirelson-s-bound",
+"t": "Tsirelson's bound",
+"d": "The largest value, 2√2, that quantum theory allows in the CHSH test.",
+"u": "/foundations/quantum-nonlocality/"
+},
+{
+"id": "tunnelling",
+"t": "tunnelling",
+"d": "A quantum particle can appear on the far side of a barrier that it does not have the energy to climb.",
+"u": "/mechanics/one-dimensional-problems/",
+"a": [
+"tunneling"
+]
+},
+{
+"id": "uncertainty-principle",
+"t": "uncertainty principle",
+"d": "Certain pairs of quantities, such as position and momentum, cannot both be sharp in any state.",
+"u": "/foundations/measurement-incompatibility/",
+"a": [
+"uncertainty relation",
+"Heisenberg's uncertainty principle"
+]
+},
+{
+"id": "unit-cell",
+"t": "unit cell",
+"d": "The block that builds a crystal when it is repeated.",
+"u": "/solid/crystal-lattices-and-symmetry/",
+"a": [
+"unit cells"
+]
+},
+{
+"id": "unitary",
+"t": "unitary",
+"d": "A change that keeps all lengths and angles between states. Undisturbed quantum evolution is unitary.",
+"u": "/foundations/eigenvalues-and-special-operators/",
+"a": [
+"unitary operator",
+"unitarity"
+]
+},
+{
+"id": "universality",
+"t": "universality",
+"d": "Very different systems behave in exactly the same way near a critical point.",
+"u": "/qft/the-renormalization-group/"
+},
+{
+"id": "unruh-effect",
+"t": "Unruh effect",
+"d": "An accelerating observer feels the empty vacuum as slightly warm.",
+"u": "/qft/qft-foundations/"
+},
+{
+"id": "vacuum-polarisation",
+"t": "vacuum polarisation",
+"d": "Pairs of virtual charges partly hide an electric charge, so it looks stronger from close by.",
+"u": "/qft/radiative-corrections/"
+},
+{
+"id": "van-der-waals-force",
+"t": "van der Waals force",
+"d": "A weak attraction between all atoms, caused by fluctuating charges.",
+"u": "/chemistry/chemical-bonding/",
+"a": [
+"van der Waals forces",
+"van der Waals"
+]
+},
+{
+"id": "variational-principle",
+"t": "variational principle",
+"d": "The average energy of any guessed state is never below the true ground-state energy.",
+"u": "/mechanics/the-variational-principle/"
+},
+{
+"id": "virtual-particle",
+"t": "virtual particle",
+"d": "An inner line of a Feynman diagram. It is part of a calculation and never reaches a detector.",
+"u": "/qft/feynman-diagrams/",
+"a": [
+"virtual particles"
+]
+},
+{
+"id": "von-neumann-entropy",
+"t": "von Neumann entropy",
+"d": "The missing information about a quantum state, in bits.",
+"u": "/information/quantum-information-theory/"
+},
+{
+"id": "vortex",
+"t": "vortex",
+"d": "A whirl that carries one flux quantum through a superconductor, or one unit of circulation in a superfluid.",
+"u": "/supercond/ginzburg-landau-theory-and-vortices/",
+"a": [
+"vortices"
+]
+},
+{
+"id": "wave-packet",
+"t": "wave packet",
+"d": "A wave confined to a small region, built from many wavelengths.",
+"u": "/mechanics/quantum-states-and-schrodinger-equation/",
+"a": [
+"wave packets"
+]
+},
+{
+"id": "wavefunction",
+"t": "wavefunction",
+"d": "The complex function that describes a quantum state. Its squared size gives the chance of finding the particle at each place.",
+"u": "/mechanics/quantum-states-and-schrodinger-equation/",
+"a": [
+"wave function",
+"wavefunctions"
+]
+},
+{
+"id": "weyl-semimetal",
+"t": "Weyl semimetal",
+"d": "A crystal in which bands touch at single points and electrons behave as if massless.",
+"u": "/materials/topological-materials/",
+"a": [
+"Weyl semimetals"
+]
+},
+{
+"id": "wkb-approximation",
+"t": "WKB approximation",
+"d": "A method for waves in slowly changing surroundings: the wavelength is taken to be the local one.",
+"u": "/mechanics/the-wkb-approximation/",
+"a": [
+"WKB"
+]
+},
+{
+"id": "work-function",
+"t": "work function",
+"d": "The energy needed to take an electron out of a metal.",
+"u": "/light/the-experiments-that-started-it/"
+},
+{
+"id": "zeeman-effect",
+"t": "Zeeman effect",
+"d": "The splitting of energy levels in a magnetic field.",
+"u": "/mechanics/charged-particles-and-spin-in-fields/"
+},
+{
+"id": "zero-point-energy",
+"t": "zero-point energy",
+"d": "The energy that is left in the lowest state. It can never be removed.",
+"u": "/mechanics/the-harmonic-oscillator/"
+}
+]

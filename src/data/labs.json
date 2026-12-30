@@ -1986,5 +1986,553 @@
   "hosts": [
    "/chemistry/molecular-orbitals/"
   ]
+ },
+ {
+  "id": "blackbody_lab",
+  "title": "The Glow of Hot Things",
+  "name": "Black-body light",
+  "line": "Heat an oven, see where the old theory fails, and fit Planck's law to the light of the Big Bang.",
+  "hue": "#6d7d1f",
+  "part": "light",
+  "partTitle": "Light, Heat and Particles",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 8 V56 H58' opacity='.4'/><path stroke='#6d7d1f' stroke-width='2' d='M8 55 C16 54 18 16 25 16 C33 16 36 48 58 53'/><path d='M10 12 C16 34 28 46 58 50' stroke-dasharray='3 3' opacity='.5'/></svg>",
+  "home": {
+   "title": "The Experiments That Started It",
+   "url": "/light/the-experiments-that-started-it/"
+  },
+  "hosts": [
+   "/light/the-experiments-that-started-it/"
+  ]
+ },
+ {
+  "id": "photoelectric_lab",
+  "title": "The Photoelectric Effect",
+  "name": "Photoelectric effect",
+  "line": "Knock electrons out of a metal with light and measure Planck's constant from a straight line.",
+  "hue": "#6d7d1f",
+  "part": "light",
+  "partTitle": "Light, Heat and Particles",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M46 12 V52' stroke-width='4'/><path stroke='#6d7d1f' d='M8 14 q4 -5 8 0 t8 0 t8 0 t10 6'/><path stroke='#6d7d1f' d='M8 28 q4 -5 8 0 t8 0 t8 0 t10 2'/><path d='M40 34 L22 46 M40 40 L28 54' /><circle cx='20' cy='47' r='3' fill='#6d7d1f' stroke='#6d7d1f'/><circle cx='26' cy='56' r='3' fill='#6d7d1f' stroke='#6d7d1f'/></svg>",
+  "home": {
+   "title": "The Experiments That Started It",
+   "url": "/light/the-experiments-that-started-it/"
+  },
+  "hosts": [
+   "/light/the-experiments-that-started-it/"
+  ]
+ },
+ {
+  "id": "franck_hertz_lab",
+  "title": "The Franck–Hertz Experiment",
+  "name": "Franck–Hertz",
+  "line": "Send electrons through mercury vapour. The dips in the current show that atoms have steps.",
+  "hue": "#6d7d1f",
+  "part": "light",
+  "partTitle": "Light, Heat and Particles",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 8 V56 H58' opacity='.4'/><path stroke='#6d7d1f' stroke-width='2' d='M8 55 C14 52 16 40 19 40 C22 40 22 48 25 48 C29 48 30 28 34 28 C38 28 37 42 41 42 C46 42 46 14 50 14 C54 14 53 34 57 34'/></svg>",
+  "home": {
+   "title": "The Experiments That Started It",
+   "url": "/light/the-experiments-that-started-it/"
+  },
+  "hosts": [
+   "/light/the-experiments-that-started-it/"
+  ]
+ },
+ {
+  "id": "statistics_lab",
+  "title": "Bosons, Fermions and Classical Particles",
+  "name": "Quantum statistics",
+  "line": "Fill the same shelves with three kinds of particle and watch three different worlds appear.",
+  "hue": "#6d7d1f",
+  "part": "light",
+  "partTitle": "Light, Heat and Particles",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 52 H28 M8 40 H28 M8 28 H28 M8 16 H28 M36 52 H56 M36 40 H56 M36 28 H56 M36 16 H56' opacity='.5'/><g fill='#6d7d1f' stroke='#6d7d1f'><circle cx='13' cy='48' r='2.6'/><circle cx='19' cy='48' r='2.6'/><circle cx='25' cy='48' r='2.6'/><circle cx='16' cy='36' r='2.6'/><circle cx='46' cy='48' r='2.6'/><circle cx='46' cy='36' r='2.6'/><circle cx='46' cy='24' r='2.6'/><circle cx='46' cy='12' r='2.6'/></g></svg>",
+  "home": {
+   "title": "Quantum Statistical Mechanics",
+   "url": "/light/quantum-statistical-mechanics/"
+  },
+  "hosts": [
+   "/light/quantum-statistical-mechanics/"
+  ]
+ },
+ {
+  "id": "heat_engine_lab",
+  "title": "A Quantum Heat Engine",
+  "name": "Quantum heat engine",
+  "line": "Run an Otto cycle on a single spin and compare it with Carnot's limit.",
+  "hue": "#6d7d1f",
+  "part": "light",
+  "partTitle": "Light, Heat and Particles",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 8 V56 H58' opacity='.4'/><path stroke='#6d7d1f' stroke-width='2' d='M18 44 L46 36 V16 L18 32 Z'/><path d='M32 38 l-4 -1 m4 1 l-2 4 M32 24 l4 0 m-4 0 l2 -4' /><circle cx='32' cy='34' r='2' fill='#6d7d1f' stroke='#6d7d1f'/></svg>",
+  "home": {
+   "title": "Quantum Thermodynamics",
+   "url": "/light/quantum-thermodynamics/"
+  },
+  "hosts": [
+   "/light/quantum-thermodynamics/"
+  ]
+ },
+ {
+  "id": "hom_lab",
+  "title": "Two Photons at a Beam Splitter",
+  "name": "Hong–Ou–Mandel",
+  "line": "Let two identical photons meet. They always leave together.",
+  "hue": "#6d7d1f",
+  "part": "light",
+  "partTitle": "Light, Heat and Particles",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M20 44 L44 20' stroke-width='2'/><path stroke='#6d7d1f' d='M6 32 H58 M32 6 V58' opacity='.55'/><circle cx='50' cy='32' r='3.4' fill='#6d7d1f' stroke='#6d7d1f'/><circle cx='57' cy='32' r='3.4' fill='#6d7d1f' stroke='#6d7d1f'/><path d='M12 28 l5 4 -5 4 M28 50 l4 -5 4 5' /></svg>",
+  "home": {
+   "title": "Quantum Optics",
+   "url": "/light/quantum-optics/"
+  },
+  "hosts": [
+   "/light/quantum-optics/"
+  ]
+ },
+ {
+  "id": "photon_stats_lab",
+  "title": "States of Light",
+  "name": "States of light",
+  "line": "Laser light, lamps, single photons and squeezed light, seen as hills in phase space.",
+  "hue": "#6d7d1f",
+  "part": "light",
+  "partTitle": "Light, Heat and Particles",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 32 H56 M32 8 V56' opacity='.35'/><ellipse cx='40' cy='24' rx='13' ry='5' transform='rotate(-35 40 24)' stroke='#6d7d1f' stroke-width='2'/><circle cx='22' cy='42' r='8'/><circle cx='22' cy='42' r='4' opacity='.5'/></svg>",
+  "home": {
+   "title": "Quantum Optics",
+   "url": "/light/quantum-optics/"
+  },
+  "hosts": [
+   "/light/quantum-optics/"
+  ]
+ },
+ {
+  "id": "eraser_lab",
+  "title": "The Quantum Eraser",
+  "name": "Quantum eraser",
+  "line": "Mark the path and the stripes vanish. Erase the mark and they come back in the coincidences.",
+  "hue": "#6d7d1f",
+  "part": "light",
+  "partTitle": "Light, Heat and Particles",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M18 8 V22 M18 28 V36 M18 42 V56' stroke-width='3'/><path stroke='#6d7d1f' d='M44 8 C52 12 52 14 44 18 C36 22 36 24 44 28 C52 32 52 34 44 38 C36 42 36 44 44 48 C52 52 52 54 46 57' stroke-width='2'/><path d='M44 8 C36 12 36 14 44 18 C52 22 52 24 44 28 C36 32 36 34 44 38 C52 42 52 44 44 48' stroke-dasharray='2 3' opacity='.6'/></svg>",
+  "home": {
+   "title": "Quantum Optics",
+   "url": "/light/quantum-optics/"
+  },
+  "hosts": [
+   "/light/quantum-optics/"
+  ]
+ },
+ {
+  "id": "laser_lab",
+  "title": "Build a Laser",
+  "name": "Laser",
+  "line": "Pump the atoms, close the mirrors, and find the threshold where the light switches on.",
+  "hue": "#6d7d1f",
+  "part": "light",
+  "partTitle": "Light, Heat and Particles",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M10 18 V46 M44 18 V46' stroke-width='3'/><rect x='16' y='24' width='22' height='16' rx='2'/><path stroke='#6d7d1f' stroke-width='2.4' d='M10 32 H60'/><path stroke='#6d7d1f' d='M22 50 l-3 6 M27 50 v7 M32 50 l3 6' opacity='.7'/></svg>",
+  "home": {
+   "title": "Lasers",
+   "url": "/light/lasers/"
+  },
+  "hosts": [
+   "/light/lasers/"
+  ]
+ },
+ {
+  "id": "bec_lab",
+  "title": "Bose–Einstein Condensation",
+  "name": "Bose–Einstein condensate",
+  "line": "Cool a cloud of atoms until they all step to the same beat, then let it fly.",
+  "hue": "#6d7d1f",
+  "part": "light",
+  "partTitle": "Light, Heat and Particles",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 8 V56 H58' opacity='.4'/><path stroke='#6d7d1f' stroke-width='2' d='M10 54 C24 53 30 48 32 14 C34 48 40 53 56 54'/><path d='M10 50 C22 44 26 38 32 38 C38 38 42 44 56 50' stroke-dasharray='3 3' opacity='.6'/></svg>",
+  "home": {
+   "title": "Cold Atoms and Condensates",
+   "url": "/light/cold-atoms-and-condensates/"
+  },
+  "hosts": [
+   "/light/cold-atoms-and-condensates/"
+  ]
+ },
+ {
+  "id": "clock_lab",
+  "title": "An Atomic Clock",
+  "name": "Atomic clock",
+  "line": "Toss atoms up a fountain, pulse them twice, and lock an oscillator to the central fringe.",
+  "hue": "#6d7d1f",
+  "part": "light",
+  "partTitle": "Light, Heat and Particles",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='32' cy='32' r='22'/><path stroke='#6d7d1f' stroke-width='2' d='M32 32 V17 M32 32 L43 38'/><path stroke='#6d7d1f' d='M14 32 q3 -8 6 0 t6 0' opacity='.7'/><path d='M32 10 V13 M32 51 V54 M10 32 H13 M51 32 H54'/></svg>",
+  "home": {
+   "title": "Quantum Sensing and Atomic Clocks",
+   "url": "/light/quantum-sensing/"
+  },
+  "hosts": [
+   "/light/quantum-sensing/"
+  ]
+ },
+ {
+  "id": "bomb_lab",
+  "title": "The Bomb Tester",
+  "name": "Bomb tester",
+  "line": "Find out that a bomb works without a single photon touching it.",
+  "hue": "#6d7d1f",
+  "part": "light",
+  "partTitle": "Light, Heat and Particles",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='28' cy='38' r='15' fill='#1b1f24' fill-opacity='.12'/><path d='M38 26 L43 21 C47 17 50 20 52 16'/><path stroke='#6d7d1f' stroke-width='2' d='M52 8 V11 M58 14 H55 M57 9 L55 11'/><path stroke='#6d7d1f' d='M4 38 H13 M43 38 H60' stroke-dasharray='3 3'/></svg>",
+  "home": {
+   "title": "Quantum Sensing and Atomic Clocks",
+   "url": "/light/quantum-sensing/"
+  },
+  "hosts": [
+   "/light/quantum-sensing/"
+  ]
+ },
+ {
+  "id": "nuclear_lab",
+  "title": "The Atomic Nucleus",
+  "name": "Atomic nucleus",
+  "line": "Build a nucleus, see what it is worth in energy, and measure a half-life.",
+  "hue": "#6d7d1f",
+  "part": "light",
+  "partTitle": "Light, Heat and Particles",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><g><circle cx='26' cy='26' r='8' fill='#6d7d1f' stroke='#6d7d1f'/><circle cx='39' cy='25' r='8'/><circle cx='21' cy='38' r='8'/><circle cx='34' cy='38' r='8' fill='#6d7d1f' stroke='#6d7d1f'/><circle cx='46' cy='38' r='8'/></g></svg>",
+  "home": {
+   "title": "Nuclear Physics",
+   "url": "/light/nuclear-physics/"
+  },
+  "hosts": [
+   "/light/nuclear-physics/"
+  ]
+ },
+ {
+  "id": "particle_lab",
+  "title": "Particles in Collision",
+  "name": "Particle physics",
+  "line": "Scan an electron–positron collider across the Z boson and count the families of neutrinos.",
+  "hue": "#6d7d1f",
+  "part": "light",
+  "partTitle": "Light, Heat and Particles",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='32' cy='32' r='24' opacity='.4'/><circle cx='32' cy='32' r='14' opacity='.4'/><path stroke='#6d7d1f' stroke-width='2' d='M32 32 C38 26 40 18 38 8 M32 32 C24 36 16 36 8 44 M32 32 L54 46'/><path d='M32 32 L14 16 M32 32 L30 56' stroke-dasharray='2 3'/></svg>",
+  "home": {
+   "title": "Particle Physics",
+   "url": "/light/particle-physics/"
+  },
+  "hosts": [
+   "/light/particle-physics/"
+  ]
+ },
+ {
+  "id": "circuit_lab",
+  "title": "Circuit Builder",
+  "name": "Circuit builder",
+  "line": "Put gates on wires, run the circuit, and follow every qubit step by step.",
+  "hue": "#d1495b",
+  "part": "information",
+  "partTitle": "Quantum Information and Computation",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M6 18 H58 M6 32 H58 M6 46 H58'/><rect x='11' y='12' width='12' height='12' fill='#d1495b' stroke='#d1495b'/><circle cx='34' cy='18' r='2.5' fill='#1b1f24'/><path d='M34 18 V38'/><circle cx='34' cy='32' r='6'/><circle cx='48' cy='32' r='2.5' fill='#1b1f24'/><path d='M48 32 V52'/><circle cx='48' cy='46' r='6'/></svg>",
+  "home": {
+   "title": "Quantum Circuits and Universality",
+   "url": "/information/quantum-circuits-and-universality/"
+  },
+  "hosts": [
+   "/information/quantum-circuits-and-universality/"
+  ]
+ },
+ {
+  "id": "shor_lab",
+  "title": "Factoring with Shor's Algorithm",
+  "name": "Shor's algorithm",
+  "line": "Turn the search for factors into the search for a rhythm, and let interference find it.",
+  "hue": "#d1495b",
+  "part": "information",
+  "partTitle": "Quantum Information and Computation",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='32' cy='32' r='21' opacity='.4'/><path stroke='#d1495b' stroke-width='2' d='M32 11 L50 42 L14 42 Z'/><g fill='#1b1f24'><circle cx='32' cy='11' r='3'/><circle cx='50' cy='42' r='3'/><circle cx='14' cy='42' r='3'/><circle cx='50' cy='22' r='1.6'/><circle cx='14' cy='22' r='1.6'/><circle cx='32' cy='53' r='1.6'/></g></svg>",
+  "home": {
+   "title": "The Quantum Fourier Transform and Shor’s Algorithm",
+   "url": "/information/quantum-fourier-transform-and-shor-s-algorithm/"
+  },
+  "hosts": [
+   "/information/quantum-fourier-transform-and-shor-s-algorithm/"
+  ]
+ },
+ {
+  "id": "cloning_lab",
+  "title": "The Copier That Cannot Exist",
+  "name": "No cloning",
+  "line": "Try to copy a qubit. The best machine allowed by nature gets five sixths of it right.",
+  "hue": "#d1495b",
+  "part": "information",
+  "partTitle": "Quantum Information and Computation",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='16' cy='32' r='10' stroke='#d1495b' stroke-width='2'/><path stroke='#d1495b' d='M16 32 L22 25'/><path d='M28 32 H36 M33 29 l3 3 -3 3'/><circle cx='49' cy='18' r='9'/><circle cx='49' cy='46' r='9'/><path d='M49 18 L53 13 M49 46 L53 41' opacity='.6'/></svg>",
+  "home": {
+   "title": "Distinguishability and No-Cloning",
+   "url": "/information/distinguishability-and-no-cloning/"
+  },
+  "hosts": [
+   "/information/distinguishability-and-no-cloning/"
+  ]
+ },
+ {
+  "id": "compression_lab",
+  "title": "Compressing Quantum Data",
+  "name": "Quantum compression",
+  "line": "Squeeze a stream of qubits as far as Schumacher's theorem allows, and no further.",
+  "hue": "#d1495b",
+  "part": "information",
+  "partTitle": "Quantum Information and Computation",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 14 H26 L36 26 H58 M8 50 H26 L36 38 H58'/><g fill='#d1495b' stroke='#d1495b'><circle cx='13' cy='24' r='2.6'/><circle cx='13' cy='32' r='2.6'/><circle cx='13' cy='40' r='2.6'/><circle cx='22' cy='28' r='2.6'/><circle cx='22' cy='36' r='2.6'/><circle cx='42' cy='32' r='2.6'/><circle cx='51' cy='32' r='2.6'/></g></svg>",
+  "home": {
+   "title": "Quantum Shannon Theory",
+   "url": "/information/quantum-shannon-theory/"
+  },
+  "hosts": [
+   "/information/quantum-shannon-theory/",
+   "/information/quantum-information-theory/"
+  ]
+ },
+ {
+  "id": "surface_code_lab",
+  "title": "The Surface Code",
+  "name": "Surface code",
+  "line": "Hit a sheet of qubits with errors, read the checks, and let a decoder put things right.",
+  "hue": "#d1495b",
+  "part": "information",
+  "partTitle": "Quantum Information and Computation",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><g stroke='none'><rect x='12' y='12' width='13' height='13' fill='#d1495b' opacity='.85'/><rect x='25' y='12' width='13' height='13' fill='#d1495b' opacity='.25'/><rect x='38' y='12' width='13' height='13' fill='#d1495b' opacity='.85'/><rect x='12' y='25' width='13' height='13' fill='#d1495b' opacity='.25'/><rect x='25' y='25' width='13' height='13' fill='#d1495b' opacity='.85'/><rect x='38' y='25' width='13' height='13' fill='#d1495b' opacity='.25'/><rect x='12' y='38' width='13' height='13' fill='#d1495b' opacity='.85'/><rect x='25' y='38' width='13' height='13' fill='#d1495b' opacity='.25'/><rect x='38' y='38' width='13' height='13' fill='#d1495b' opacity='.85'/></g><path d='M12 12 H51 V51 H12 Z M12 25 H51 M12 38 H51 M25 12 V51 M38 12 V51' opacity='.5'/></svg>",
+  "home": {
+   "title": "Fault-Tolerant Quantum Computation",
+   "url": "/information/fault-tolerant-quantum-computation/"
+  },
+  "hosts": [
+   "/information/fault-tolerant-quantum-computation/",
+   "/information/quantum-error-correction/"
+  ]
+ },
+ {
+  "id": "zeno_lab",
+  "title": "The Quantum Zeno Effect",
+  "name": "Quantum Zeno effect",
+  "line": "Look often enough, and a quantum system stops changing.",
+  "hue": "#d1495b",
+  "part": "information",
+  "partTitle": "Quantum Information and Computation",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 8 V56 H58' opacity='.4'/><path d='M8 14 C24 16 28 52 54 54' stroke-dasharray='3 3' opacity='.6'/><path stroke='#d1495b' stroke-width='2' d='M8 14 C13 14 15 16 17 18 C22 18 24 19 26 21 C31 21 33 22 35 24 C40 24 42 25 44 27 C49 27 51 28 54 30'/><path d='M17 10 V14 M26 12 V17 M35 15 V20 M44 18 V23'/></svg>",
+  "home": {
+   "title": "Quantum Channels and Open Systems",
+   "url": "/information/quantum-channels-and-open-systems/"
+  },
+  "hosts": [
+   "/information/quantum-channels-and-open-systems/",
+   "/foundations/measurement-problem/"
+  ]
+ },
+ {
+  "id": "junction_lab",
+  "title": "Inside a p–n Junction",
+  "name": "p–n junction",
+  "line": "Join two pieces of silicon and get a diode, a light source and a solar cell.",
+  "hue": "#5b6abf",
+  "part": "solid",
+  "partTitle": "Solid State Physics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><rect x='8' y='20' width='48' height='24' rx='2'/><path d='M27 20 V44 M37 20 V44' stroke-dasharray='2 3'/><path stroke='#5b6abf' stroke-width='2' d='M13 32 H21 M17 28 V36 M43 32 H51'/><path d='M4 32 H8 M56 32 H60'/></svg>",
+  "home": {
+   "title": "Semiconductor Junctions and Devices",
+   "url": "/solid/semiconductor-junctions-and-devices/"
+  },
+  "hosts": [
+   "/solid/semiconductor-junctions-and-devices/"
+  ]
+ },
+ {
+  "id": "transistor_lab",
+  "title": "The Transistor",
+  "name": "Transistor",
+  "line": "Open a channel with a gate, read its curves, and join two of them to a logic gate.",
+  "hue": "#5b6abf",
+  "part": "solid",
+  "partTitle": "Solid State Physics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M10 44 H54' stroke-width='2'/><rect x='10' y='36' width='11' height='8'/><rect x='43' y='36' width='11' height='8'/><path stroke='#5b6abf' stroke-width='2.4' d='M21 38 H43'/><rect x='21' y='24' width='22' height='8' fill='#5b6abf' stroke='#5b6abf'/><path d='M32 24 V10 M15 36 V16 M49 36 V16'/></svg>",
+  "home": {
+   "title": "Semiconductor Junctions and Devices",
+   "url": "/solid/semiconductor-junctions-and-devices/"
+  },
+  "hosts": [
+   "/solid/semiconductor-junctions-and-devices/"
+  ]
+ },
+ {
+  "id": "qdot_lab",
+  "title": "Quantum Dots",
+  "name": "Quantum dots",
+  "line": "Let electrons in one at a time, and choose the colour of a crystal by its size.",
+  "hue": "#5b6abf",
+  "part": "solid",
+  "partTitle": "Solid State Physics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='32' cy='32' r='11' fill='#5b6abf' stroke='#5b6abf' fill-opacity='.35'/><circle cx='32' cy='32' r='3' fill='#1b1f24'/><path d='M4 32 H14 M50 32 H60 M18 24 V40 M46 24 V40' stroke-width='2'/><path d='M24 54 H40 M32 54 V47'/></svg>",
+  "home": {
+   "title": "Surfaces, Nanostructures and Quantum Transport",
+   "url": "/solid/surfaces-nanostructures-and-quantum-transport/"
+  },
+  "hosts": [
+   "/solid/surfaces-nanostructures-and-quantum-transport/"
+  ]
+ },
+ {
+  "id": "qpc_lab",
+  "title": "Conductance in Steps",
+  "name": "Quantum point contact",
+  "line": "Squeeze the path of the electrons and see the conductance climb a perfect staircase.",
+  "hue": "#5b6abf",
+  "part": "solid",
+  "partTitle": "Solid State Physics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 8 V56 H58' opacity='.4'/><path stroke='#5b6abf' stroke-width='2' d='M8 54 H18 C21 54 20 43 23 43 H30 C33 43 32 32 35 32 H42 C45 32 44 21 47 21 H56'/></svg>",
+  "home": {
+   "title": "Surfaces, Nanostructures and Quantum Transport",
+   "url": "/solid/surfaces-nanostructures-and-quantum-transport/"
+  },
+  "hosts": [
+   "/solid/surfaces-nanostructures-and-quantum-transport/"
+  ]
+ },
+ {
+  "id": "mri_lab",
+  "title": "Magnetic Resonance Imaging",
+  "name": "MRI scanner",
+  "line": "Choose the timing of the pulses, find the tumour, and see how a picture grows out of radio signals.",
+  "hue": "#b5547a",
+  "part": "magnetism",
+  "partTitle": "Magnetism",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='34' cy='30' r='22'/><circle cx='34' cy='30' r='11' stroke='#b5547a' stroke-width='2'/><path d='M4 38 H34' stroke-width='3'/><circle cx='34' cy='32' r='4' fill='#b5547a' stroke='#b5547a'/><path d='M22 52 H46'/></svg>",
+  "home": {
+   "title": "Spin Waves and Magnetic Resonance",
+   "url": "/magnetism/spin-waves-and-magnetic-resonance/"
+  },
+  "hosts": [
+   "/magnetism/spin-waves-and-magnetic-resonance/"
+  ]
+ },
+ {
+  "id": "domains_lab",
+  "title": "Magnetic Domains",
+  "name": "Magnetic domains",
+  "line": "Watch a film split into stripes, sweep the field, and trace the loop that stores your data.",
+  "hue": "#b5547a",
+  "part": "magnetism",
+  "partTitle": "Magnetism",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 32 H56 M32 8 V56' opacity='.35'/><path stroke='#b5547a' stroke-width='2' d='M54 12 C36 12 26 13 24 24 C22 40 20 51 10 52 C28 52 38 51 40 40 C42 24 44 13 54 12'/></svg>",
+  "home": {
+   "title": "Micromagnetism, Domains and Hysteresis",
+   "url": "/magnetism/micromagnetism-domains-and-hysteresis/"
+  },
+  "hosts": [
+   "/magnetism/micromagnetism-domains-and-hysteresis/"
+  ]
+ },
+ {
+  "id": "topo_surface_lab",
+  "title": "The Surface of a Topological Insulator",
+  "name": "Topological surface",
+  "line": "A surface that must conduct: turn its cone of energies and try to stop an electron.",
+  "hue": "#d98e2b",
+  "part": "materials",
+  "partTitle": "Quantum Materials",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><ellipse cx='32' cy='12' rx='20' ry='5' stroke='#d98e2b' stroke-width='2'/><ellipse cx='32' cy='52' rx='20' ry='5'/><path d='M12 12 L52 52 M52 12 L12 52'/><path stroke='#d98e2b' d='M20 22 L28 24 M44 22 L36 20' stroke-width='2'/></svg>",
+  "home": {
+   "title": "Topological Materials",
+   "url": "/materials/topological-materials/"
+  },
+  "hosts": [
+   "/materials/topological-materials/"
+  ]
+ },
+ {
+  "id": "cdw_lab",
+  "title": "A Chain That Pairs Up",
+  "name": "Peierls chain",
+  "line": "A one-dimensional metal cannot stay a metal. Let the chain decide, then move a soliton.",
+  "hue": "#d98e2b",
+  "part": "materials",
+  "partTitle": "Quantum Materials",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M6 24 H58 M6 44 H58' opacity='.35'/><g fill='#1b1f24' fill-opacity='.15'><circle cx='8' cy='24' r='3.4'/><circle cx='20' cy='24' r='3.4'/><circle cx='32' cy='24' r='3.4'/><circle cx='44' cy='24' r='3.4'/><circle cx='56' cy='24' r='3.4'/></g><g fill='#d98e2b' stroke='#d98e2b'><circle cx='10' cy='44' r='3.4'/><circle cx='18' cy='44' r='3.4'/><circle cx='34' cy='44' r='3.4'/><circle cx='42' cy='44' r='3.4'/><circle cx='56' cy='44' r='3.4'/></g></svg>",
+  "home": {
+   "title": "Electron–Phonon Coupling, Polarons and Charge Density Waves",
+   "url": "/materials/electron-phonon-coupling-polarons-and-charge-density-waves/"
+  },
+  "hosts": [
+   "/materials/electron-phonon-coupling-polarons-and-charge-density-waves/"
+  ]
+ },
+ {
+  "id": "rovib_lab",
+  "title": "A Molecule That Turns and Swings",
+  "name": "Molecular spectra",
+  "line": "Read the infrared lines of hydrogen chloride and measure the length of a bond.",
+  "hue": "#2f8f9d",
+  "part": "chemistry",
+  "partTitle": "Quantum Chemistry",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><circle cx='14' cy='20' r='7'/><circle cx='50' cy='20' r='10' stroke='#2f8f9d' stroke-width='2'/><path d='M21 20 l3 -5 4 10 4 -10 4 10 4 -5'/><path d='M8 56 H58' opacity='.4'/><path stroke='#2f8f9d' stroke-width='2' d='M12 56 V50 M18 56 V44 M24 56 V40 M29 56 V46 M39 56 V44 M44 56 V38 M49 56 V43 M54 56 V50'/></svg>",
+  "home": {
+   "title": "Computational Chemistry",
+   "url": "/chemistry/computational-chemistry/"
+  },
+  "hosts": [
+   "/chemistry/computational-chemistry/",
+   "/chemistry/forces-dynamics-and-response/"
+  ]
+ },
+ {
+  "id": "raman_lab",
+  "title": "Raman Spectroscopy",
+  "name": "Raman effect",
+  "line": "Shine a laser on a sample. The faint light of other colours names the material.",
+  "hue": "#5b6abf",
+  "part": "solid",
+  "partTitle": "Solid State Physics",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M28 8 L42 40 H14 Z' opacity='.6'/><path stroke='#5b6abf' stroke-width='2.4' d='M4 30 H21'/><path d='M35 24 L58 14 M37 29 L58 28 M39 34 L58 42'/><path stroke='#5b6abf' d='M10 56 V52 M20 56 V44 M30 56 V50 M46 56 V40'/><path d='M6 56 H58' opacity='.4'/></svg>",
+  "home": {
+   "title": "Dielectrics, Optics and Ferroelectrics",
+   "url": "/solid/dielectrics-optics-and-ferroelectrics/"
+  },
+  "hosts": [
+   "/solid/dielectrics-optics-and-ferroelectrics/"
+  ]
+ },
+ {
+  "id": "molecule_builder_lab",
+  "title": "Molecule Builder",
+  "name": "Molecule builder",
+  "line": "Join atoms, let the electron pairs push, and find the shape and the polarity.",
+  "hue": "#2f8f9d",
+  "part": "chemistry",
+  "partTitle": "Quantum Chemistry",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M32 30 L16 46 M32 30 L48 46 M32 30 V12'/><circle cx='32' cy='30' r='9' fill='#2f8f9d' stroke='#2f8f9d'/><circle cx='15' cy='47' r='6'/><circle cx='49' cy='47' r='6'/><circle cx='32' cy='11' r='5' stroke-dasharray='2 2'/></svg>",
+  "home": {
+   "title": "Chemical Bonding",
+   "url": "/chemistry/chemical-bonding/"
+  },
+  "hosts": [
+   "/chemistry/chemical-bonding/"
+  ]
+ },
+ {
+  "id": "maths_lab",
+  "title": "The Maths Bench",
+  "name": "Maths bench",
+  "line": "Slopes, areas, polynomials that hug a curve, and the spiral behind Euler's formula.",
+  "hue": "#1f6fa8",
+  "part": "foundations",
+  "partTitle": "Quantum Foundations",
+  "icon": "<svg class='glyph' viewBox='0 0 64 64' fill='none' stroke='#1b1f24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'><path d='M8 8 V56 H58' opacity='.4'/><path stroke='#1f6fa8' stroke-width='2' d='M10 50 C20 50 24 12 34 14 C44 16 44 40 56 36'/><path d='M14 58 L34 14' opacity='0'/><path d='M12 44 L36 8' stroke-dasharray='3 3'/><circle cx='22' cy='29' r='2.6' fill='#1f6fa8' stroke='#1f6fa8'/></svg>",
+  "home": {
+   "title": "Maths Refresher",
+   "url": "/foundations/maths-refresher/"
+  },
+  "hosts": [
+   "/foundations/maths-refresher/"
+  ]
  }
 ]

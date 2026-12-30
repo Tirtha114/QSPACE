@@ -1,5 +1,5 @@
 // Peres–Mermin magic square: classical players top out at 8/9; quantum players sharing two Bell pairs never lose.
-import { button, controls, el, select, slider, stats, tabs, verdict } from "../kit";
+import { bench, button, controls, el, select, slider, stats, tabs, verdict } from "../kit";
 
 const OPS = [[["I", "Z"], ["Z", "I"], ["Z", "Z"]], [["X", "I"], ["I", "X"], ["X", "X"]], [["X", "Z"], ["Z", "X"], ["Y", "Y"]]];
 const COLT = [1, 1, -1];
@@ -65,9 +65,11 @@ function grid(row?: number, col?: number, alice?: number[], bob?: number[], show
 
 export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Two-player duel", "Classical vs quantum"]);
+  type Rd = { row: number; col: number; a: number[]; b: number[] }; let nth = 0;
+  const board = (p: HTMLElement, line: string) => bench(p, () => import("../scenes/magic_square"), { rounds: [] as Rd[], id: "0", note: "play a round" }, { title: "The board", line });
   {
     const g = { row: 0, col: 0, alice: [] as number[], bob: [] as number[], hist: [] as boolean[] };
-    const box = el("div", "", p1);
+    const rig = board(p1, "Alice fills a row, Bob a column. Where they cross, both must have written the same."), box = el("div", "", p1);
     const setup = () => {
       box.innerHTML = "";
       el("p", "labnote", box, "The referee secretly gives <b>Alice a row</b> and <b>Bob a column</b> of a 3×3 grid. Each player fills in only their own line with ±1 values: Alice's row must multiply to +1; Bob's column must multiply to +1, +1, −1 (columns 1, 2, 3). They <b>win</b> if they put the same value in the cell where the row and column cross. Neither player knows the other's line.");
@@ -98,6 +100,7 @@ export function mount(root: HTMLElement) {
       button(el("div", "btnrow", box), "Lock in & reveal", () => { g.bob = [v[0], v[1], t * v[0] * v[1]]; g.hist.push(g.alice[g.col] === g.bob[g.row]); results(); }, true);
     };
     const results = () => {
+      rig.set({ rounds: [{ row: g.row, col: g.col, a: g.alice, b: g.bob }], id: `r${++nth}` });
       box.innerHTML = "";
       const a = g.alice[g.col], b = g.bob[g.row];
       verdict(el("div", "", box), a === b ? "win" : "lose", a === b ? `<b>Round won!</b> Both wrote <b>${pm1(a)}</b> in the shared cell (Row ${g.row + 1}, Col ${g.col + 1}).` : `<b>Round lost.</b> Alice wrote ${pm1(a)} and Bob wrote ${pm1(b)} in the shared cell (Row ${g.row + 1}, Col ${g.col + 1}).`);
@@ -112,6 +115,7 @@ export function mount(root: HTMLElement) {
     setup();
   }
   {
+    const rig = board(p2, "Rounds from your last run, one after the other.");
     el("p", "labnote", p2, "The quantum strategy: Alice and Bob share <b>two Bell pairs</b> |Φ⁺⟩<sub>A₁B₁</sub> ⊗ |Φ⁺⟩<sub>A₂B₂</sub>. Each fills in the cells of their line by measuring the two-qubit observables below on their own qubits. Observables in a row or column commute, and their products are exactly +I (rows) and +I, +I, −I (columns), so every rule holds automatically.");
     el("div", "", p2, grid(undefined, undefined, undefined, undefined, true));
     const s = { n: 270, strat: "Quantum (two Bell pairs)" };
@@ -122,13 +126,14 @@ export function mount(root: HTMLElement) {
     const out = el("div", "", p2);
     function run() {
       const wins = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], cnt = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
-      let last: [number, number, number[], number[]] = [0, 0, [], []];
+      let last: [number, number, number[], number[]] = [0, 0, [], []]; const some: Rd[] = [];
       for (let k = 0; k < s.n; k++) {
         const r = r3(), c = r3();
         const [a, b] = s.strat.startsWith("Quantum") ? quantumRound(r, c) : classicalRound(c, s.strat);
         cnt[r][c]++; if (a[c] === b[r]) wins[r][c]++;
-        last = [r, c, a, b];
+        last = [r, c, a, b]; if (some.length < 60) some.push({ row: r, col: c, a, b });
       }
+      rig.set({ rounds: some, id: `s${++nth}` });
       const rate = wins.flat().reduce((x, y) => x + y, 0) / s.n;
       out.innerHTML = "";
       verdict(el("div", "", out), rate > 0.999 ? "win" : "info", rate > 0.999 ? `<b>${(100 * rate).toFixed(1)}% win rate over ${s.n} rounds.</b> Every quantum measurement outcome is random, yet the shared cell always agrees.` : `<b>${(100 * rate).toFixed(1)}% win rate over ${s.n} rounds</b> with the ${s.strat.toLowerCase()}.`);

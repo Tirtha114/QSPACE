@@ -2,7 +2,7 @@
 title: "Tensor Products"
 key: "Tensor Products"
 part: "foundations"
-order: 6
+order: 7
 summary: "How to describe two or more systems together: the tensor (Kronecker) product of vectors and of matrices, product versus entangled states, measuring one part, and why the space grows exponentially."
 plain: "Two coins have four joint possibilities, not two plus two. Quantum systems combine the same way: the dimensions multiply. The tool that does this is the tensor product. A state of two systems built by simply pairing a state of each is a product state. But most states of the pair cannot be split up like that. Those are entangled states, in which the whole has a definite state while the parts on their own do not. Entanglement is the resource behind Bell's theorem, teleportation and quantum computing."
 refs: ["M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), §2.1.7 (tensor products) and §2.6 (EPR and Bell)", "L. Susskind and A. Friedman, *Quantum Mechanics: The Theoretical Minimum* (Basic Books, 2014), lectures 6–7 (combining systems, entanglement)", "E. Schrödinger, Discussion of probability relations between separated systems, *Proc. Cambridge Phil. Soc.* **31**, 555 (1935)"]

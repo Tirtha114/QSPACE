@@ -6,7 +6,7 @@ order: 10
 summary: "Hellmann–Feynman forces and Pulay corrections, the stress theorem, structure optimisation and prediction, Born–Oppenheimer and Car–Parrinello molecular dynamics, machine-learned potentials, phonons by frozen phonons and perturbation theory, Born charges, and free energies."
 plain: "Once the electrons are solved, the forces on the atoms follow almost for free. That lets a computer relax a crystal into its true shape, watch liquid water flow, predict new materials at pressures no lab can easily reach, and compute how atoms vibrate. Machine learning now copies these quantum forces into fast models that simulate millions of atoms."
 refs: ["R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 19–20 and Appendices G, I", "R. Car and M. Parrinello, Phys. Rev. Lett. 55, 2471 (1985)", "S. Baroni, S. de Gironcoli, A. Dal Corso and P. Giannozzi, 'Phonons and related crystal properties from density-functional perturbation theory', Rev. Mod. Phys. 73, 515 (2001)"]
-labs: ["molecular_dynamics_lab"]
+labs: ["molecular_dynamics_lab", "rovib_lab"]
 minutes: 4
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=forces-dynamics-and-response"
 ---

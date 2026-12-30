@@ -2,7 +2,7 @@
 title: "Operators and Matrices"
 key: "Operators and Matrices"
 part: "foundations"
-order: 4
+order: 5
 summary: "Operators as machines that turn vectors into vectors, how a matrix is built from an operator, multiplying matrices, outer products, the adjoint (dagger) and the trace."
 plain: "An operator is a machine: feed it a state vector and it hands you back another one. In quantum theory operators describe everything that can be done to a system: letting time pass, rotating a spin, asking a question in a measurement. Because quantum operators respect superpositions, an operator is completely pinned down by what it does to the few basis vectors. Writing those answers down as columns gives a grid of numbers: the operator's matrix. Most of quantum theory is multiplying such grids."
 refs: ["M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), §2.1.5–2.1.8", "R. Shankar, *Principles of Quantum Mechanics*, 2nd ed. (Springer, 1994), ch. 1.6–1.7", "L. Susskind and A. Friedman, *Quantum Mechanics: The Theoretical Minimum* (Basic Books, 2014), lecture 3"]

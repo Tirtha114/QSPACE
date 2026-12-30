@@ -2,7 +2,7 @@
 title: "Hilbert Space"
 key: "Hilbert Space"
 part: "foundations"
-order: 3
+order: 4
 summary: "What a vector space is, the three rules of an inner product, what makes a space a Hilbert space, dimensions of real systems, functions as vectors, and why a state is a ray."
 plain: "A Hilbert space is the stage on which quantum theory is played. It is the collection of all the state vectors a system could have, together with a way of measuring lengths and overlaps between them. For simple systems like a spin or a polarised photon it is just the set of columns of two complex numbers. For a particle moving along a line it is the set of all well-behaved wavefunctions, which you can think of as columns with infinitely many entries. The name sounds grand, but the idea is the one from the previous chapter, written down carefully."
 refs: ["R. Shankar, *Principles of Quantum Mechanics*, 2nd ed. (Springer, 1994), ch. 1 (mathematical introduction)", "S. Axler, *Linear Algebra Done Right*, 4th ed. (Springer, open access, 2024), ch. 1 and 6", "L. Susskind and A. Friedman, *Quantum Mechanics: The Theoretical Minimum* (Basic Books, 2014), lectures 1–3"]

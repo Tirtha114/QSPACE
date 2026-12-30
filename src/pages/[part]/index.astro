@@ -13,7 +13,7 @@ const nLabs = new Set(part.chapters.flatMap((c) => c.labs)).size;
 const i = parts.findIndex((p) => p.key === part.key);
 const prev = parts[i - 1], next = parts[i + 1];
 ---
-<Base title={part.title} description={part.blurb} hue={part.hue}>
+<Base title={part.title} description={part.blurb} hue={part.hue} image={`/og/${part.key}.jpg`}>
   <main class="wrap">
     <header class="parthead">
       <div class="no">Part {part.roman}</div>
@@ -21,11 +21,12 @@ const prev = parts[i - 1], next = parts[i + 1];
       <p>{part.blurb}</p>
       <div class="chips"><span>{part.chapters.length} chapters</span><span>{nLabs} labs</span>
         <a class="go" href={part.chapters[0].url}>Start with chapter 1 →</a></div>
+      <div class="partbar" style="max-width:420px" data-chs={part.chapters.map((c) => c.url).join(" ")} hidden></div>
     </header>
     <ol class="toclist">
       {part.chapters.map((c, k) => (
         <li>
-          <a href={c.url}>
+          <a href={c.url} data-ch={c.url}>
             <span class="n">{String(k + 1).padStart(2, "0")}</span>
             <span class="b">
               <span class="t">{c.title}</span>

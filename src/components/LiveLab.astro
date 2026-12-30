@@ -14,6 +14,7 @@ const { lab } = Astro.props;
 </section>
 
 <script>
+  import { holo } from "../labs/holo";
   const loaders = import.meta.glob("../labs/live/*.ts");
   for (const box of document.querySelectorAll<HTMLElement>("[data-live-lab]")) {
     const id = box.dataset.liveLab!;
@@ -21,7 +22,7 @@ const { lab } = Astro.props;
     const body = box.querySelector<HTMLElement>(".lab-body")!;
     if (!key) continue;
     loaders[key]()
-      .then((m: any) => { body.innerHTML = ""; m.mount(body); })
+      .then((m: any) => { body.innerHTML = ""; m.mount(body); holo(body, m.holo); box.dataset.ready = "1"; box.dispatchEvent(new CustomEvent("qspace:lab")); })
       .catch((e) => { body.innerHTML = `<p class="labnote" style="padding:0 24px 20px">This lab failed to load: ${String(e)}</p>`; console.error(e); });
   }
 </script>

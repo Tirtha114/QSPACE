@@ -1,0 +1,53 @@
+---
+import Base from "../layouts/Base.astro";
+import parts from "../data/parts.json";
+import labs from "../data/labs.json";
+import { GUIDES } from "../data/guides";
+const goals = Object.fromEntries(labs.map((l) => [l.id, GUIDES[l.id]?.goals.length ?? 0]));
+const data = { parts: parts.map((p) => ({ k: p.key, t: p.title, h: p.hue, c: p.chapters.map((c) => [c.url, c.title]) })), labs: Object.fromEntries(labs.map((l) => [l.id, l.title])), goals };
+---
+<Base title="My progress" nav="study" description="Chapters read, scores, bookmarks and notes, kept on your own device.">
+  <main class="wrap" id="prog">
+    <header class="parthead"><div class="no"><a href="/study/">Study</a></div><h1>My progress</h1><p>All of this is stored in this browser only. Save a copy if you want to keep it or move it to another device.</p></header>
+    <section class="homestats" id="nums"></section>
+    <h2 class="h2">Badges</h2><div class="badges" id="badges"></div>
+    <h2 class="h2">Parts and certificates</h2><p class="hint">Read every chapter of a part and pass its mixed test to print a certificate.</p>
+    <p class="noprint"><label>Name on the certificate <input id="who" class="field" type="text" maxlength="60" autocomplete="off" /></label></p><div id="certs" class="certs"></div>
+    <h2 class="h2">Bookmarks</h2><div id="marks"></div>
+    <h2 class="h2">My notes</h2><div id="notes"></div>
+    <h2 class="h2">Copy, move, take along</h2>
+    <div class="cta"><button class="btn" id="out">Save my progress as a file</button><button class="btn" id="in">Load a saved file</button><input type="file" id="file" accept="application/json,.json" hidden /><button class="btn" id="wipe">Delete everything</button></div>
+    <div class="cta" id="offline" hidden><button class="btn" id="all">Save the whole site for offline use</button><span id="allsay" role="status"></span></div>
+    <script type="application/json" id="pdata" is:inline set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />
+  </main>
+</Base>
+<script>
+  import { download, escape, load, replaceAll, save, toast, u, wipe } from "../scripts/store";
+  const D = JSON.parse(document.getElementById("pdata")!.textContent!) as { parts: { k: string; t: string; h: string; c: [string, string][] }[]; labs: Record<string, string>; goals: Record<string, number> }, $ = <T extends HTMLElement>(s: string) => document.getElementById(s) as T;
+  const names = Object.fromEntries(D.parts.flatMap((p) => p.c));
+  function draw() {
+    const s = load(), done = Object.entries(s.read).filter(([k, r]) => r.done && names[k]).length, quiz = Object.entries(s.quiz).filter(([k]) => names[k]), full = quiz.filter(([, q]) => q.best === q.of).length, met = Object.values(s.goals).reduce((a, g) => a + g.length, 0), known = Object.values(s.cards).filter((c) => c.box >= 3).length, whole = D.parts.filter((p) => p.c.every(([x]) => s.read[x]?.done)), exams = D.parts.filter((p) => (s.quiz[`exam:${p.k}`]?.best ?? 0) >= 7);
+    $("nums").innerHTML = [[done, `of ${Object.keys(names).length} chapters read`], [full, "perfect quizzes"], [met, "lab challenges met"], [known, "cards known well"]].map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join("");
+    const B: [string, string, boolean][] = [["First chapter", "Finish one chapter", done > 0], ["Ten chapters", "Finish ten chapters", done >= 10], ["Fifty chapters", "Finish fifty chapters", done >= 50], ["Whole part", "Finish every chapter of a part", whole.length > 0], ["Every part", "Read something in all ten parts", D.parts.every((p) => p.c.some(([x]) => s.read[x]?.done))], ["No mistakes", "Answer a whole quiz right at the first try", full > 0], ["Ten perfect", "Ten quizzes without a mistake", full >= 10], ["Experimenter", "Meet your first lab challenge", met > 0], ["Lab veteran", "Meet twenty-five lab challenges", met >= 25], ["Good memory", "Know fifty cards well", known >= 50], ["Examined", "Pass a mixed test", exams.length > 0], ["Library master", "Finish all chapters", done >= Object.keys(names).length]];
+    $("badges").innerHTML = B.map(([t, w, ok]) => `<div class="${ok ? "won" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.4 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><b>${t}</b><small>${w}</small></div>`).join("");
+    $("certs").innerHTML = D.parts.map((p) => { const n = p.c.filter(([x]) => s.read[x]?.done).length, e = s.quiz[`exam:${p.k}`], ok = n === p.c.length && (e?.best ?? 0) >= 7; return `<div style="--h:${p.h}"><b>${escape(p.t)}</b><span class="bar"><i style="width:${(100 * n) / p.c.length}%"></i></span><small>${n} of ${p.c.length} read · test ${e ? `${e.best} of ${e.of}` : "not taken"}</small>${ok ? `<button class="tbtn" data-cert="${p.k}">Print the certificate</button>` : `<a class="tbtn" href="${u(`/exercises/${p.k}/`)}">Take the test</a>`}</div>`; }).join("");
+    $("marks").innerHTML = s.marks.length ? `<ul class="plainlist">${s.marks.slice().reverse().map((m) => `<li><a href="${u(m.url)}">${escape(m.title)}</a> <button class="tbtn" data-un="${escape(m.url)}">Remove</button></li>`).join("")}</ul>` : `<p class="hint">None yet. Use the bookmark button at the top of a chapter.</p>`;
+    const N = Object.entries(s.notes); $("notes").innerHTML = N.length ? N.map(([k, t]) => `<article class="mynote"><a href="${u(k)}#note"><b>${escape(names[k] ?? k)}</b></a><p>${escape(t).replace(/\n/g, "<br>")}</p></article>`).join("") : `<p class="hint">None yet. Every chapter has a place for notes at its end.</p>`;
+    if (document.activeElement !== $("who")) $<HTMLInputElement>("who").value = s.name ?? "";
+  }
+  draw(); addEventListener("qspace:saved", draw);
+  $("who").addEventListener("change", () => save((s) => { s.name = $<HTMLInputElement>("who").value.trim(); }));
+  $("prog").addEventListener("click", (e) => {
+    const t = e.target as HTMLElement, un = t.closest<HTMLElement>("[data-un]"), c = t.closest<HTMLElement>("[data-cert]"); if (un) save((s) => { s.marks = s.marks.filter((m) => m.url !== un.dataset.un); });
+    if (c) { const p = D.parts.find((x) => x.k === c.dataset.cert)!, s = load(), q = s.quiz[`exam:${p.k}`], who = $<HTMLInputElement>("who").value.trim(); if (!who) { $("who").focus(); toast("Write your name first"); return; } const d = document.createElement("div"); d.className = "report cert"; d.innerHTML = `<small>QSpace · a library and laboratory for quantum physics</small><h1>Certificate of study</h1><p>This says that</p><h2>${escape(who)}</h2><p>has read all ${p.c.length} chapters of the part</p><h3>${escape(p.t)}</h3><p>and answered ${q.best} of ${q.of} questions of its test correctly.</p><p>${new Date(q.t).toLocaleDateString(undefined, { dateStyle: "long" })}</p><footer>For self-study. QSpace is not a school, and this page is made in the reader's own browser.</footer>`; document.body.append(d); document.body.classList.add("reporting"); const end = () => { document.body.classList.remove("reporting"); d.remove(); removeEventListener("afterprint", end); }; addEventListener("afterprint", end); print(); }
+  });
+  $("out").addEventListener("click", () => download(`qspace progress ${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(load(), null, 1), "application/json"));
+  $("in").addEventListener("click", () => $("file").click());
+  $("file").addEventListener("change", async () => { const f = $<HTMLInputElement>("file").files?.[0]; if (!f) return; try { const t = await f.text(); JSON.parse(t); if (confirm("Replace what is stored in this browser with the file?")) { replaceAll(t); toast("Loaded"); } } catch (x) { alert(`This file could not be read. ${(x as Error).message}`); } $<HTMLInputElement>("file").value = ""; });
+  $("wipe").addEventListener("click", () => { if (confirm("Delete all progress, bookmarks and notes in this browser? This cannot be undone.")) { wipe(); toast("Deleted"); } });
+  if (navigator.serviceWorker) navigator.serviceWorker.ready.then((r) => {
+    const say = $("allsay"), talk = (m: string, f: (d: any) => void) => { const c = new MessageChannel(); c.port1.onmessage = (e) => f(e.data); r.active!.postMessage(m, [c.port2]); }; $("offline").hidden = false;
+    talk("state", (d) => { if (d.all) say.textContent = "The whole site is saved on this device."; });
+    $("all").addEventListener("click", () => { say.textContent = "Saving…"; talk("save-all", (d) => { say.textContent = d.done ? (d.error ? "That did not work. Check your connection and try again." : d.failed ? `Saved, except for ${d.failed} files. Try again later for the rest.` : "The whole site is saved on this device.") : `Saving ${d.n} of ${d.of} files…`; }); });
+  });
+</script>

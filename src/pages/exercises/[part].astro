@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import Quiz from "../../components/study/Quiz.astro";
+import parts from "../../data/parts.json";
+import { LEARN } from "../../data/learn";
+export function getStaticPaths() { return parts.map((p) => ({ params: { part: p.key }, props: { part: p } })); }
+const { part } = Astro.props;
+---
+<Base title={`Test: ${part.title}`} hue={part.hue} nav="study" description={`Ten questions drawn from the chapters of ${part.title}.`}>
+  <main class="wrap narrow">
+    <header class="parthead"><div class="no"><a href="/exercises/">Exercises</a></div><h1>{part.title}: mixed test</h1><p>Ten questions from different chapters, in random order. Seven right answers earn the certificate of this part, once you have read its chapters.</p>
+      <div class="cta noprint"><button class="btn solid" id="deal">Start the test</button><button class="btn" id="paper">Print ten questions</button></div></header>
+    <div id="exam" class="prose" data-part={part.key} hidden></div>
+    <div id="pool" hidden>{part.chapters.map((c) => LEARN[c.url] && <div data-from={c.title} data-url={c.url}><Quiz items={LEARN[c.url]!.quiz} url={c.url} /></div>)}</div>
+  </main>
+</Base>
+<script>
+  import { arm } from "../../scripts/quiz";
+  import { save, u } from "../../scripts/store";
+  const pool = document.getElementById("pool")!, exam = document.getElementById("exam")!, part = exam.dataset.part!;
+  const all = [...pool.querySelectorAll<HTMLElement>(".q")].map((q) => ({ q, from: q.closest<HTMLElement>("[data-from]")! }));
+  function deal() {
+    const mixed = all.map((x) => ({ ...x, r: Math.random() })).sort((a, b) => a.r - b.r), used = new Map<HTMLElement, number>(), pick: typeof mixed = [];
+    for (let most = 1; pick.length < Math.min(10, all.length); most++) for (const x of mixed) { if (pick.length >= 10) break; if (!pick.includes(x) && (used.get(x.from) ?? 0) < most) { pick.push(x); used.set(x.from, (used.get(x.from) ?? 0) + 1); } }
+    const box = document.createElement("section"); box.className = "quiz"; box.dataset.quiz = `exam:${part}`; box.dataset.exam = "1";
+    pick.forEach((x, i) => { const q = x.q.cloneNode(true) as HTMLElement; q.querySelector(".qt > b")!.textContent = String(i + 1); const f = document.createElement("small"); f.className = "from"; f.innerHTML = `<a href="${u(x.from.dataset.url!)}">${x.from.dataset.from}</a>`; q.querySelector(".why")!.append(" ", f); box.append(q); });
+    const s = document.createElement("p"); s.className = "score"; box.append(s); exam.replaceChildren(box); exam.hidden = false;
+    arm(box, (n, of) => { save((d) => { const o = d.quiz[`exam:${part}`]; if (!o || n >= o.best) d.quiz[`exam:${part}`] = { best: n, of, t: Date.now() }; }); s.innerHTML = `<b>${n} of ${of}</b> right at the first try. ${n >= 7 ? "Well done: that is a pass." : "Seven are needed to pass."} <button type="button" class="tbtn" data-new>New test</button>`; s.querySelector("[data-new]")!.addEventListener("click", () => { deal(); scrollTo({ top: 0 }); }); });
+    document.getElementById("deal")!.textContent = "Draw new questions";
+  }
+  document.getElementById("deal")!.addEventListener("click", deal);
+  document.getElementById("paper")!.addEventListener("click", () => { if (exam.hidden) deal(); setTimeout(() => print(), 60); });
+</script>

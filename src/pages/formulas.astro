@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { FORMULAS } from "../data/formulas";
+import parts from "../data/parts.json";
+import { rich } from "../lib/rich";
+---
+<Base title="Formula sheets" nav="study" description="The key equations of quantum physics, part by part, ready to print.">
+  <main class="wrap">
+    <header class="parthead"><div class="no"><a href="/study/">Study</a></div><h1>Formula sheets</h1><p>One sheet for each part. Use the button to print a single one.</p></header>
+    <nav class="filters noprint">{FORMULAS.map((s) => <a class="tbtn" href={`#${s.part}`}>{s.title}</a>)}</nav>
+    {FORMULAS.map((s) => { const p = parts.find((x) => x.key === s.part)!; return (
+      <section class="sheet" id={s.part} style={`--h:${p.hue}`}>
+        <div class="shead"><h2>{s.title}</h2><button type="button" class="tbtn noprint" data-sheet={s.part}>Print this sheet</button></div>
+        <dl>{s.items.map((f) => <div><dt>{f.name}</dt><dd set:html={rich(`$$${f.tex}$$`)} />{f.note && <small>{f.note}</small>}</div>)}</dl>
+      </section>); })}
+  </main>
+</Base>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-sheet]").forEach((b) => b.addEventListener("click", () => { document.body.dataset.sheet = b.dataset.sheet; document.querySelectorAll(".sheet").forEach((s) => s.classList.toggle("noprint", s.id !== b.dataset.sheet)); print(); document.querySelectorAll(".sheet").forEach((s) => s.classList.remove("noprint")); }));
+</script>

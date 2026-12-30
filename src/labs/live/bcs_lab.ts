@@ -10,6 +10,8 @@ function csqrt(re: number, im: number): [number, number] {
   return [a, im < 0 ? -b : b];
 }
 
+/** Measured: element, T_c in kelvin, 2Δ(0)/k_BT_c from tunnelling (values as tabulated in Ashcroft and Mermin, Solid State Physics, table 34.3). */
+const GAPS: [string, number, number][] = [["Cd", 0.56, 3.2], ["Zn", 0.88, 3.2], ["Al", 1.2, 3.4], ["Tl", 2.39, 3.6], ["In", 3.4, 3.6], ["Sn", 3.72, 3.5], ["Hg", 4.15, 4.6], ["Ta", 4.48, 3.6], ["V", 5.38, 3.4], ["Pb", 7.19, 4.3], ["Nb", 9.26, 3.8]];
 export function mount(root: HTMLElement) {
   const [p] = tabs(root, [""]);
   const s = { Tc: 9.2, tr: 0.3, g: 0.05 };
@@ -22,6 +24,8 @@ export function mount(root: HTMLElement) {
   const [A, B] = cols(p, [1, 1]);
   const gp = new Plot(A, { w: 420, h: 340, x: [0, 1.2], y: [0, 1.1], title: "Gap closes at T_c", xLabel: "T / T_c", yLabel: "Δ(T) / Δ(0)" });
   const dp = new Plot(B, { w: 420, h: 340, x: [-1, 1], y: [0, 4], title: "Quasiparticle density of states (Dynes)", xLabel: "E (meV)", yLabel: "N_s(E) / N_n" });
+  const mp = new Plot(p, { w: 760, h: 300, x: [0.4, 12], y: [2.9, 4.9], xLog: true, title: "Measured: the gap of eleven metals, compared with their critical temperature", xLabel: "T_c (K)", yLabel: "2Δ(0) / k_BT_c" });
+  note(p, "Most metals lie close to the value of the simple theory, whatever their critical temperature. Lead and mercury lie well above it: there the electrons couple to the lattice so strongly that the simple theory is no longer enough.");
   note(p, "Cooper pairs condense into a single coherent state. Breaking a pair costs at least 2Δ, which opens a gap in the excitation spectrum with sharp coherence peaks at ±Δ. That gap is what you'd measure in a tunnelling experiment. Default values are for niobium (T_c ≈ 9.2 K).");
   const ts = linspace(0, 1.2, 300);
   function draw() {
@@ -37,6 +41,8 @@ export function mount(root: HTMLElement) {
     dp.setRange([-Em, Em], [0, 4]); dp.clear();
     dp.hline(1, { color: C.muted, dash: "2 3" });
     dp.line(E, dos, { color: C.violet, width: 3 });
+    mp.clear(); mp.hline(3.528, { color: C.cyan, label: "simple BCS theory: 3.53" });
+    GAPS.forEach(([n, tc, r]) => { mp.point(tc, r, { color: C.amber, size: 6 }); mp.text(tc, r + 0.13, n, { size: 11, color: C.ink2 }); }); mp.vline(Math.max(0.4, Math.min(12, s.Tc)), { color: C.pink });
   }
   draw();
 }

@@ -2,7 +2,7 @@
 title: "Generalised Contextuality"
 key: "Generalised Contextuality"
 part: "foundations"
-order: 15
+order: 16
 summary: "Spekkens' version of contextuality for real, noisy experiments: operational equivalence, preparation and measurement noncontextuality, and two inequalities proved step by step, including the parity-oblivious coding game."
 plain: "Kochen and Specker's contextuality needs measurements with sharp, predetermined answers, which real experiments never quite have. Spekkens asked a cleaner question: if two procedures can never be told apart by any experiment, shouldn't a good model treat them as the same thing underneath? Quantum theory says no. Two different ways of making the same mixed state still leave different traces in any underlying model. This shows up as a broken inequality and as an advantage in a simple communication game, already for a single qubit."
 refs: ["Lecture notes, *Quantum Foundations* (course notes used for this site)", "R. W. Spekkens, 'Contextuality for preparations, transformations, and unsharp measurements', Phys. Rev. A 71, 052108 (2005)", "R. W. Spekkens et al., 'Preparation contextuality powers parity-oblivious multiplexing', Phys. Rev. Lett. 102, 010401 (2009)", "M. D. Mazurek et al., 'An experimental test of noncontextuality without unphysical idealizations', Nat. Commun. 7, 11780 (2016)"]

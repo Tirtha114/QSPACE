@@ -2,7 +2,7 @@
 title: "Vectors and Inner Products"
 key: "Vectors and Inner Products"
 part: "foundations"
-order: 2
+order: 3
 summary: "Vectors as arrows and as lists of numbers, bases and coordinates, lengths and angles, complex vectors, and Dirac's kets and bras."
 plain: "A vector is an arrow, and you can describe an arrow by a list of numbers: how far it goes in each direction. Quantum states are vectors. The only twist is that their numbers are complex. The inner product is a way of combining two vectors into a single number that measures how much they overlap. For quantum states that overlap, squared, is a probability. Physicists write vectors as kets, like |ψ⟩, and the inner product of two of them as a bracket, ⟨φ|ψ⟩."
 refs: ["L. Susskind and A. Friedman, *Quantum Mechanics: The Theoretical Minimum* (Basic Books, 2014), lectures 1–2", "G. Strang, *Introduction to Linear Algebra*, 5th ed. (Wellesley-Cambridge, 2016), ch. 1", "M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), §2.1.1–2.1.4"]

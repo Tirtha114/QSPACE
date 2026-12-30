@@ -6,7 +6,7 @@ order: 7
 summary: "The micromagnetic energy, anisotropy, exchange length and domain walls, why magnets form domains, single-domain particles, Stoner–Wohlfarth switching and the astroid, Brown's paradox, superparamagnetism and imaging."
 plain: "A large piece of iron is usually not magnetised overall, because it splits into regions magnetised in different directions, cancelling the outside field. The walls between regions cost energy but save more. Small enough particles stay single-domain and flip as a whole, but if they are too small, heat flips them randomly. Balancing these energies is how engineers design everything from transformer steel to hard-disk bits."
 refs: ["J. M. D. Coey, *Magnetism and Magnetic Materials* (Cambridge, 2010), ch. 7–8", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 12"]
-labs: ["sw_lab"]
+labs: ["sw_lab", "domains_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=micromagnetism-domains-and-hysteresis"
 ---

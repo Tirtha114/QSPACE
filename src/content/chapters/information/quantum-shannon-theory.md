@@ -6,7 +6,7 @@ order: 14
 summary: "The capacities of quantum channels for classical bits, assisted bits, private bits and qubits; superadditivity; data processing and Fano inequalities; entanglement concentration and distillation; key rates; and Landauer's principle."
 plain: "Shannon worked out how many bits can be sent reliably through a noisy telephone line. Quantum channels, like optical fibres carrying photons, can carry classical bits, private bits or intact quantum states, and each has its own capacity. Entanglement shared in advance can boost some of them. Surprisingly, these quantum capacities are not always additive: two useless channels can sometimes be useful together."
 refs: ["M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), ch. 12", "M. M. Wilde, *Quantum Information Theory*, 2nd ed. (Cambridge, 2017)", "C. H. Bennett, 'The thermodynamics of computation: a review', Int. J. Theor. Phys. 21, 905 (1982)"]
-labs: []
+labs: ["compression_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=quantum-shannon-theory"
 ---

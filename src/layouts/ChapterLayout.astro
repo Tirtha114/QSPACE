@@ -5,6 +5,11 @@ import LabSection from "../components/LabSection.astro";
 import parts from "../data/parts.json";
 import labs from "../data/labs.json";
 import { PORTED } from "../labs/registry";
+import { LEARN } from "../data/learn";
+import { FIGS } from "../figures";
+import { dress, figure } from "../lib/dress";
+import { paras, rich } from "../lib/rich";
+import Quiz from "../components/study/Quiz.astro";
 
 const { entry, headings = [] } = Astro.props;
 const d = entry.data;
@@ -16,20 +21,33 @@ const next = at < flat.length - 1 ? flat[at + 1] : null;
 const toc = headings.filter((h: { depth: number }) => h.depth === 2);
 const labIds: string[] = d.labs;
 const labInfo = labIds.map((id) => labs.find((l) => l.id === id)).filter(Boolean);
+const url = `/${d.part}/${entry.id.split("/").pop()}/`;
 const live = labIds.filter((id) => PORTED[id]).length;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// what else the chapter offers: exercises, a simple and an advanced version, what to read before and after
+const X = LEARN[url];
+const chapterAt = (u: string) => flat.find((c) => c.url === u);
+const needs = (X?.needs ?? []).map((n) => chapterAt(`/${n}/`)).filter(Boolean);
+const leads = Object.entries(LEARN).filter(([, l]) => l!.needs.includes(url.slice(1, -1))).map(([u]) => chapterAt(u)).filter(Boolean).slice(0, 4);
+// generated chapters get their figures and hover definitions here; hand-made ones (.mdx) carry their own
+const html = /\.md$/.test(entry.filePath ?? "") && entry.rendered?.html ? dress(entry.rendered.html, url) : null;
+const lead = FIGS[url]?.[0];
 const em = (s: string) => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
 ---
-<Base title={d.title} description={d.summary} hue={part.hue}>
+<Base title={d.title} description={d.summary} hue={part.hue} type="article" image={`/og/${part.key}.jpg`}>
+  <Fragment slot="menu">
+    <h6>Part {part.roman} · {part.title}</h6>
+    <ol class="chapters">{part.chapters.map((c) => <li><a class:list={[{ on: c.key === d.key }]} data-ch={c.url} href={c.url}>{c.title}</a></li>)}</ol>
+  </Fragment>
   <div class="shell">
     <aside class="nav-left">
       <a class="partbadge" href={`/${part.key}/`}><i></i><div><small>Part {part.roman}</small>{part.title}</div></a>
       <ol class="chapters">
-        {part.chapters.map((c) => <li><a class:list={[{ on: c.key === d.key }]} href={c.url}>{c.title}</a></li>)}
+        {part.chapters.map((c) => <li><a class:list={[{ on: c.key === d.key }]} data-ch={c.url} href={c.url}>{c.title}</a></li>)}
       </ol>
     </aside>
 
-    <main class="page" id="top">
+    <main class="page" id="top" data-chapter={url} data-title={d.title} data-level="standard">
       <div class="hero">
         <div>
           <div class="eyebrow"><a href={`/${part.key}/`}>Part {part.roman} · {part.title}</a> · Chapter {d.order}</div>
@@ -45,9 +63,45 @@ const em = (s: string) => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
           {d.handmade ? <HeroCloud /> : labInfo.length ? <div class="hero-glyph" set:html={labInfo[0]!.icon} /> : <div class="hero-roman">{part.roman}</div>}
         </div>
       </div>
-      {d.plain && <div class="plain"><h6>In plain words</h6><p>{d.plain}</p></div>}
+      <div class="tools-row">
+        <button class="tbtn" id="b-mark" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z" /></svg><span>Bookmark</span></button>
+        <button class="tbtn" id="b-done" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg><span>Mark as read</span></button>
+        <button class="tbtn" id="b-print"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z" /></svg><span>Print or PDF</span></button>
+        <button class="tbtn" id="b-share"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5" /></svg><span>Share</span></button>
+        {X && <div class="seg" id="level" role="group" aria-label="Reading level"><button data-v="simple">Simple</button><button data-v="standard" class="on">Standard</button><button data-v="advanced">Advanced</button></div>}
+      </div>
+      {(needs.length > 0 || leads.length > 0) && (
+        <div class="needs">
+          <div>{needs.length > 0 && <Fragment><h6>Good to know first</h6>{needs.map((c) => <a href={c!.url} data-ch={c!.url}>{c!.title}</a>)}</Fragment>}</div>
+          <div>{leads.length > 0 && <Fragment><h6>This leads to</h6>{leads.map((c) => <a href={c!.url} data-ch={c!.url}>{c!.title}</a>)}</Fragment>}</div>
+        </div>
+      )}
+      {X && (
+        <div class="smp simple-text">
+          <Fragment set:html={paras(X.simple)} />
+          {lead && <Fragment set:html={figure(lead, 1)} />}
+          <p class="labnote">This is the short version. Choose “Standard” above for the full chapter with the maths.</p>
+        </div>
+      )}
+      {d.plain && <div class="plain std-or-adv"><h6>In plain words</h6><p>{d.plain}</p></div>}
 
-      <article class="prose"><slot /></article>
+      <article class="prose std-or-adv">{html ? <Fragment set:html={html} /> : <slot />}</article>
+
+      {X && (
+        <Fragment>
+          <section class="deeper adv prose"><h2 id="going-deeper" class="xh" data-k="Advanced" set:html={rich(X.deeper.t)} /><Fragment set:html={paras(X.deeper.x)} /></section>
+          <div class="prose std-or-adv"><h2 id="worked-example" class="xh" data-k="Practice">Worked example</h2>
+            <div class="worked"><p class="wq" set:html={rich(X.worked.q)} /><ol>{X.worked.s.map((t) => <li set:html={rich(t)} />)}</ol><p class="ans"><b>Answer: </b><span set:html={rich(X.worked.a)} /></p><button type="button" class="tbtn more noprint">Show the first step</button></div>
+          </div>
+          <div class="prose"><h2 id="check-yourself" class="xh" data-k="Practice">Check yourself</h2><Quiz items={X.quiz} url={url} /></div>
+          {X.story && <div class="prose"><aside class="callout history"><div class="ct">{X.story.y} · {X.story.t}</div><Fragment set:html={paras(X.story.x)} /></aside></div>}
+        </Fragment>
+      )}
+
+      <details class="notes noprint">
+        <summary>My notes on this chapter</summary>
+        <div><textarea id="note" aria-label="My notes on this chapter" placeholder="Write anything you want to remember."></textarea><small id="note-said">Notes stay on this device. You can save a copy from My progress.</small></div>
+      </details>
 
       {labIds.length > 0 && (
         <>
@@ -72,6 +126,8 @@ const em = (s: string) => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
       <h6>On this page</h6>
       <ol>
         {toc.map((h: { slug: string; text: string }) => <li><a href={`#${h.slug}`} data-id={h.slug}>{h.text}</a></li>)}
+        {X && <li><a href="#worked-example" data-id="worked-example">Worked example</a></li>}
+        {X && <li><a href="#check-yourself" data-id="check-yourself">Check yourself</a></li>}
         {labIds.length > 0 && <li><a href="#the-experiment" data-id="the-experiment">{labIds.length > 1 ? "The experiments" : "The experiment"}</a></li>}
         {d.refs.length > 0 && <li><a href="#further-reading" data-id="further-reading">Further reading</a></li>}
       </ol>

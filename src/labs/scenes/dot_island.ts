@@ -1,0 +1,11 @@
+// A single-electron transistor: two leads, two thin barriers, an island and a gate. The island holds the computed number of electrons.
+import { mat, type Bench } from "../bench";
+
+export interface S { n: number; I: number; ng: number }
+export function build(b: Bench, s0: S) {
+  b.table(22, 12); b.view(0.3, 0.42, 12, [0, 0.9, 0]); const H = 0.9; b.box(11, 0.5, 4.4, mat.paint(0x39434c, 0.5), [0, 0.35, 0], undefined, 0.06); for (const s of [-1, 1]) { b.box(3.6, 0.5, 1.4, mat.gold(), [s * 3.6, H, 0], undefined, 0.06); b.box(0.16, 1.3, 1.9, mat.glass(0xbfe2ff, 0.4), [s * 1.55, H + 0.3, 0], undefined, 0.02); } b.cyl(1.05, 0.4, mat.paint(0x7a4fb0, 0.35), [0, H - 0.05, 0]); b.box(1.8, 0.4, 0.8, mat.copper(), [0, H, 2.0], undefined, 0.05); b.cable([0, H, 2.4], [2.6, 0.3, 4], 0.2, 0xd9922a); b.tag([-3.6, H + 0.3, 0], "Source", 30); b.tag([3.6, H + 0.3, 0], "Drain", 30); b.tag([0, H + 0.4, 0], "Island", 52); b.tag([0, H + 0.2, 2.1], "Gate", -28); const E = b.balls(12, 0.17, mat.gloss(0x5cc0ff)), P = Array.from({ length: 12 }, () => [0, 0, 0]), go = b.ball(0.17, mat.gloss(0xffc04a)), m = b.meter([-3.4, 0.6, -3.4], 0.2, "On the island", 2.8, 1.5), mi = b.meter([3.4, 0.6, -3.4], -0.2, "Current", 2.8, 1.5); for (let i = 0; i < 12; i++) E.tint(i, 0x5cc0ff); let s = s0, u = 0;
+  return {
+    update(q: S) { s = q; m.say(String(q.n), q.n === 1 ? "electron" : "electrons"); mi.say(q.I > 0.012 ? `${(100 * q.I).toFixed(0)}` : "0", q.I > 0.012 ? "one by one" : "blocked", q.I > 0.012 ? "#8fe6b5" : "#ff9aa6"); },
+    tick(t: number, dt: number) { const n = Math.min(12, s.n); for (let i = 0; i < 12; i++) { if (i >= n) { E.off(i); continue; } const a = (2 * Math.PI * i) / n + t * 0.4, r = n === 1 ? 0 : 0.42 + 0.03 * n, g = [r * Math.cos(a), H + 0.32 + 0.02 * Math.sin(t * 4 + i), r * Math.sin(a)]; for (let j = 0; j < 3; j++) P[i][j] += (g[j] - P[i][j]) * Math.min(1, dt * 6); E.put(i, P[i][0], P[i][1], P[i][2]); } E.sync(); const run = s.I > 0.012; go.visible = run; if (run) { u += dt * (0.25 + 1.2 * s.I); if (u > 1) u = 0; const x = u < 0.4 ? -5 + (u / 0.4) * 5 : u < 0.55 ? 0 : ((u - 0.55) / 0.45) * 5; go.position.set(x, H + 0.42 + (Math.abs(Math.abs(x) - 1.55) < 0.5 ? 0.2 : 0), 0); } },
+  };
+}

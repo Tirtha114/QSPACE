@@ -5,41 +5,88 @@ import "@fontsource-variable/instrument-sans";
 import "@fontsource-variable/jetbrains-mono";
 import "katex/dist/katex.min.css";
 import "../styles/global.css";
+import "../styles/site.css";
+import { PAGES } from "../lib/pages";
 
-interface Props { title: string; description?: string; hue?: string; nav?: "library" | "labs" | "about" | "" }
-const { title, description = "QSpace: a library and laboratory for quantum physics, from complex numbers to quantum materials.", hue = "#1f6fa8", nav = "library" } = Astro.props;
+interface Props { title: string; description?: string; hue?: string; nav?: "library" | "labs" | "study" | "about" | ""; image?: string; lang?: string; type?: string }
+const { title, description = "QSpace: a library and laboratory for quantum physics, from complex numbers to quantum materials.", hue = "#1f6fa8", nav = "library", image = "/og/home.jpg", lang = "en", type = "website" } = Astro.props;
 const fullTitle = title === "QSpace" ? "QSpace · quantum physics, from zero" : `${title} · QSpace`;
+// absolute addresses, which link previews and search engines need; known only when the site's address is (SITE_URL in the build)
+const root = Astro.site ? new URL(import.meta.env.BASE_URL.replace(/\/*$/, "/"), Astro.site).href : "";
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/+$/, ""), "").replace(/^\/+/, "").replace(/([^/])$/, "$1/");
+const abs = (p: string) => (root ? root + p.replace(/^\//, "") : "");
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14181d" media="(prefers-color-scheme: dark)" />
+    {root && <link rel="canonical" href={abs(path)} />}
+    <meta property="og:site_name" content="QSpace" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {root && <meta property="og:url" content={abs(path)} />}
+    {root && <meta property="og:image" content={abs(image)} />}
+    {root && <meta property="og:image:width" content="1200" />}
+    {root && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.dataset.theme = (function () { try { return localStorage.getItem("qspace.theme"); } catch (e) {} })() || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
   </head>
-  <body style={`--part:${hue}`}>
+  <body style={`--hue:${hue}`}>
+    <a class="skip" href="#main">Skip to the content</a>
     <div class="progress"><span id="progress"></span></div>
     <header class="topbar">
       <a class="brand" href="/">
         <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="3" fill="#1b1f24" /><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#1f6fa8" stroke-width="1.8" /><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#d1495b" stroke-width="1.8" transform="rotate(60 16 16)" /><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#2a8f66" stroke-width="1.8" transform="rotate(-60 16 16)" /></svg>
         QSpace
       </a>
-      <nav class="topnav">
+      <nav class="topnav" aria-label="Main">
         <a class:list={[{ on: nav === "library" }]} href="/">Library</a>
         <a class:list={[{ on: nav === "labs" }]} href="/labs/">Lab bench</a>
-        <a class:list={[{ on: nav === "about" }]} href="/about/">About</a>
+        <a class:list={[{ on: nav === "study" }]} href="/study/">Study</a>
+        <a class:list={["wide", { on: nav === "about" }]} href="/about/">About</a>
       </nav>
+      <div class="toptools">
+        <button class="searchbtn" data-search aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l5 5" /></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+        <button class="iconbtn" id="theme-btn" aria-label="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" /></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7" /></svg></button>
+        <button class="iconbtn" id="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
+      </div>
     </header>
+    <dialog id="search" aria-label="Search">
+      <div class="sbox">
+        <div class="sin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l5 5" /></svg><input id="search-in" type="search" placeholder="Search chapters, labs, formulas and words" autocomplete="off" spellcheck="false" aria-label="Search chapters, labs, formulas and words" /><button class="x" aria-label="Close">Esc</button></div>
+        <p id="search-stat" role="status"></p>
+        <div id="search-out"></div>
+      </div>
+    </dialog>
+    <dialog id="menu" aria-label="Menu">
+      <div class="mbox">
+        <button class="x" aria-label="Close">✕</button>
+        <slot name="menu" />
+        <h6>QSpace</h6>
+        <a href="/">Library</a><a href="/labs/">Lab bench</a><a href="/study/">Study</a><a href="/about/">About</a>
+        <h6>Study tools</h6>
+        {PAGES.map((p) => <a href={p.url}>{p.title}</a>)}
+      </div>
+    </dialog>
+    <div id="main" tabindex="-1"></div>
     <slot />
     <footer>
       <div class="foot">
         <span>QSpace · a library and laboratory for quantum physics</span>
-        <span><a href="/">Library</a> · <a href="/labs/">Lab bench</a> · <a href="/about/">About</a></span>
+        <span><a href="/">Library</a> · <a href="/labs/">Lab bench</a> · <a href="/study/">Study</a> · <a href="/about/">About</a> · <a href="/hi/" lang="hi">हिन्दी</a> · <a href="/bn/" lang="bn">বাংলা</a> · <a href="/or/" lang="or">ଓଡ଼ିଆ</a></span>
       </div>
     </footer>
     <script>
+      import "../scripts/site";
       const bar = document.getElementById("progress");
       const tick = () => {
         const h = document.documentElement;

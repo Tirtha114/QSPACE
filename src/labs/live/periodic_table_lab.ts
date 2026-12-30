@@ -1,5 +1,5 @@
 // Periodic table builder: add electrons one at a time — the aufbau order, Hund's rules and the ground term.
-import { C, Plot, cols, controls, el, note, slider, stats, tabs, verdict } from "../kit";
+import { bench, C, cols, controls, el, note, Plot, slider, stats, tabs, verdict } from "../kit";
 
 const SYMBOLS = "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe".split(" ");
 const NAMES = "Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon".split(" ");
@@ -83,6 +83,7 @@ function orbitalSvg(conf: Shell[]) {
 export function mount(root: HTMLElement) {
   const [p] = tabs(root, [""]);
   let Z = 26;
+  const rig = bench(p, () => import("../scenes/pigeonholes"), { shells: configuration(26), name: "Iron", Z: 26 }, { title: "The electrons of the atom, box by box", line: "Each box holds two electrons with opposite spins. Rows stand in filling order, columns for s, p and d." });
   slider(controls(p), "Atomic number Z", 1, 54, 1, Z, (v) => { Z = v; draw(); });
   const pt = el("div", "", p), cap = el("p", "labnote", p);
   const [L, R] = cols(p, [1.15, 1]);
@@ -94,7 +95,7 @@ export function mount(root: HTMLElement) {
   const zz = IE.map((_, i) => i + 1);
   function draw() {
     const conf = configuration(Z), h = hundTerm(conf);
-    pt.innerHTML = ptSvg(Z);
+    rig.set({ shells: conf, name: NAMES[Z - 1], Z }); pt.innerHTML = ptSvg(Z);
     cap.innerHTML = `<b>${NAMES[Z - 1]}</b> (Z = ${Z}). Filled cells are the elements up to Z, coloured by the block of their last electron.`;
     orb.innerHTML = orbitalSvg(conf);
     const g = (v: number) => String(+v.toFixed(4));

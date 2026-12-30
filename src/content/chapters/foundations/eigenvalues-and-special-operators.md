@@ -2,7 +2,7 @@
 title: "Eigenvalues and Special Operators"
 key: "Eigenvalues and Special Operators"
 part: "foundations"
-order: 5
+order: 6
 summary: "Eigenvectors and eigenvalues and how to find them, Hermitian operators (observables), the spectral decomposition, projectors, unitary operators, functions of operators and the Pauli matrices."
 plain: "Most operators twist every vector into a new direction, but a few special directions only get stretched. These are the eigenvectors, and the stretch factors are the eigenvalues. They are the most important numbers in quantum theory: the eigenvalues of an observable are the only results a measurement can give, and its eigenvectors are the states that give a result for certain. This chapter also introduces the three families of operators that do all the work: Hermitian ones for quantities, projectors for yes-or-no questions, and unitary ones for change."
 refs: ["M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), §2.1.5–2.1.9", "R. Shankar, *Principles of Quantum Mechanics*, 2nd ed. (Springer, 1994), ch. 1.8–1.9", "S. Axler, *Linear Algebra Done Right*, 4th ed. (Springer, open access, 2024), ch. 5 and 7"]

@@ -6,7 +6,7 @@ order: 6
 summary: "Magnons in ferro- and antiferromagnets, Bloch's T^{3/2} law, the Bloch equations, NMR and MRI, EPR, ferromagnetic resonance with the Kittel formula and Gilbert damping, and local probes."
 plain: "In an ordered magnet the cheapest way to disturb the spins is a gentle twist that travels through the crystal as a wave, a magnon. Heat creates magnons, which steadily erode the magnetisation. Spins in a field also wobble at a definite frequency, and tuning a radio or microwave signal to that frequency makes them absorb energy. This resonance, applied to protons in the body, is MRI."
 refs: ["J. M. D. Coey, *Magnetism and Magnetic Materials* (Cambridge, 2010), ch. 5 and 9", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 12–13"]
-labs: ["magnon_lab", "bloch_sphere"]
+labs: ["magnon_lab", "bloch_sphere", "mri_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=spin-waves-and-magnetic-resonance"
 ---

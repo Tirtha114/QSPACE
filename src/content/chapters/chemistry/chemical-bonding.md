@@ -6,7 +6,7 @@ order: 5
 summary: "Valence-bond and molecular-orbital pictures of the H₂ bond and how they meet, resonance, hybridisation and VSEPR, electronegativity and polarity, dispersion and hydrogen bonds, multicentre bonding, and modern bond analysis."
 plain: "A chemical bond is a lowering of energy when electrons are shared or transferred between atoms. Two traditions describe it: one pairs electrons between specific atoms, the other spreads them over the molecule; at their best they agree. Bonds range from the strong covalent links in diamond to the weak attractions that hold DNA's strands together and let geckos climb walls."
 refs: ["P. Atkins and R. Friedman, *Molecular Quantum Mechanics*, 5th ed. (Oxford, 2011), ch. 8", "L. Pauling, *The Nature of the Chemical Bond*, 3rd ed. (Cornell, 1960)", "R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), Appendix H"]
-labs: ["lcao_lab"]
+labs: ["lcao_lab", "molecule_builder_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=chemical-bonding"
 ---

@@ -6,7 +6,7 @@ order: 15
 summary: "Why correction is possible despite no-cloning, the bit-flip and phase-flip codes, Shor's nine-qubit code, the Knill–Laflamme conditions, stabiliser codes and Steane's code, the threshold theorem and the surface code."
 plain: "Quantum information is fragile, and you cannot simply make backup copies. Error correction gets around this by spreading one qubit's information over several in an entangled pattern, then asking only group questions such as 'do qubits 1 and 2 agree?'. Those questions reveal which error happened without revealing, and so without destroying, the stored information. If hardware errors are rare enough, stacking such codes makes computations arbitrarily reliable."
 refs: ["M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), ch. 10", "D. Gottesman, 'Stabilizer codes and quantum error correction', PhD thesis, Caltech (1997)", "B. M. Terhal, 'Quantum error correction for quantum memories', Rev. Mod. Phys. 87, 307 (2015)", "Lecture notes, *Quantum Information Theory* (course notes and assignments used for this site)"]
-labs: ["qec_lab"]
+labs: ["qec_lab", "surface_code_lab"]
 minutes: 7
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=quantum-error-correction"
 ---

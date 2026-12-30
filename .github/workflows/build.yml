@@ -21,6 +21,7 @@ jobs:
     env:
       ASTRO_TELEMETRY_DISABLED: 1
       SITE_BASE: /${{ github.event.repository.name }}   # the site lives at <user>.github.io/<repo>/
+      SITE_URL: https://${{ github.repository_owner }}.github.io
       REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
     steps:
       - uses: actions/checkout@v7

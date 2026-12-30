@@ -1,0 +1,24 @@
+---
+import type { Question } from "../../data/learn-types";
+import { rich } from "../../lib/rich";
+interface Props { items: Question[]; url: string; from?: string }
+const { url } = Astro.props;
+// the options come in an order drawn from the question itself: it looks random, but every build gives the same page
+const mix = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+const items = Astro.props.items.map((q) => { if (!("o" in q)) return q; const at = q.o.map((_, i) => i).sort((a, b) => mix(q.q + q.o[a]) - mix(q.q + q.o[b])); return { ...q, o: at.map((i) => q.o[i]), a: at.indexOf(q.a) }; });
+---
+<section class="quiz" data-quiz={url}>
+  {items.map((q, i) => (
+    <div class="q" data-kind={"o" in q ? "pick" : "num"} data-a={"o" in q ? q.a : q.n} data-tol={"o" in q ? undefined : q.tol ?? 0.03}>
+      <p class="qt"><b>{i + 1}</b><span set:html={rich(q.q)} /></p>
+      {"o" in q
+        ? <div class="opts">{q.o.map((o, k) => <button type="button" data-i={k} set:html={rich(o)} />)}</div>
+        : <div class="numin"><input type="text" inputmode="text" autocomplete="off" aria-label="Your answer" placeholder="a number" />{q.unit && <span set:html={rich(q.unit)} />}<button type="button" class="tbtn">Check</button></div>}
+      <div class="why" hidden><b class="ok"></b> <span set:html={rich(q.why)} /></div>
+    </div>
+  ))}
+  <p class="score" role="status"></p>
+</section>
+<script>
+  import "../../scripts/quiz";
+</script>

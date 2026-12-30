@@ -2,7 +2,7 @@
 title: "Steering and Multipartite Nonlocality"
 key: "Steering and Multipartite Nonlocality"
 part: "foundations"
-order: 19
+order: 20
 summary: "EPR steering as a test where only one side is trusted, the GHZ paradox worked out with Pauli matrices, Mermin's inequality and its exponential growth, and genuine multipartite nonlocality."
 plain: "Between entanglement and full Bell nonlocality sits steering: Alice convinces Bob, who trusts only his own equipment, that her choice of measurement remotely shapes the state of his particle. With three particles, quantum mechanics can even beat every local model without any statistics at all: a single set of perfect predictions that no list of preassigned answers can satisfy."
 refs: ["V. Scarani, *Bell Nonlocality* (Oxford University Press, 2019), ch. 5 (multipartite Bell nonlocality)", "H. M. Wiseman, S. J. Jones and A. C. Doherty, Phys. Rev. Lett. 98, 140402 (2007)", "N. D. Mermin, 'Quantum mysteries revisited', Am. J. Phys. 58, 731 (1990)", "R. Uola et al., 'Quantum steering', Rev. Mod. Phys. 92, 015001 (2020)"]

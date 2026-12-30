@@ -1,5 +1,5 @@
 // Energy bands: tight-binding bands with their density of states, and the Kronig–Penney gaps.
-import { C, Plot, cols, controls, el, linspace, note, select, slider, stats, tabs } from "../kit";
+import { bench, C, cols, controls, el, linspace, note, Plot, select, slider, stats, tabs } from "../kit";
 
 type Model = { x: number[]; bands: number[][]; ticks: number[]; labels: string[]; centres: number[]; dos: number[]; width: number };
 /** Points along straight segments through the Brillouin zone, with the cumulative path length. */
@@ -52,6 +52,9 @@ export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Tight binding", "Kronig–Penney"], (i) => { if (i === 1) drawKP(); });
   {
     const s = { name: "1D chain", t: 1 };
+    /** Energies above the plane of wave vectors, for t = 1. */
+    const SH: Record<string, number[][][]> = {}, sheets = (name: string) => (SH[name] ??= (() => { const g = linspace(-1.25 * Math.PI, 1.25 * Math.PI, 81), q = linspace(-6.2, 6.2, 121); if (name === "1D chain") return [g.map(() => g.map((x) => -2 * Math.cos(x)))]; if (name === "Square lattice") return [g.map((y) => g.map((x) => -2 * (Math.cos(x) + Math.cos(y))))]; const f = q.map((y) => q.map((x) => { const a = (Math.sqrt(3) / 2) * x + y / 2, b = (Math.sqrt(3) / 2) * x - y / 2; return Math.hypot(1 + Math.cos(a) + Math.cos(b), Math.sin(a) + Math.sin(b)); })); return [f, f.map((r) => r.map((v) => -v))]; })());
+    const rig = bench(p1, () => import("../scenes/band_sheet"), { sheets: sheets(s.name), mu: 0, lo: -2, hi: 2, sea: true, id: s.name }, { title: "The bands as a landscape", line: "Height is energy, the floor is the momentum of the electrons. The water level is that of one electron per atom." });
     const row = controls(p1);
     select(row, "Lattice", ["1D chain", "Square lattice", "Graphene (honeycomb)"], s.name, (v) => { s.name = v; draw(); });
     slider(row, "Hopping t (eV)", 0.5, 3, 0.1, s.t, (v) => { s.t = v; draw(); }, (v) => v.toFixed(1));
@@ -72,6 +75,7 @@ export function mount(root: HTMLElement) {
       dp.poly([0, ...dos, 0], [ce[0], ...ce, ce[ce.length - 1]], { fill: "rgba(122,79,176,.12)" });
       dp.line(dos, ce, { color: C.violet, width: 2 });
       const extra: Record<string, [string, string, string]> = { "1D chain": ["Effective mass at band bottom", "ħ²/2ta²", "1D van Hove divergences at the edges"], "Square lattice": ["Van Hove singularity", "E = 0 (M point)", "logarithmic peak at half filling"], "Graphene (honeycomb)": ["Dirac points", "at K and K′", `v_F = 3ta_cc/2ħ ≈ ${(0.3236 * t).toFixed(2)}×10⁶ m/s`] };
+      { const Q = sheets(s.name), all = Q.flat(2), m0 = Math.max(...all.map(Math.abs)); rig.set({ sheets: Q, mu: 0, lo: -m0, hi: m0, id: s.name }); }
       stats(st, [["Bandwidth", `${(m.width * t).toFixed(2)} eV`, "2zt for z neighbours"], extra[s.name], ["Hopping", `${t.toFixed(1)} eV`, "overlap of neighbouring orbitals"]]);
     }
     draw();

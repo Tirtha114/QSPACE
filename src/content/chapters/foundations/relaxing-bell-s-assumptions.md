@@ -2,7 +2,7 @@
 title: "Relaxing Bell’s Assumptions"
 key: "Relaxing Bell's Assumptions"
 part: "foundations"
-order: 21
+order: 22
 summary: "The history behind Bell (von Neumann's flawed proof, Bell's 1964 inequality), how much hidden communication would fake quantum correlations, how fast a hidden influence would have to be, secretly correlated settings and superdeterminism, and turning weak randomness into perfect randomness."
 plain: "Bell's theorem holds only under its assumptions. One can ask how much each must be relaxed to explain the data classically: how many bits would have to flow secretly between the two sides, how fast a hidden influence would have to travel, or how much the measurement choices would have to be secretly linked to the particles. The answers are: one bit, more than ten thousand times the speed of light, and a surprisingly small amount. Turned around, the same ideas let you purify weakly random numbers into perfectly random ones."
 refs: ["V. Scarani, *Bell Nonlocality* (Oxford University Press, 2019), ch. 11 and Appendix A", "B. F. Toner and D. Bacon, 'Communication cost of simulating Bell correlations', Phys. Rev. Lett. 91, 187904 (2003)", "J.-D. Bancal et al., 'Quantum non-locality based on finite-speed causal influences leads to superluminal signalling', Nat. Phys. 8, 867 (2012)", "R. Colbeck and R. Renner, 'Free randomness can be amplified', Nat. Phys. 8, 450 (2012)", "Lecture notes, *Quantum Foundations* (course notes used for this site)"]

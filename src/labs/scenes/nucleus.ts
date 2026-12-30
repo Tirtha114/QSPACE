@@ -1,0 +1,19 @@
+// A nucleus as a cluster of balls, packed by a short simulation. When a decay is counted, a particle flies off.
+import { mat, type Bench } from "../bench";
+
+export interface S { Z: number; N: number; ba: number; decay: string; tick: number }
+export function build(b: Bench, s0: S) {
+  b.table(22, 12); b.view(0.3, 0.2, 12.6, [0, 2.3, 0]); const H = 2.5, MAX = 260; b.cyl(1.5, 0.14, mat.black(), [0, 0.07, 0]); b.ring(1.42, 0.025, mat.glow(0xffb43a, 1.3), [0, 0.15, 0]); const halo = b.halo([0, H, 0], 0xffb07a, 6);
+  const B = b.balls(MAX, 0.24, mat.gloss(0xffffff), undefined, 22), P = Array.from({ length: MAX }, () => ({ x: 0, y: 0, z: 0, k: 0 })), order: number[] = Array.from({ length: MAX }, (_, i) => (i * 97) % MAX), m = b.meter([-4.2, 0, -3], 0.3, "Nucleons", 2.8, 1.6), mb = b.meter([4.2, 0, -3], -0.3, "Bound by", 2.8, 1.6); let s = s0, n = 0, hot = 0, seen = s0.tick; void order;
+  /** Pull all nucleons to the centre and push apart those that overlap. */
+  const settle = (k: number) => { const R = 0.2, d2 = (2 * R) ** 2; for (let it = 0; it < k; it++) { for (let i = 0; i < n; i++) { const p = P[i]; p.x *= 0.95; p.y *= 0.95; p.z *= 0.95; } for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const p = P[i], q = P[j], x = p.x - q.x, y = p.y - q.y, z = p.z - q.z, r2 = x * x + y * y + z * z; if (r2 < d2) { const r = Math.sqrt(r2) || 1e-3, f = (0.5 * (2 * R - r)) / r; p.x += x * f; p.y += y * f; p.z += z * f; q.x -= x * f; q.y -= y * f; q.z -= z * f; } } } };
+  const fly = Array.from({ length: 6 }, () => ({ h: b.halo([0, -9, 0], 0xffffff, 0.8), u: 1, d: [0, 0, 0], c: 0 })), al = b.balls(24, 0.2, mat.gloss(0xffffff)); let f = 0;
+  return {
+    update(q: S) { const A = Math.min(MAX, q.Z + q.N); if (q.Z !== s.Z || q.N !== s.N || !n) { for (let i = n; i < A; i++) { const c = 2 * Math.random() - 1, a = Math.random() * 6.28, r = 2.4, w = Math.sqrt(1 - c * c); Object.assign(P[i], { x: r * w * Math.cos(a), y: r * c, z: r * w * Math.sin(a) }); } n = A; hot = 1; settle(70); const Z = Math.min(q.Z, A); let acc = 0; for (let i = 0; i < A; i++) { acc += Z / A; const pr = acc >= 1 - 1e-9; if (pr) acc -= 1; P[i].k = pr ? 1 : 0; B.tint(i, pr ? 0xf0566e : 0x4a9fe0); } for (let i = A; i < MAX; i++) B.off(i); } s = q; m.say(String(q.Z + q.N), `${q.Z} protons, ${q.N} neutrons`); mb.say(q.ba > 0 ? q.ba.toFixed(2) : "–", "MeV per nucleon", q.ba > 0 ? "#ffd9a0" : "#ff9aa6"); if (q.tick > seen && q.decay) { seen = q.tick; const o = fly[f++ % 6]; if (o.u >= 1) { const c = 1.4 * Math.random() - 0.4, a = Math.random() * 6.28, w = Math.sqrt(Math.max(0, 1 - c * c)); o.u = 0; o.d = [w * Math.cos(a), c, w * Math.sin(a)]; o.c = q.decay === "alpha" ? 1 : q.decay === "gamma" ? 2 : 0; } } else if (q.tick < seen) seen = q.tick; },
+    tick(t: number, dt: number) {
+      if (hot > 0.002) { settle(1); hot *= Math.exp(-dt * 0.55); }
+      const a = t * 0.25, c = Math.cos(a), w = Math.sin(a), k = Math.min(1, 1.55 / Math.max(0.4, 0.2 * 1.25 * Math.cbrt(Math.max(1, n)))); for (let i = 0; i < n; i++) { const p = P[i], j = 0.02 * Math.sin(t * 11 + i * 2.1); B.put(i, k * (p.x * c - p.z * w) + j, H + k * p.y, k * (p.x * w + p.z * c), 0.24 * k * 0.94); } B.sync(); halo.material.opacity = 0.18 + 0.05 * Math.sin(t * 3);
+      fly.forEach((o, i) => { o.u += dt * 1.1; const on = o.u < 1; o.h.visible = on; for (let j = 0; j < 4; j++) if (!on || o.c !== 1) al.off(i * 4 + j); if (!on) return; const r = 1.2 + 6 * o.u, x = o.d[0] * r, y = H + o.d[1] * r, z = o.d[2] * r; o.h.position.set(x, y, z); o.h.material.color.set(o.c === 1 ? 0xffc07a : o.c === 2 ? 0xc79bff : 0x8fe0ff); o.h.scale.setScalar(o.c === 1 ? 1.4 : 0.9); o.h.material.opacity = 1 - o.u; if (o.c === 1) for (let j = 0; j < 4; j++) { al.put(i * 4 + j, x + [0.13, -0.13, 0, 0][j], y + [0, 0, 0.13, -0.13][j], z + [0.1, 0.1, -0.1, -0.1][j], 0.17); al.tint(i * 4 + j, j % 2 ? 0x4a9fe0 : 0xf0566e); } }); al.sync();
+    },
+  };
+}

@@ -2,7 +2,7 @@
 title: "Principles for Quantum Correlations"
 key: "Principles for Quantum Correlations"
 part: "foundations"
-order: 22
+order: 23
 summary: "Why does nature stop at 2√2? Principles that rule out the PR box: easy communication complexity, information causality, macroscopic locality, local orthogonality; the almost-quantum set; Tsirelson's problem and MIP* = RE; and reconstructions of quantum theory from simple axioms."
 plain: "Relativity alone would allow correlations stronger than quantum ones, all the way to the 'PR box' that wins the CHSH game every time. Something else must hold nature back. Physicists have proposed principles phrased only in terms of what devices can do: no free lunch in communication, no learning more than was sent, ordinary behaviour at large scales. Each of them rules out the PR box, but none yet picks out exactly the quantum correlations. What makes quantum theory special is still an open question."
 refs: ["V. Scarani, *Bell Nonlocality* (Oxford University Press, 2019), ch. 9–10 and Appendix G.8", "M. Pawłowski et al., 'Information causality as a physical principle', Nature 461, 1101 (2009)", "M. Navascués, Y. Guryanova, M. J. Hoban and A. Acín, 'Almost quantum correlations', Nat. Commun. 6, 6288 (2015)", "Z. Ji, A. Natarajan, T. Vidick, J. Wright and H. Yuen, 'MIP* = RE', arXiv:2001.04383 (2020)"]

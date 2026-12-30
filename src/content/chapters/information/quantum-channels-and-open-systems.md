@@ -6,7 +6,7 @@ order: 12
 summary: "What a quantum channel is, the Stinespring, Kraus and Choi descriptions, the standard noise channels on the Bloch ball, T1 and T2, the Lindblad equation, and a worked example."
 plain: "No real qubit is perfectly isolated. The environment leaks in, and the qubit's state drifts and blurs. Every such process, however complicated, can be described as the qubit briefly interacting with an invisible helper that is then thrown away. On the Bloch sphere this looks simple: noise shrinks and shifts the ball of states toward its centre or toward one pole."
 refs: ["M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), ch. 8", "V. Vedral, *Introduction to Quantum Information Science* (Oxford, 2006), ch. 4", "H.-P. Breuer and F. Petruccione, *The Theory of Open Quantum Systems* (Oxford, 2002)", "Lecture notes, *Quantum Information Theory* (course notes and assignments used for this site)"]
-labs: ["decoherence_lab"]
+labs: ["decoherence_lab", "zeno_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=quantum-channels-and-open-systems"
 ---

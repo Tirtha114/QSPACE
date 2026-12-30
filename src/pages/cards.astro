@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import parts from "../data/parts.json";
+import glossary from "../data/glossary.json";
+import { FORMULAS } from "../data/formulas";
+import { rich, slug } from "../lib/rich";
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const cards = [
+  ...(glossary as { id: string; t: string; d: string; u?: string }[]).filter((g) => g.u).map((g) => ({ i: `g:${g.id}`, p: g.u!.split("/")[1], f: cap(g.t), b: g.d })),
+  ...FORMULAS.flatMap((s) => s.items.map((f) => ({ i: `f:${s.part}:${slug(f.name)}`, p: s.part, f: `${f.name}<small>Write the formula</small>`, b: rich(`$$${f.tex}$$`) + (f.note ? `<p>${f.note}</p>` : "") }))),
+];
+---
+<Base title="Flashcards" nav="study" description="Key ideas of quantum physics on cards that come back when you need them.">
+  <main class="wrap narrow">
+    <header class="parthead"><div class="no"><a href="/study/">Study</a></div><h1>Flashcards</h1><p>Say the answer to yourself, then turn the card. Cards you know come back later and later, cards you miss come back soon.</p></header>
+    <div class="ctl-row noprint"><label class="ctl">Deck <select id="deck" class="field"><option value="">All parts</option>{parts.map((p) => <option value={p.key}>{p.title}</option>)}</select></label><p id="cstat" class="cstat" role="status"></p></div>
+    <div id="card" class="flash" tabindex="0" role="button" aria-label="Turn the card"><div class="front"></div><div class="back" hidden></div></div>
+    <div class="cta cardkeys"><button class="btn solid" id="turn">Turn the card</button><button class="btn" data-g="0" hidden>Missed it</button><button class="btn" data-g="1" hidden>Hard</button><button class="btn solid" data-g="2" hidden>Knew it</button></div>
+    <script type="application/json" id="cards" is:inline set:html={JSON.stringify(cards).replace(/</g, "\\u003c")} />
+  </main>
+</Base>
+<script>
+  import { load, save } from "../scripts/store";
+  interface C { i: string; p: string; f: string; b: string }
+  const all = JSON.parse(document.getElementById("cards")!.textContent!) as C[], $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const DAY = 864e5, WAIT = [0, 1, 3, 7, 16, 40, 100], front = $(".front"), back = $(".back"), deck = $<HTMLSelectElement>("#deck"), stat = $("#cstat"), turn = $("#turn"), keys = [...document.querySelectorAll<HTMLButtonElement>("[data-g]")];
+  let now: C | null = null, open = false, soon: C[] = [], fresh = 0;
+  const mine = () => all.filter((c) => !deck.value || c.p === deck.value);
+  function next() {
+    const s = load().cards, t = Date.now(), due = mine().filter((c) => s[c.i] && s[c.i].due <= t).sort((a, b) => s[a.i].due - s[b.i].due), unseen = mine().filter((c) => !s[c.i]);
+    if (soon.length > 2 || (soon.length && !due.length && (fresh >= 20 || !unseen.length))) now = soon.shift()!; else if (due.length) now = due[0]; else if (unseen.length && fresh < 20) { now = unseen[Math.floor(Math.random() * Math.min(12, unseen.length))]; } else now = soon.shift() ?? null;
+    open = false; back.hidden = true; turn.hidden = !now; keys.forEach((k) => (k.hidden = true)); const known = mine().filter((c) => (s[c.i]?.box ?? 0) >= 3).length; stat.textContent = `${due.length} due · ${known} of ${mine().length} known well`;
+    front.innerHTML = now ? now.f : `<p>Done for today.</p><small>Come back tomorrow, or choose another deck.</small>`; back.innerHTML = now?.b ?? "";
+  }
+  function flip() { if (!now || open) return; open = true; back.hidden = false; turn.hidden = true; keys.forEach((k) => (k.hidden = false)); }
+  function grade(g: number) { if (!now || !open) return; const c = now; save((s) => { const o = s.cards[c.i]; if (!o) fresh++; const box = g === 0 ? 0 : g === 1 ? Math.max(1, o?.box ?? 1) : Math.min(WAIT.length - 1, (o?.box ?? 0) + 1); s.cards[c.i] = { box, due: Date.now() + WAIT[box] * DAY }; }); if (g === 0) soon.push(c); next(); }
+  $("#card").addEventListener("click", flip); turn.addEventListener("click", flip); keys.forEach((k) => k.addEventListener("click", () => grade(+k.dataset.g!)));
+  addEventListener("keydown", (e) => { if (/INPUT|SELECT|TEXTAREA|BUTTON/.test((e.target as HTMLElement).tagName) || document.querySelector("dialog[open]")) return; if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } else if (open && "123".includes(e.key)) grade(+e.key - 1); });
+  deck.addEventListener("change", () => { soon = []; next(); }); next();
+</script>

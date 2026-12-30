@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import { LESSONS } from "../../data/lessons";
+import labs from "../../data/labs.json";
+import parts from "../../data/parts.json";
+import { GUIDES } from "../../data/guides";
+import { chapterAt, labAt } from "../../lib/chapters";
+const sheets = parts.map((p) => ({ p, l: labs.filter((l) => l.part === p.key && GUIDES[l.id]) })).filter((x) => x.l.length);
+---
+<Base title="For teachers" nav="study" description="Lesson plans and printable worksheets for the QSpace labs.">
+  <main class="wrap">
+    <header class="parthead"><div class="no"><a href="/study/">Study</a></div><h1>For teachers</h1><p>{LESSONS.length} lesson plans and a one-page worksheet for every lab. Everything runs in the browser: no accounts, no installation, nothing about your students is collected.</p></header>
+    <h2 class="h2">Lesson plans</h2>
+    <div class="lessons">{LESSONS.map((l) => (
+      <details id={l.id}><summary><b>{l.title}</b><span>{l.level} · {l.time} min</span></summary>
+        <div><h6>Aims</h6><ul>{l.aims.map((a) => <li>{a}</li>)}</ul><h6>Needed before</h6><p>{l.before}</p>
+          <h6>Plan</h6><table><tbody>{l.plan.map(([t, x]) => <tr><td>{t} min</td><td>{x}</td></tr>)}</tbody></table>
+          <h6>Questions for discussion</h6><ul>{l.ask.map((a) => <li>{a}</li>)}</ul><h6>Homework</h6><p>{l.home}</p>
+          <p class="links">{l.labs.map((b) => labAt(b) && <Fragment><a class="tbtn" href={`/labs/${b}/`}>Lab: {labAt(b)!.title}</a><a class="tbtn" href={`/teach/worksheets/${b}/`}>Worksheet</a></Fragment>)}{l.chapters.map((c) => <a class="tbtn" href={c}>{chapterAt(c)?.title}</a>)}</p>
+          <button type="button" class="tbtn noprint" data-plan={l.id}>Print this plan</button></div>
+      </details>))}</div>
+    <h2 class="h2">Worksheets</h2>
+    {sheets.map(({ p, l }) => <section class="exset" style={`--h:${p.hue}`}><h3>{p.title}</h3><ul>{l.map((x) => <li><a href={`/teach/worksheets/${x.id}/`}>{x.title}</a></li>)}</ul></section>)}
+  </main>
+</Base>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-plan]").forEach((b) => b.addEventListener("click", () => { const d = b.closest("details")!, r = document.createElement("div"); r.className = "report"; r.innerHTML = `<h1>${d.querySelector("summary b")!.textContent}</h1><p>${d.querySelector("summary span")!.textContent}</p>${d.querySelector("div")!.innerHTML}`; r.querySelectorAll(".noprint, .links").forEach((x) => x.remove()); document.body.append(r); document.body.classList.add("reporting"); const end = () => { document.body.classList.remove("reporting"); r.remove(); removeEventListener("afterprint", end); }; addEventListener("afterprint", end); print(); }));
+  const h = location.hash.slice(1); if (h) { const d = document.getElementById(h); if (d instanceof HTMLDetailsElement) d.open = true; }
+</script>

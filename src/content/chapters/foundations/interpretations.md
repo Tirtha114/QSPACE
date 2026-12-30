@@ -2,7 +2,7 @@
 title: "Interpretations"
 key: "Interpretations"
 part: "foundations"
-order: 24
+order: 25
 summary: "The main ways out of the measurement problem, explained with their maths: why nonlinear dynamics signals, GRW collapse with numbers, many-worlds and its two problems, Bohmian mechanics, extended Wigner's friend, anti-realist views, and a map of the options."
 plain: "Every interpretation of quantum mechanics is a precise way out of the measurement problem, and every one of them pays a price somewhere. Collapse models change the equations and could be tested. Many-worlds keeps the equations and multiplies the outcomes. Bohmian mechanics adds particles with definite positions, guided by the wave. Other views say outcomes are facts only relative to an observer. The theorems of the earlier chapters tell us which prices are unavoidable."
 refs: ["Lecture notes, *Quantum Foundations* (course notes used for this site)", "G. C. Ghirardi, A. Rimini and T. Weber, Phys. Rev. D 34, 470 (1986)", "D. Wallace, *The Emergent Multiverse* (Oxford, 2012)", "D. Dürr, S. Goldstein and N. Zanghì, *Quantum Physics Without Quantum Philosophy* (Springer, 2013)", "D. Frauchiger and R. Renner, Nat. Commun. 9, 3711 (2018)", "K.-W. Bong et al., Nat. Phys. 16, 1199 (2020)"]

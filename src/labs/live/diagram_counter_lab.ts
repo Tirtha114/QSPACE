@@ -1,5 +1,5 @@
 // Diagram counter: pair up fields every possible way (Wick's theorem), sort the pairings into diagrams, read off symmetry factors.
-import { C, controls, el, note, seg, stats, tabs, toggle, verdict } from "../kit";
+import { bench, C, controls, el, note, seg, stats, tabs, toggle, verdict } from "../kit";
 
 type Leg = [string, number, number]; // kind, index, leg number
 function* matchings(items: Leg[]): Generator<[Leg, Leg][]> {
@@ -82,6 +82,7 @@ const fact = (n: number): number => (n <= 1 ? 1 : n * fact(n - 1));
 export function mount(root: HTMLElement) {
   const [p] = tabs(root, [""]);
   const s = { deg: 4, n: 2, k: 1, all: false };
+  const rig = bench(p, () => import("../scenes/feynman"), { list: [] as { edges: [string, string][]; S: string; count: number }[], n: 2, k: 1, id: "" }, { title: "The diagrams as wire models", line: "Red balls: vertices, where lines meet. Loops that begin and end at the same vertex are amber." });
   const row = controls(p), dyn = el("div", "ctl-row", p);
   seg(row, "Theory", ["φ⁴", "φ³"], "φ⁴", (v) => { s.deg = v === "φ⁴" ? 4 : 3; s.n = 2; s.k = 1; build(); draw(); });
   toggle(row, "Include disconnected", false, (v) => { s.all = v; draw(); });
@@ -100,6 +101,7 @@ export function mount(root: HTMLElement) {
     const res = countDiagrams(n, k, deg), pairings = res.reduce((a, r) => a + r.count, 0), norm = fact(k) * fact(deg) ** k, shown = res.filter((r) => r.connected || s.all);
     stats(st, [["Fields to pair", String(total), `${n} external + ${k} × ${deg}`], ["Wick pairings", pairings.toLocaleString("en"), `(${total} − 1)!! = ${pairings.toLocaleString("en")}`], ["Distinct diagrams", String(res.length), `${res.filter((r) => r.connected).length} connected`], ["Vertex factor", k ? `1/(${k}!·${deg}!${"⁰¹²³⁴"[k]})` : "1", "from expanding the exponential"]]);
     nt.innerHTML = `Each diagram's weight is (number of pairings that draw it) × (1/${k}!)(1/${deg}!)^${k} = 1/S, so the symmetry factor is S = ${k}!·(${deg}!)^${k} ÷ pairings. A loop that can be flipped over, or two lines that can be swapped, makes S bigger. Vacuum bubbles (pieces with no external legs) cancel when you divide by the vacuum amplitude, which is why only connected diagrams matter in the end.`;
+    rig.set({ list: shown.slice(0, 16).map((r) => { const S = norm / r.count; return { edges: r.edges, count: r.count, S: Math.abs(S - Math.round(S)) < 1e-9 ? String(Math.round(S)) : String(Number(S.toPrecision(3))) }; }), n, k, id: `${n}|${k}|${deg}|${s.all}` });
     if (!shown.length) { verdict(msg, "info", "No connected diagrams here: switch on 'Include disconnected'."); return; }
     shown.slice(0, 16).forEach((r) => {
       const c = el("div", "", grid), S = norm / r.count, Stxt = Math.abs(S - Math.round(S)) < 1e-9 ? String(Math.round(S)) : String(Number(S.toPrecision(3)));

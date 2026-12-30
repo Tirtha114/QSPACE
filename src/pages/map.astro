@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import parts from "../data/parts.json";
+import { LEARN } from "../data/learn";
+import { CHAPTERS } from "../lib/chapters";
+const edges = Object.fromEntries(CHAPTERS.map((c) => [c.url, (LEARN[c.url]?.needs ?? []).map((n) => `/${n}/`)]));
+---
+<Base title="Chapter map" nav="study" description="How the chapters of QSpace build on each other.">
+  <main class="wrap mapwrap">
+    <header class="parthead"><div class="no"><a href="/study/">Study</a></div><h1>Chapter map</h1><p>Choose a chapter to see what it builds on and what it leads to.</p></header>
+    <div class="mapcols">
+      <div class="map" id="map">
+        <svg id="wires" aria-hidden="true"></svg>
+        {parts.map((p) => <section style={`--h:${p.hue}`}><h2>{p.title}</h2><div>{p.chapters.map((c) => <button type="button" data-u={c.url} data-ch={c.url}>{c.title}</button>)}</div></section>)}
+      </div>
+      <aside id="mapside"><p>Nothing chosen yet. Try <button type="button" class="tbtn" data-go="/supercond/superconducting-qubits/">Superconducting Qubits</button> or <button type="button" class="tbtn" data-go="/qft/the-standard-model/">The Standard Model</button>.</p></aside>
+    </div>
+    <script type="application/json" id="edges" is:inline set:html={JSON.stringify(edges)} />
+  </main>
+</Base>
+<script>
+  import { escape, load, u } from "../scripts/store";
+  const E = JSON.parse(document.getElementById("edges")!.textContent!) as Record<string, string[]>, box = document.getElementById("map")!, svg = document.getElementById("wires") as unknown as SVGSVGElement, side = document.getElementById("mapside")!;
+  const B = new Map([...box.querySelectorAll<HTMLButtonElement>("button[data-u]")].map((b) => [b.dataset.u!, b])), order = [...B.keys()], name = (k: string) => B.get(k)?.textContent ?? k;
+  let now = "";
+  /** Everything a chapter rests on, nearest last, each chapter once. */
+  const chain = (k: string) => { const out: string[] = [], seen = new Set<string>(); const go = (x: string) => { for (const n of E[x] ?? []) if (!seen.has(n)) { seen.add(n); go(n); out.push(n); } }; go(k); return out; };
+  function wires() {
+    const r = box.getBoundingClientRect(); svg.setAttribute("viewBox", `0 0 ${r.width} ${r.height}`); svg.style.height = `${r.height}px`; if (!now) { svg.innerHTML = ""; return; }
+    const mid = (k: string) => { const q = B.get(k)!.getBoundingClientRect(); return [q.left - r.left + q.width / 2, q.top - r.top + q.height / 2, q.height / 2]; };
+    const curve = (a: string, b: string, c: string) => { const [x0, y0, h0] = mid(a), [x1, y1, h1] = mid(b), d = y1 > y0 + 4 ? 1 : y1 < y0 - 4 ? -1 : 0, s0 = y0 + d * h0, s1 = y1 - d * h1, bend = d ? (s1 - s0) * 0.45 : -34; return `<path class="${c}" d="M${x0} ${d ? s0 : y0 - h0}C${x0} ${s0 + bend} ${x1} ${s1 - bend * (d ? 1 : -1)} ${x1} ${d ? s1 : y1 - h1}"/>`; };
+    const all = [now, ...chain(now)]; svg.innerHTML = all.flatMap((k) => (E[k] ?? []).map((n) => curve(n, k, k === now ? "near" : "far"))).join("") + order.filter((k) => E[k]?.includes(now)).map((k) => curve(now, k, "next")).join("");
+  }
+  function choose(k: string) {
+    now = k; const back = chain(k), next = order.filter((x) => E[x]?.includes(k)), done = load().read;
+    B.forEach((b, x) => { b.classList.toggle("me", x === k); b.classList.toggle("back", back.includes(x)); b.classList.toggle("next", next.includes(x)); b.classList.toggle("dim", x !== k && !back.includes(x) && !next.includes(x)); });
+    const li = (x: string) => `<li><a href="${u(x)}">${escape(name(x))}</a>${done[x]?.done ? " ✓" : ""}</li>`;
+    side.innerHTML = `<h2>${escape(name(k))}</h2><p><a class="btn solid" href="${u(k)}">Open the chapter</a></p>${back.length ? `<h6>Read in this order (${back.length})</h6><ol>${back.map(li).join("")}</ol>` : "<p>You can start here. It builds on nothing else.</p>"}${next.length ? `<h6>Leads to</h6><ul>${next.map(li).join("")}</ul>` : ""}`; wires();
+    if (innerWidth < 900) side.scrollIntoView({ block: "nearest" });
+  }
+  document.querySelector(".mapcols")!.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-u], [data-go]"); if (b) choose(b.dataset.u ?? b.dataset.go!); });
+  addEventListener("resize", wires); document.fonts.ready.then(wires);
+  const h = decodeURIComponent(location.hash.slice(1)); if (B.has(h)) choose(h);
+</script>

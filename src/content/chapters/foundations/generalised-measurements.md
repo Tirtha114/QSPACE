@@ -2,7 +2,7 @@
 title: "Generalised Measurements"
 key: "Generalised Measurements"
 part: "foundations"
-order: 10
+order: 11
 summary: "Measurements beyond projectors: POVMs and why they are the right notion, how they arise from a probe, Kraus operators, channels, and measurements that no projective measurement can match."
 plain: "Real measurements are noisy, or coarse, or done indirectly by letting the system bump into a probe and then reading the probe. None of these is described by a set of orthogonal projectors. The general rule is simpler than it sounds: a measurement is any list of positive operators that add up to the identity. Every such measurement can be built from an ordinary projective measurement on a bigger system, and some of them can do jobs no projective measurement can, like ruling out a state with certainty."
 refs: ["M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), §2.2.6 (POVMs) and ch. 8 (quantum operations)", "A. Peres, *Quantum Theory: Concepts and Methods* (Kluwer, 1993), ch. 9", "Lecture notes, *Quantum Foundations* (course notes used for this site)"]

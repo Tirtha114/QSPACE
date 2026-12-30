@@ -2,7 +2,7 @@
 title: "Probability Basics"
 key: "Probability Basics"
 part: "foundations"
-order: 7
+order: 8
 summary: "The probability you need for quantum foundations: outcomes and frequencies, joint, marginal and conditional probabilities, averages and spreads, hidden causes and the law of total probability, and mixtures."
 plain: "Quantum theory predicts probabilities, and the deepest results in its foundations, such as Bell's theorem, are statements about what probabilities ordinary causes can and cannot produce. This chapter collects the probability needed for that: how to read a table of joint results, what 'given that' means, how averages and spreads are computed, and how a hidden cause that we average over shapes the statistics we see."
 refs: ["J. K. Blitzstein and J. Hwang, *Introduction to Probability*, 2nd ed. (CRC Press, 2019), ch. 1–4", "V. Scarani, *Bell Nonlocality* (Oxford University Press, 2019), ch. 1–2 (behaviours and local variables)", "M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), §2.2.5 (expectation values)"]

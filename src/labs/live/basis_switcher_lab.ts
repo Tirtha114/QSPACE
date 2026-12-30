@@ -1,5 +1,5 @@
 // Basis switcher: one qubit state seen in the Z, X and Y bases; coordinates, Born probabilities, and why the conjugate matters.
-import { C, Plot, type Cx, cabs2, cadd, cconj, cfmt, cmul, cols, controls, cpolar, cx, deg, el, fmt, note, plane, slider, stats, tabs, tex, toggle, verdict } from "../kit";
+import { bench, C, cabs2, cadd, cconj, cfmt, cmul, cols, controls, cpolar, type Cx, cx, deg, el, fmt, note, plane, Plot, slider, stats, tabs, tex, toggle, verdict } from "../kit";
 
 const r = Math.SQRT1_2;
 const BASES: { name: string; u: Cx[]; v: Cx[]; labels: [string, string] }[] = [
@@ -12,6 +12,7 @@ const vdot = (a: Cx[], b: Cx[]) => cadd(cmul(cconj(a[0]), b[0]), cmul(cconj(a[1]
 export function mount(root: HTMLElement) {
   const [p] = tabs(root, [""]);
   const s = { th: 60, ph: 0, naive: false };
+  const rig = bench(p, () => import("../scenes/bloch_row"), { v: [[0, 0, 1]] as number[][], names: ["The state", "seen in Z", "seen in X", "seen in Y"], cols: [0xd9922a, 0xa27bf0, 0x4fb0f2, 0x46d3a0] }, { title: "One arrow, three shadows", line: "Left: the state. Then its shadow on the axis of each measurement. A long shadow means a sure result." });
   const row = controls(p);
   slider(row, "θ: how far from |0⟩", 0, 180, 1, s.th, (v) => { s.th = v; draw(); }, (v) => `${v}°`);
   slider(row, "φ: relative phase", 0, 360, 5, s.ph, (v) => { s.ph = v; draw(); }, (v) => `${v}°`);
@@ -35,6 +36,7 @@ export function mount(root: HTMLElement) {
       plot.bars([0, 1], [pu, pv], { colors: [C.violet, C.cyan], labels: [fmt(pu), fmt(pv)] });
       f.innerHTML = `⟨${B.labels[0]}|ψ⟩ = ${cfmt(cu)}<br>⟨${B.labels[1]}|ψ⟩ = ${cfmt(cv)}`;
     });
+    { const t = deg(s.th), f = deg(s.ph), v = [Math.sin(t) * Math.cos(f), Math.sin(t) * Math.sin(f), Math.cos(t)]; rig.set({ v: [v, [0, 0, v[2]], [v[0], 0, 0], [0, v[1], 0]] }); }
     pl.clear();
     pl.circle(0, 0, 1);
     const real = s.ph === 0 || s.ph === 180 || s.ph === 360;

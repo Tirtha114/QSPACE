@@ -2,7 +2,7 @@
 title: "Bell Experiments and Loopholes"
 key: "Bell Experiments and Loopholes"
 part: "foundations"
-order: 20
+order: 21
 summary: "How Bell tests are actually done, from the first photon experiments to the 2015 loophole-free tests, and the gaps (locality, detection, freedom of choice, memory) a local model could slip through."
 plain: "A Bell test is only as convincing as its weakest link. If the two stations could secretly signal to each other, if too many particles go undetected, or if the settings are not truly random, a local model can fake a violation. It took about fifty years to close all the major gaps at once, which happened in 2015 in Delft, Vienna and Boulder. The 2022 Nobel Prize in Physics recognised this work."
 refs: ["V. Scarani, *Bell Nonlocality* (Oxford University Press, 2019), ch. 1 (§1.5, addressing loopholes), ch. 2 (§2.6, statistics beyond i.i.d.) and Appendix B (experimental platforms)", "J.-Å. Larsson, 'Loopholes in Bell inequality tests of local realism', J. Phys. A 47, 424003 (2014)", "B. Hensen et al., Nature 526, 682 (2015)", "L. K. Shalm et al., Phys. Rev. Lett. 115, 250402 (2015)", "M. Giustina et al., Phys. Rev. Lett. 115, 250401 (2015)"]

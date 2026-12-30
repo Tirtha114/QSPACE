@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import glossary from "../data/glossary.json";
+import { chapterAt } from "../lib/chapters";
+const G = glossary as { id: string; t: string; d: string; u?: string }[];
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const letters = [...new Set(G.map((g) => g.t[0].toUpperCase()))].sort((a, b) => a.localeCompare(b));
+---
+<Base title="Glossary" nav="study" description={`${G.length} words of quantum physics in plain language.`}>
+  <main class="wrap">
+    <header class="parthead"><div class="no"><a href="/study/">Study</a></div><h1>Glossary</h1><p>{G.length} words in plain language. In the chapters, words with a dotted line show the same text when you point at them.</p></header>
+    <p class="noprint"><input id="gfind" type="search" class="field" placeholder="Find a word" aria-label="Find a word" /></p>
+    <nav class="abc noprint">{letters.map((l) => <a href={`#letter-${l}`}>{l}</a>)}</nav>
+    {letters.map((l) => (
+      <section class="gl-sec" id={`letter-${l}`}><h2>{l}</h2>
+        <dl>{G.filter((g) => g.t[0].toUpperCase() === l).map((g) => <div id={g.id}><dt>{cap(g.t)}</dt><dd>{g.d} {g.u && <a href={g.u}>{chapterAt(g.u)?.title}</a>}</dd></div>)}</dl>
+      </section>
+    ))}
+  </main>
+</Base>
+<script>
+  const f = document.getElementById("gfind") as HTMLInputElement;
+  f.addEventListener("input", () => { const q = f.value.trim().toLowerCase(); document.querySelectorAll<HTMLElement>(".gl-sec").forEach((s) => { let n = 0; s.querySelectorAll<HTMLElement>("dl > div").forEach((d) => { const ok = !q || d.textContent!.toLowerCase().includes(q); d.hidden = !ok; if (ok) n++; }); s.hidden = !n; }); });
+</script>

@@ -1,0 +1,28 @@
+---
+// One introduction page in another language. All texts come from src/data/lang.ts.
+import Base from "../layouts/Base.astro";
+import parts from "../data/parts.json";
+import { LANGS } from "../data/lang";
+const { code } = Astro.props as { code: string };
+const t = LANGS.find((l) => l.code === code)!;
+---
+<Base title={`${t.title} · ${t.name}`} nav="library" lang={t.code} description={t.lead}>
+  <main class="wrap langpage" lang={t.code}>
+    <header class="parthead">
+      <div class="no">{t.name} · {LANGS.filter((l) => l.code !== t.code).map((l, i) => <>{i ? " · " : ""}<a href={`/${l.code}/`} lang={l.code}>{l.name}</a></>)} · <a href="/" lang="en">English</a></div>
+      <h1>{t.title}</h1>
+      <p>{t.lead}</p>
+      <div class="cta" style="margin-top:18px"><a class="btn solid" href={parts[0].chapters[0].url}>{t.read} ({t.en})</a> <a class="btn" href="/labs/">{t.bench}</a></div>
+      <p class="langcheck">{t.check}</p>
+    </header>
+    <h2>{t.ideasHead}</h2>
+    <div class="partgrid">{t.ideas.map(([h, p, lab, name]) => <a class="partcard" href={`/labs/${lab}/`} style="--h:#2f6f9f"><div class="name">{h}</div><p>{p}</p><div class="meta">{t.try}: {name} <span>→</span></div></a>)}</div>
+    <h2>{t.partsHead}</h2>
+    <div class="partgrid">{parts.map((p) => <a class="partcard" href={`/${p.key}/`} style={`--h:${p.hue}`}><div class="no" lang="en">{p.roman} · {p.title}</div><div class="name">{t.parts[p.key][0]}</div><p>{t.parts[p.key][1]}</p></a>)}</div>
+    <h2>{t.useHead}</h2>
+    <ul class="langlist">{t.use.map((u) => <li>{u}</li>)}</ul>
+    <h2>{t.wordsHead}</h2>
+    <p>{t.wordsLead}</p>
+    <dl class="langwords">{Object.entries(t.words).map(([en, w]) => <div><dt lang="en">{en}</dt><dd>{w}</dd></div>)}</dl>
+  </main>
+</Base>

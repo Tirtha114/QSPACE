@@ -6,7 +6,7 @@ order: 16
 summary: "Classical linear codes and the CSS construction, the Steane code in detail, the stabiliser formalism and Gottesman–Knill, how errors spread and transversal gates, fault-tolerant syndrome extraction, magic states, Eastin–Knill, thresholds, lattice surgery and qLDPC codes."
 plain: "Error correction is only useful if the correcting itself does not make things worse. Fault-tolerant design makes every step of a computation, including measurements and the checks themselves, robust against a single faulty component. Some gates can be applied qubit by qubit to encoded data and never spread errors; the one remaining gate needed for universality is fed in using specially prepared 'magic' states. With hardware errors below a threshold, arbitrarily long computations become possible."
 refs: ["M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), ch. 10 (§10.4–10.6)", "D. Gottesman, 'An introduction to quantum error correction and fault-tolerant quantum computation', arXiv:0904.2557", "A. G. Fowler, M. Mariantoni, J. M. Martinis and A. N. Cleland, Phys. Rev. A 86, 032324 (2012)"]
-labs: ["qec_lab"]
+labs: ["qec_lab", "surface_code_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=fault-tolerant-quantum-computation"
 ---

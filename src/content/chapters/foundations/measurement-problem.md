@@ -2,11 +2,11 @@
 title: "Measurement Problem"
 key: "Measurement Problem"
 part: "foundations"
-order: 12
+order: 13
 summary: "Two rules for change in one theory, the chain of measuring devices, Wigner's friend worked out with numbers, what decoherence explains and what it does not, and Maudlin's trilemma."
 plain: "Quantum theory has one rule for how things change on their own (smooth and predictable) and a different rule for what happens when they are measured (sudden and random). But measuring devices are made of atoms, so which rule applies to them? If the smooth rule applies to everything, measurements never have single results. Wigner imagined a friend doing a measurement inside a sealed lab and showed that the two rules then give different predictions that could, in principle, be tested. Every interpretation of quantum mechanics is a different way out of this bind."
 refs: ["Lecture notes, *Quantum Foundations* (course notes used for this site)", "E. P. Wigner, 'Remarks on the mind–body question' (1961)", "W. H. Zurek, 'Decoherence, einselection, and the quantum origins of the classical', Rev. Mod. Phys. 75, 715 (2003)", "T. Maudlin, 'Three measurement problems', Topoi 14, 7 (1995)", "M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), §2.2 and ch. 8 (decoherence as a quantum operation)"]
-labs: ["decoherence_lab", "wigner_friend_lab"]
+labs: ["decoherence_lab", "wigner_friend_lab", "zeno_lab"]
 minutes: 8
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=measurement-problem"
 ---

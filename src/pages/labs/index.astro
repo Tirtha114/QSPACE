@@ -2,33 +2,35 @@
 import Base from "../../layouts/Base.astro";
 import parts from "../../data/parts.json";
 import labs from "../../data/labs.json";
+import web from "../../data/web-labs.json";
 import { PORTED } from "../../labs/registry";
 
 const live = labs.filter((l) => PORTED[l.id]).length;
-// labs with a lit 3D scene: those whose code sets up a bench or a 3D view, and the Hydrogen lab
-const code = import.meta.glob("../../labs/live/*.ts", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
-const in3D = new Set(["hydrogen_lab", ...Object.entries(code).filter(([, s]) => /\bbench\(|new View3D/.test(s)).map(([k]) => k.split("/").pop()!.replace(".ts", ""))]);
+
+// every lab has a 3D bench; the newest ones get a mark of their own
+const fresh = new Set(web.slice(-32).map((l) => l.id));
 ---
 <Base title="Lab bench" nav="labs" description="Every QSpace lab in one place.">
   <main class="wrap">
     <header class="parthead">
       <div class="no">Lab bench</div>
       <h1>Every experiment, in one place</h1>
-      <p>{labs.length} labs across the nine parts. Each one lives inside the chapter that explains it{live === labs.length ? ", and every one runs right here in your browser." : `. ${live} already run in your browser; the rest open in classic QSpace while they are rebuilt.`}</p>
+      <p>{labs.length} labs across the {parts.length === 10 ? "ten" : parts.length} parts. Each one lives inside the chapter that explains it{live === labs.length ? ", and every one runs right here in your browser." : `. ${live} already run in your browser; the rest open in classic QSpace while they are rebuilt.`}</p>
     </header>
     <div class="filters" id="filters">
       <button class="on" data-p="all">All</button>
       {parts.map((p) => <button data-p={p.key} style={`--h:${p.hue}`}>{p.short}</button>)}
-      <button data-p="3d">◆ In 3D</button>
+      <button data-p="new">✦ New</button>
+      <input id="find" type="search" class="labfind" placeholder="Filter: laser, spin, gap…" aria-label="Filter the labs by a word" />
       {live !== labs.length && <button data-p="live">● Live in browser</button>}
     </div>
     <div class="labgrid" id="bench">
       {labs.map((l) => (
-        <a class:list={["labtile", { live: PORTED[l.id] }]} data-part={l.part} data-3d={in3D.has(l.id) ? "1" : undefined} href={PORTED[l.id] ? `${l.home.url}#lab-${l.id}` : `${l.home.url}#the-experiment`} style={`--h:${l.hue}`}>
+        <a class:list={["labtile", { live: PORTED[l.id] }]} data-part={l.part} data-new={fresh.has(l.id) ? "1" : undefined} href={`/labs/${l.id}/`} style={`--h:${l.hue}`}>
           <div class="gl" set:html={l.icon} />
           <div class="n">{l.name}</div>
           <div class="l">{l.line}</div>
-          <div class="tag"><i></i>{l.home.title}{!PORTED[l.id] ? <b class="cl">Classic</b> : in3D.has(l.id) ? <b class="d3">3D</b> : <b>Live</b>}</div>
+          <div class="tag"><i></i>{l.home.title}{!PORTED[l.id] ? <b class="cl">Classic</b> : fresh.has(l.id) ? <b class="d3">New</b> : null}</div>
         </a>
       ))}
     </div>
@@ -36,12 +38,14 @@ const in3D = new Set(["hydrogen_lab", ...Object.entries(code).filter(([, s]) => 
   <script>
     const bar = document.getElementById("filters")!;
     const tiles = [...document.querySelectorAll<HTMLElement>("#bench .labtile")];
+    const find = document.getElementById("find") as HTMLInputElement; let part = "all";
+    const show = () => { const w = find.value.trim().toLowerCase(); tiles.forEach((t) => { const p = part; t.hidden = !((p === "all" || (p === "live" ? t.classList.contains("live") : p === "new" ? t.dataset.new === "1" : t.dataset.part === p)) && (!w || (t.textContent ?? "").toLowerCase().includes(w))); }); };
+    find.addEventListener("input", show);
     bar.addEventListener("click", (e) => {
       const b = (e.target as HTMLElement).closest("button");
       if (!b) return;
       bar.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
-      const p = b.dataset.p;
-      tiles.forEach((t) => { t.hidden = !(p === "all" || (p === "live" ? t.classList.contains("live") : p === "3d" ? t.dataset["3d"] === "1" : t.dataset.part === p)); });
+      part = b.dataset.p ?? "all"; show();
     });
   </script>
 </Base>

@@ -2,7 +2,7 @@
 title: "Ontological Models"
 key: "Ontological Models"
 part: "foundations"
-order: 13
+order: 14
 summary: "Recipes versus reality: what an ontological (hidden-variable) model is, worked examples, the Kochen–Specker model of a qubit checked step by step, Spekkens' toy theory, and the four things no such model can explain."
 plain: "Quantum theory, as used in the lab, is a recipe book: prepare something, maybe change it, measure it, and predict the odds. An ontological model asks what is really there underneath: some physical state that the preparation produces and the measurement responds to, like the hidden contents of a sealed envelope. Building such models for small pieces of quantum theory turns out to be easy, and many quantum puzzles then get a down-to-earth explanation. The interesting part is the short list of things no such model can ever do, each proved by a famous theorem."
 refs: ["Lecture notes, *Quantum Foundations* (course notes used for this site)", "N. Harrigan and R. W. Spekkens, 'Einstein, incompleteness, and the epistemic view of quantum states', Found. Phys. 40, 125 (2010)", "R. W. Spekkens, 'Evidence for the epistemic view of quantum states: a toy theory', Phys. Rev. A 75, 032110 (2007)", "S. Kochen and E. P. Specker, J. Math. Mech. 17, 59 (1967)", "M. S. Leifer, 'Is the quantum state real?', Quanta 3, 67 (2014)"]

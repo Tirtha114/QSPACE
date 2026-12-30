@@ -6,7 +6,7 @@ order: 2
 summary: "Classical logic and complexity classes (P, NP, BQP), the circuit model, CNOT and controlled gates, measuring in any basis, deferred measurement, universal gate sets, and the limits of quantum parallelism."
 plain: "Computers are built from a few kinds of simple logic gates wired together. Quantum computers are too: single-qubit rotations plus one two-qubit gate (CNOT) are enough to build any quantum operation. The interesting question is how many gates a task needs, because that decides whether a problem is practical. Some problems believed to be hopeless for ordinary computers, like factoring, need only a modest number of quantum gates."
 refs: ["M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), ch. 3–4", "V. Vedral, *Introduction to Quantum Information Science* (Oxford, 2006), ch. 7", "Lecture notes, *Quantum Information Theory* (course notes and assignments used for this site)"]
-labs: []
+labs: ["circuit_lab"]
 minutes: 7
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=quantum-circuits-and-universality"
 ---

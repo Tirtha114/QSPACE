@@ -1,0 +1,37 @@
+---
+// Every lab on a page of its own: the address to share, with the whole width for the apparatus.
+import Base from "../../layouts/Base.astro";
+import LabSection from "../../components/LabSection.astro";
+import labs from "../../data/labs.json";
+import parts from "../../data/parts.json";
+
+export function getStaticPaths() { return labs.map((l) => ({ params: { id: l.id }, props: { lab: l } })); }
+const { lab } = Astro.props;
+const part = parts.find((p) => p.key === lab.part)!;
+const chapters = parts.flatMap((p) => p.chapters.map((c) => ({ ...c, part: p }))).filter((c) => c.labs.includes(lab.id));
+const near = labs.filter((l) => l.part === lab.part), at = near.findIndex((l) => l.id === lab.id);
+const others = [1, 2, 3, 4].map((k) => near[(at + k) % near.length]).filter((l, i, a) => l.id !== lab.id && a.indexOf(l) === i);
+---
+<Base title={lab.title} description={lab.line} hue={part.hue} nav="labs" image={`/og/lab/${lab.id}.jpg`}>
+  <main class="wrap labpage">
+    <header class="parthead">
+      <div class="no"><a href="/labs/">Lab bench</a> · {part.title}</div>
+      <h1>{lab.title}</h1>
+      <p>{lab.line}</p>
+    </header>
+    <LabSection ids={[lab.id]} alone />
+    <div class="labmore">
+      <section>
+        <h2>Read about it</h2>
+        {chapters.map((c) => <a class="morelink" href={c.url} data-ch={c.url}><b>{c.title}</b><span>{c.summary}</span></a>)}
+        <a class="morelink" href={`/teach/worksheets/${lab.id}/`}><b>Printable worksheet</b><span>Predict, measure, conclude: one page for a class.</span></a>
+      </section>
+      <section>
+        <h2>More labs like this</h2>
+        <div class="labgrid two">
+          {others.map((l) => <a class="labtile" href={`/labs/${l.id}/`} style={`--h:${l.hue}`}><div class="gl" set:html={l.icon} /><div class="n">{l.name}</div><div class="l">{l.line}</div></a>)}
+        </div>
+      </section>
+    </div>
+  </main>
+</Base>

@@ -6,7 +6,7 @@ order: 16
 summary: "Surfaces, work functions and surface states; two-dimensional electron gases and the quantum Hall effect; conductance as transmission (Landauer) and its quantisation; resonant tunnelling; quantum dots and Coulomb blockade."
 plain: "When a solid gets small or thin, quantum mechanics shows up in its wiring. Electrons confined to a sheet, a wire or a dot have discrete energy levels. A narrow constriction conducts in exact steps of a universal value, and a tiny island lets electrons through one at a time. In a strong magnetic field a two-dimensional sheet develops a Hall resistance fixed by fundamental constants alone."
 refs: ["C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 17–18", "N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Harcourt, 1976), ch. 18", "R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*, 2nd ed. (Cambridge, 2020), ch. 22", "S. Datta, *Electronic Transport in Mesoscopic Systems* (Cambridge, 1995)"]
-labs: ["qhall_lab"]
+labs: ["qhall_lab", "qdot_lab", "qpc_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=surfaces-nanostructures-and-quantum-transport"
 ---

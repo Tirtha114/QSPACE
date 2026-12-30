@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { PAGES } from "../lib/pages";
+import { LEARN } from "../data/learn";
+import glossary from "../data/glossary.json";
+const nq = Object.values(LEARN).reduce((s, l) => s + l!.quiz.length, 0);
+---
+<Base title="Study" nav="study" description="Exercises with instant checking, flashcards, formula sheets, learning paths and a map of the library.">
+  <main class="wrap">
+    <header class="parthead"><div class="no">Study</div><h1>Tools for learning</h1><p>{nq} questions checked on the spot, {glossary.length} words explained, a formula sheet for every part, and routes through the library. Your progress stays on your own device.</p></header>
+    <div class="studygrid">
+      {PAGES.map((p) => <a class="studycard" href={p.url}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={p.icon} /></svg><b>{p.title}</b><span>{p.line}</span></a>)}
+    </div>
+  </main>
+</Base>

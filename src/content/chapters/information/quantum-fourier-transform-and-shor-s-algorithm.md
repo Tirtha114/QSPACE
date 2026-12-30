@@ -6,7 +6,7 @@ order: 9
 summary: "The quantum Fourier transform and its circuit, phase estimation, order finding with continued fractions, the reduction from factoring, a worked example, and what it takes to break RSA."
 plain: "Factoring a large number is believed to be hopeless for ordinary computers, which is why it protects internet encryption. Shor showed that a quantum computer can factor efficiently by turning the problem into finding the period of a repeating sequence, and finding periods is exactly what a Fourier transform does well. The quantum Fourier transform is exponentially cheaper than its classical cousin, although its output must be read cleverly."
 refs: ["M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information* (Cambridge, 10th anniversary ed., 2010), ch. 5", "P. W. Shor, SIAM J. Comput. 26, 1484 (1997)", "Lecture notes, *Quantum Information Theory* (course notes and assignments used for this site)"]
-labs: []
+labs: ["shor_lab"]
 minutes: 5
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=quantum-fourier-transform-and-shor-s-algorithm"
 ---

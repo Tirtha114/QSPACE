@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import { LEARN } from "../data/learn";
+import { PEOPLE } from "../data/people";
+import { chapterAt } from "../lib/chapters";
+import { paras } from "../lib/rich";
+const S = Object.entries(LEARN).filter(([, l]) => l!.story).map(([u, l]) => ({ u, ...l!.story! })).sort((a, b) => a.y - b.y);
+---
+<Base title="Stories and people" nav="study" description="How the discoveries of quantum physics happened, and the people behind them.">
+  <main class="wrap">
+    <header class="parthead"><div class="no"><a href="/study/">Study</a></div><h1>Stories and people</h1><p>{S.length} moments in the history of physics, and {PEOPLE.length} of the people who made it.</p></header>
+    <h2 class="h2">People</h2>
+    <div class="people">{PEOPLE.map((p) => <article><h3>{p.n}</h3><small>{p.y} · {p.from}</small><p>{p.x}</p><a href={p.u}>{chapterAt(p.u)?.title}</a></article>)}</div>
+    <h2 class="h2">Moments</h2>
+    <ol class="moments">{S.map((s) => <li><b class="yr">{s.y}</b><div><h3>{s.t}</h3><Fragment set:html={paras(s.x)} /><a href={s.u}>{chapterAt(s.u)?.title}</a></div></li>)}</ol>
+  </main>
+</Base>

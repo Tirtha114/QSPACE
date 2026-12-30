@@ -1,5 +1,5 @@
 // Entanglement builder: apply gates to two qubits, watch the concurrence, then measure one of them.
-import { C, type Cx, Plot, button, cabs, cabs2, carg, cfmt, cmul, cols, csub, cx, el, note, stats, tabs, verdict } from "../kit";
+import { bench, button, C, cabs, cabs2, carg, cfmt, cmul, cols, csub, type Cx, cx, el, note, Plot, stats, tabs, verdict } from "../kit";
 
 type V4 = Cx[];
 const s2 = Math.SQRT1_2;
@@ -31,6 +31,7 @@ export function mount(root: HTMLElement) {
   let psi: V4 = [cx(1), cx(0), cx(0), cx(0)];
   let hist: string[] = [];
   let msg = "";
+  const rig = bench(p, () => import("../scenes/bloch_row"), { v: [[0, 0, 1], [0, 0, 1]] as number[][], names: ["Qubit A", "Qubit B"], cols: [0x4fb0f2, 0xff6379] }, { title: "The two qubits", line: "Each arrow shows what one qubit is like on its own. The more they are entangled, the shorter both arrows become." });
   const rowA = el("div", "btnrow", p), rowB = el("div", "btnrow", p), rowC = el("div", "btnrow", p);
   const apply = (name: string, f: (v: V4) => V4) => { psi = f(psi); hist = [...hist, name].slice(-12); msg = ""; draw(); };
   for (const g of ["H", "X", "Z", "S"]) button(rowA, `${g} on A`, () => apply(`${g}·A`, (v) => onA(G1[g], v)));
@@ -66,6 +67,7 @@ export function mount(root: HTMLElement) {
     bp.clear();
     bp.bars([0, 1, 2, 3], probs, { colors, labels: psi.map((z) => cfmt(z)), barWidth: 0.6 });
     const [a, b, c, d] = psi;
+    { const x = (p: Cx, q: Cx) => cmul({ re: p.re, im: -p.im }, q), A = [x(a, c), x(b, d)], B = [x(a, b), x(c, d)], v = (q: Cx[], z: number) => [2 * (q[0].re + q[1].re), 2 * (q[0].im + q[1].im), z]; rig.set({ v: [v(A, probs[0] + probs[1] - probs[2] - probs[3]), v(B, probs[0] - probs[1] + probs[2] - probs[3])] }); }
     const det = csub(cmul(a, d), cmul(b, c));
     const conc = 2 * cabs(det);
     stats(st, [["ad − bc", cfmt(det), "zero ⇔ product state"], ["Concurrence 2|ad − bc|", conc.toFixed(3), "0 product … 1 maximally entangled"], ["Each qubit's Bloch length", Math.sqrt(Math.max(0, 1 - conc * conc)).toFixed(3), "1 = pure, 0 = completely random"]]);

@@ -2,7 +2,7 @@
 title: "Complex Numbers"
 key: "Complex Numbers"
 part: "foundations"
-order: 1
+order: 2
 summary: "The numbers quantum theory is written in: what i is, how to add, multiply and draw complex numbers, Euler's formula, and why probabilities come from squaring them."
 plain: "Quantum theory does its bookkeeping with complex numbers. A complex number is just a pair of ordinary numbers, and you can draw it as an arrow on a flat sheet of paper. Its length tells you how big it is, and its angle, called the phase, tells you which way it points. In quantum theory every possible way for something to happen gets one of these arrows. To get a probability you add the arrows and then square the length of the result. Two arrows pointing opposite ways cancel. That cancelling is interference, and it is the heart of everything strange about the quantum world."
 refs: ["T. Needham, *Visual Complex Analysis* (Oxford University Press, 1997), ch. 1", "L. Susskind and A. Friedman, *Quantum Mechanics: The Theoretical Minimum* (Basic Books, 2014), Interlude 1 (complex numbers)", "R. P. Feynman, *QED: The Strange Theory of Light and Matter* (Princeton, 1985), ch. 1 (amplitudes as arrows)"]

@@ -1,0 +1,11 @@
+// The electrons of an atom in a cabinet of boxes: one row for each subshell in filling order, one box for each orbital, one arrow for each electron.
+import { mat, type Bench } from "../bench";
+
+export interface S { shells: { n: number; l: number; k: number }[]; name: string; Z: number }
+const COL = [0xd9922a, 0x4fb0f2, 0x46d3a0, 0xa27bf0];
+export function build(b: Bench, s0: S) {
+  b.table(24, 11); b.view(-0.22, 0.12, 14.6, [0.2, 2.5, 0]); const RY = 0.5, BX = 0.66, row = (i: number) => 0.62 + i * RY, B: { n: number; l: number; m: number; i: number }[] = [], ORD: [number, number][] = [[1, 0], [2, 0], [2, 1], [3, 0], [3, 1], [4, 0], [3, 2], [4, 1], [5, 0], [4, 2], [5, 1]]; const x0 = [-4.4, -2.7, 0.35]; ORD.forEach(([n, l], i) => { for (let m = 0; m < 2 * l + 1; m++) B.push({ n, l, m, i }); });
+  const pos = (q: (typeof B)[0]): [number, number, number] => [x0[q.l] + q.m * BX, row(q.i), 0]; b.box(9.6, 0.2, 1.5, mat.black(), [-0.35, 0.1, 0]); b.box(9.6, 5.9, 0.12, mat.paint(0x1c252c, 0.6), [-0.35, 3, -0.5]);
+  B.forEach((q) => { const [x, y] = pos(q); b.box(BX - 0.06, 0.05, 0.86, mat.steel(), [x, y - 0.21, 0]); b.box(0.03, RY - 0.08, 0.86, mat.dark(), [x - BX / 2, y, 0]); b.box(0.03, RY - 0.08, 0.86, mat.dark(), [x + BX / 2, y, 0]); }); ORD.forEach(([n, l], i) => { const t = b.tag([x0[l] - 0.48, row(i), 0.4], `${n}${"spd"[l]}`, 0); void t; }); const up = b.field(60, 0.045), dn = b.field(60, 0.045), m = b.meter([5.3, 0, 0.6], -0.42, "", 2.5, 1.5); let s = s0, seen = 0; const born = new Float64Array(120);
+  return { update(q: S) { s = q; m.say(q.name, `Z = ${q.Z}`, "#ffd9a0"); }, tick(t: number) { let k = 0; B.forEach((o, j) => { const sh = s.shells.find((c) => c.n === o.n && c.l === o.l), n = sh?.k ?? 0, w = 2 * o.l + 1, a = o.m < Math.min(n, w), d = o.m < n - w, [x, y] = pos(o); for (const [on, F, sx, dir] of [[a, up, -0.12, 1], [d, dn, 0.12, -1]] as [boolean, typeof up, number, number][]) { const id = 2 * j + (dir > 0 ? 0 : 1); if (!on) { born[id] = 0; F.off(j); continue; } if (!born[id]) born[id] = t + 0.001; const g = Math.min(1, (t - born[id]) * 3), z = 0.12 + 1.6 * (1 - g) ** 2; F.put(j, x + sx, y - 0.01, z, 0, dir, 0, 0.32); F.tint(j, COL[o.l]); k++; } }); seen = k; void seen; up.sync(); dn.sync(); } };
+}

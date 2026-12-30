@@ -49,12 +49,12 @@ const shapes = tiles.map((t) => ({ t, runs: lobes(t) }));
     const cx = 64 + (i % 5) * 128, cy = 62 + Math.floor(i / 5) * 170;
     return (
       <g transform={`translate(${cx},${cy})`}>
-        <line x1="-56" y1="0" x2="56" y2="0" stroke="#e6e2d8" />
-        <line x1="0" y1="-56" x2="0" y2="56" stroke="#e6e2d8" />
+        <line x1="-56" y1="0" x2="56" y2="0" stroke="var(--line)" />
+        <line x1="0" y1="-56" x2="0" y2="56" stroke="var(--line)" />
         {runs.map((r) => <path d={r.d} fill={r.s > 0 ? "#1f6fa8" : "#d1495b"} fill-opacity=".2" stroke={r.s > 0 ? "#1f6fa8" : "#d1495b"} stroke-width="1.8" stroke-linejoin="round" />)}
         <text y="68" text-anchor="middle" class="svgmath" font-size="15">{t.name}<tspan class="svgtext" font-style="normal" font-size="10.5" dy="3">{t.sub}</tspan></text>
-        <text y="85" text-anchor="middle" class="svgtext" font-size="10.5" fill="#7d838c">l = {t.l}, {t.m === 0 ? "m = 0" : `|m| = ${Math.abs(t.m)}`}</text>
-        <text y="98" text-anchor="middle" class="svgtext" font-size="10.5" fill="#7d838c">{t.plane[0]}–{t.plane[1]} slice</text>
+        <text y="85" text-anchor="middle" class="svgtext" font-size="10.5" fill="var(--muted)">l = {t.l}, {t.m === 0 ? "m = 0" : `|m| = ${Math.abs(t.m)}`}</text>
+        <text y="98" text-anchor="middle" class="svgtext" font-size="10.5" fill="var(--muted)">{t.plane[0]}–{t.plane[1]} slice</text>
       </g>
     );
   })}

@@ -11,10 +11,16 @@ const n = parts.reduce((s, p) => s + p.chapters.length, 0);
       <h1>How QSpace is built</h1>
     </header>
     <div class="prose">
-      <p>QSpace is a free library and laboratory for quantum physics. Its {n} chapters start from zero, with complex numbers, vectors and matrices, and climb through quantum mechanics, field theory and quantum information to solids, magnetism, superconductivity, quantum materials and chemistry. Every symbol is explained when it first appears, and every step of the maths is written out.</p>
-      <p>Its {labs.length} labs let you change the parameters of an idea and watch what happens: orbitals you can turn in 3D, Bell tests you can try to cheat, spectra, band structures, Feynman diagrams and more.</p>
+      <p>QSpace is a free library and laboratory for quantum physics. Its {n} chapters start from zero, with complex numbers, vectors and matrices, and climb through quantum mechanics, field theory and quantum information to solids, magnetism, superconductivity, quantum materials, chemistry, lasers, cold atoms, nuclei and particles. Every symbol is explained when it first appears, and every step of the maths is written out.</p>
+      <p>Its {labs.length} labs let you change the parameters of an idea and watch what happens: orbitals you can turn in 3D, Bell tests you can try to cheat, spectra, band structures, Feynman diagrams and more. Each lab has a 3D bench, a guided tour, challenges, and a notebook that records your readings and fits a line through them.</p>
+      <h2 id="numbers">Where the numbers come from</h2>
+      <p>The labs compute their numbers in your browser from the equations of the chapter. The 3D scenes show those numbers and nothing invented. Where a chart shows measured values, it says so and names the source, for example the spectrum of the cosmic background from the COBE satellite, the infrared lines of hydrogen chloride, or nuclear binding energies. Simulated data are called simulated. Some labs simplify, and the note under each lab says how.</p>
+      <h2 id="mistakes">Mistakes</h2>
+      <p>The chapters and labs were written with the help of AI and checked by computer: worked examples are recomputed, formulas are compared with known values, and every control of every lab is moved through its range. Mistakes can still remain. If something contradicts your textbook, check it before you rely on it.</p>
+      <h2 id="privacy">Your data</h2>
+      <p>There are no accounts, no cookies and no visitor counting. Your progress, notes, bookmarks and flashcards are kept only in this browser. You can save them to a file on the <a href="/progress/">progress page</a> and load them on another device. After the first visit the pages you have opened also work without the internet.</p>
       <h2 id="the-stack">The stack</h2>
-      <p>The site is built with <strong>Astro</strong>, so every page is plain, fast HTML. Equations are typeset with <strong>KaTeX</strong> when the site is built, so they appear instantly and print sharply. Labs are written in TypeScript and run in your browser, with <strong>three.js</strong> (WebGL) for 3D. No data leaves your device.</p>
+      <p>The site is built with <strong>Astro</strong>, so every page is plain, fast HTML. Equations are typeset with <strong>KaTeX</strong> when the site is built, so they appear instantly and print sharply. Labs are written in TypeScript and run in your browser, with <strong>three.js</strong> (WebGL) for 3D.</p>
       <h2 id="the-move">Moving from classic QSpace</h2>
       <p>QSpace began as a Python (Streamlit) app. All of its chapters and all of its labs now live here, with every lab rebuilt to run in your browser and checked against the numbers of the original.</p>
     </div>

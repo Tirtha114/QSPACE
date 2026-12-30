@@ -21,6 +21,7 @@ export function mount(root: HTMLElement) {
   const [p1, p2] = tabs(root, ["Fock space builder", "Casimir effect"], (i) => { if (i === 1) drawC(); });
   {
     const s = { occ: [1, 0, 2, 0, 0, 0], amp: 1, ferm: false };
+    const strings = bench(p1, () => import("../scenes/modes"), { occ: s.occ, amp: 1, ferm: false, id: 0 }, { title: "Six modes of a field", line: "Each string is one wave that fits. Every quantum (ball) makes it swing more. Even an empty one is never quite still." });
     toggle(controls(p1), "Fermions (Pauli: at most one per mode)", false, (v) => { s.ferm = v; if (v) s.occ = s.occ.map((n) => Math.min(n, 1)); draw(); });
     // one column of a† / a buttons per mode
     const grid = el("div", "", p1);
@@ -37,7 +38,7 @@ export function mount(root: HTMLElement) {
     button(el("div", "btnrow", p1), "Reset to vacuum", () => { s.occ = [0, 0, 0, 0, 0, 0]; s.amp = 1; draw(); });
     const nt = note(p1, "");
     function draw() {
-      svg.innerHTML = fockSvg(s.occ, s.ferm);
+      strings.set({ occ: [...s.occ], amp: s.amp, ferm: s.ferm }); svg.innerHTML = fockSvg(s.occ, s.ferm);
       stats(st, [["State", `|${s.occ.join(" ")}⟩`, "occupation numbers n₁ … n₆"], ["Energy above vacuum", `${s.occ.reduce((a, n, i) => a + (i + 1) * n, 0)} ħω₁`, "Σ nₖ ωₖ"], ["Number of quanta", String(s.occ.reduce((a, n) => a + n, 0)), "eigenvalue of N = Σ a†a"], ["Last operator's factor", s.amp.toFixed(3), "a†|n⟩ = √(n+1)|n+1⟩, a|n⟩ = √n|n−1⟩; 0 means the state was destroyed"]]);
       nt.innerHTML = s.ferm ? "With fermions a mode holds at most one quantum: pressing a† twice gives zero, because (a†)² = 0 follows from the anticommutator {a, a†} = 1. That is the Pauli exclusion principle, built into the field."
         : "Bosons pile up freely: a mode with n quanta is the nth level of a harmonic oscillator, and each a† multiplies the amplitude by √(n+1). That √(n+1) is why lasers work: emission into an already crowded mode is enhanced (stimulated emission).";

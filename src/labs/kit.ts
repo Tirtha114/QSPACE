@@ -62,12 +62,13 @@ export function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", pare
 /** Tabs across the top of a lab. Returns one panel per label; `onShow(i)` fires when a tab opens. */
 export function tabs(root: HTMLElement, labels: string[], onShow?: (i: number) => void): HTMLElement[] {
   if (labels.length < 2) return [el("div", "lab-panel on", root)];
-  const bar = el("div", "lab-tabs", root);
-  const panels = labels.map(() => el("div", "lab-panel", root));
+  const bar = el("div", "lab-tabs", root); bar.setAttribute("role", "tablist");
+  const panels = labels.map(() => { const p = el("div", "lab-panel", root); p.setAttribute("role", "tabpanel"); return p; });
   labels.forEach((label, i) => {
-    const b = el("button", i ? "" : "on", bar, label);
+    const b = el("button", i ? "" : "on", bar, label); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(!i)); b.tabIndex = i ? -1 : 0;
+    b.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return; e.preventDefault(); const t = bar.children[(i + d + labels.length) % labels.length] as HTMLElement; t.focus(); t.click(); });
     b.addEventListener("click", () => {
-      bar.querySelectorAll("button").forEach((x, j) => x.classList.toggle("on", j === i));
+      bar.querySelectorAll("button").forEach((x, j) => { x.classList.toggle("on", j === i); x.setAttribute("aria-selected", String(j === i)); x.tabIndex = j === i ? 0 : -1; });
       panels.forEach((p, j) => p.classList.toggle("on", j === i));
       onShow?.(i);
     });
@@ -108,18 +109,18 @@ export function seg<T extends string | number>(parent: HTMLElement, label: strin
   onChange: (v: T) => void): Ctl<T> {
   const w = el("div", "ctl", parent);
   if (label) el("span", "ctl-l", w, label);
-  const s = el("div", "seg", w);
+  const s = el("div", "seg", w); s.setAttribute("role", "group"); if (label) s.setAttribute("aria-label", label.replace(/<[^>]+>/g, ""));
   let cur = value;
   const opts = options.map((o) => (Array.isArray(o) ? o : ([o, String(o)] as [T, string])));
   const btns = opts.map(([v, l]) => {
     const b = el("button", v === value ? "on" : "", s, l);
-    b.type = "button";
+    b.type = "button"; b.setAttribute("aria-pressed", String(v === value));
     b.addEventListener("click", () => { set(v, true); });
     return b;
   });
   function set(v: T, fire = false) {
     cur = v;
-    btns.forEach((b, i) => b.classList.toggle("on", opts[i][0] === v));
+    btns.forEach((b, i) => { b.classList.toggle("on", opts[i][0] === v); b.setAttribute("aria-pressed", String(opts[i][0] === v)); });
     if (fire) onChange(v);
   }
   return { el: w, get: () => cur, set };
@@ -206,10 +207,16 @@ export interface PlotOpts {
 const sup = (n: number) => String(n).replace(/-/g, "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]);
 export interface Style { color?: string; width?: number; dash?: string; fill?: string; opacity?: number; size?: number; anchor?: string; weight?: number; italic?: boolean; stroke?: string }
 
+/** One drawn thing: a line, filled shape, arrow, point, set of bars or colour map, in data units. */
+export interface Rec { k: "line" | "poly" | "arrow" | "pt" | "bars" | "heat"; x: number[]; y: number[]; color: string; w?: number; dash?: boolean; soft?: boolean; fill?: boolean; label?: string; colors?: string[]; z?: number[][]; map?: (v: number) => [number, number, number]; top?: number }
 export class Plot {
   svg: SVGSVGElement; g!: SVGGElement; o: PlotOpts; W: number; H: number; m: { l: number; r: number; t: number; b: number };
   private clipId: string;
   private traces: { x: number[]; y: number[]; color: string }[] = [];
+  private marks: { x: number; y: number }[] = [];
+  /** What has been drawn since the last `clear`, for the projection table (holo.ts). */
+  rec: Rec[] = []; onDraw: (() => void) | null = null;
+  private log(r: Rec) { this.rec.push(r); this.onDraw?.(); }
   constructor(parent: HTMLElement, o: PlotOpts) {
     this.o = { grid: true, zero: true, ...o };
     this.W = o.w ?? 640; this.H = o.h ?? 380;
@@ -217,12 +224,29 @@ export class Plot {
     this.clipId = `clip${++plotSeq}`;
     this.svg = document.createElementNS(NS, "svg");
     this.svg.setAttribute("viewBox", `0 0 ${this.W} ${this.H}`);
-    this.svg.setAttribute("class", "chart lplot");
-    parent.appendChild(this.svg);
+    this.svg.setAttribute("class", "chart lplot"); this.svg.setAttribute("role", "img");
+    this.svg.setAttribute("aria-label", `Chart: ${o.title ?? [o.yLabel, o.xLabel].filter(Boolean).join(" against ")}`);
+    parent.appendChild(this.svg); (this.svg as any).plot = this;
     this.clear();
     this.svg.addEventListener("pointermove", (e) => this.probe(e));
     this.svg.addEventListener("pointerdown", (e) => this.probe(e));
     this.svg.addEventListener("pointerleave", () => this.svg.querySelector(".probe")?.remove());
+    this.svg.addEventListener("click", (e) => { const k = (e.target as Element).closest?.("[data-save]")?.getAttribute("data-save"); if (k === "csv") this.csv(); else if (k === "png") this.png(); });
+  }
+  private file(ext: string) { return `qspace ${(this.o.title ?? "chart").replace(/[^\p{L}\p{N}]+/gu, " ").trim().slice(0, 60)}.${ext}`; }
+  private give(name: string, b: Blob) { const a = el("a", "", document.body); a.href = URL.createObjectURL(b); a.download = name; a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+  /** The numbers behind the curves, one row per point. */
+  csv() {
+    const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v), rows = [`series,${q(this.o.xLabel ?? "x")},${q(this.o.yLabel ?? "y")}`];
+    this.traces.forEach((t, i) => t.x.forEach((x, j) => { if (isFinite(x) && isFinite(t.y[j])) rows.push(`curve ${i + 1},${+x.toPrecision(8)},${+t.y[j].toPrecision(8)}`); }));
+    for (const m of this.marks) rows.push(`point,${+m.x.toPrecision(8)},${+m.y.toPrecision(8)}`);
+    this.give(this.file("csv"), new Blob(["\ufeff" + rows.join("\n")], { type: "text/csv" }));
+  }
+  /** The chart as a picture, on its dark screen. */
+  png() {
+    const c = this.svg.cloneNode(true) as SVGSVGElement; c.querySelectorAll(".saver, .probe").forEach((x) => x.remove()); c.setAttribute("xmlns", NS); c.setAttribute("width", String(this.W * 2)); c.setAttribute("height", String(this.H * 2)); c.setAttribute("style", "font-family:'Segoe UI',system-ui,sans-serif");
+    const im = new Image(); im.onload = () => { const v = document.createElement("canvas"); v.width = this.W * 2; v.height = this.H * 2; const g = v.getContext("2d")!; g.fillStyle = "#0e151a"; g.fillRect(0, 0, v.width, v.height); g.drawImage(im, 0, 0, v.width, v.height); g.fillStyle = "#64717b"; g.font = "600 18px sans-serif"; g.textAlign = "right"; g.fillText("QSpace", v.width - 14, v.height - 12); v.toBlob((b) => b && this.give(this.file("png"), b)); };
+    im.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(c))}`;
   }
   /** The measuring cursor: a hairline, a mark on each trace, and the reading of the trace nearest the pointer. */
   private probe(e: PointerEvent) {
@@ -271,7 +295,7 @@ export class Plot {
 
   /** Wipe everything and redraw the frame, grid, ticks and labels. */
   clear() {
-    this.svg.innerHTML = ""; this.traces = [];
+    this.svg.innerHTML = ""; this.traces = []; this.marks = []; this.rec = []; this.onDraw?.();
     const { l, r, t, b } = this.m, W = this.W, H = this.H;
     const defs = this.node("defs", {}, this.svg);
     const cp = this.node("clipPath", { id: this.clipId }, defs);
@@ -312,6 +336,13 @@ export class Plot {
       const yy = (t + H - b) / 2;
       this.node("text", { x: 14, y: yy, transform: `rotate(-90 14 ${yy})`, "text-anchor": "middle", "font-size": 12, fill: C.ink2 }, axes).textContent = this.o.yLabel;
     }
+    // two small keys at the top right: the picture and the numbers
+    const sv = this.node("g", { class: "saver" }, this.svg), y0 = Math.max(2, t - 20), h0 = Math.min(16, Math.max(12, t - 3));
+    for (const [k, i, tip] of [["png", 1, "Save this chart as a picture"], ["csv", 0, "Save the numbers as a table"]] as [string, number, string][]) {
+      const b = this.node("g", { "data-save": k }, sv); this.node("title", {}, b).textContent = tip;
+      this.node("rect", { x: W - 40 - i * 37, y: y0, width: 34, height: h0, rx: 4, fill: "#ffffff", stroke: C.grey }, b);
+      this.node("text", { x: W - 23 - i * 37, y: y0 + h0 / 2 + 3.4, "text-anchor": "middle", "font-size": 9.5, "font-weight": 600, fill: C.ink2 }, b).textContent = k.toUpperCase();
+    }
     this.g = this.node("g", { "clip-path": `url(#${this.clipId})` }, this.svg) as SVGGElement;
     return this;
   }
@@ -331,6 +362,7 @@ export class Plot {
       this.node("path", { d: `${d}L${x1},${base}L${x0},${base}Z`, fill: s.fill, stroke: "none" });
     }
     const w = s.width ?? 2, faint = (s.opacity ?? 1) < 0.7;
+    this.log({ k: "line", x: xs, y: ys, color: s.color ?? C.text, w, dash: !!s.dash, soft: faint, fill: !!s.fill });
     if (!faint && xs.length > 2) this.traces.push({ x: xs, y: ys, color: s.color ?? C.text });
     // the glow of a bright trace on a dark screen: the same path, wide and faint, underneath
     if (!faint && !s.dash && w >= 1.6 && xs.length > 2) this.node("path", { d, fill: "none", stroke: s.color ?? C.text, "stroke-width": w * 2.4 + 2, opacity: 0.17, "stroke-linejoin": "round", "stroke-linecap": "round" });
@@ -339,6 +371,7 @@ export class Plot {
   }
   /** Closed polygon through data points. */
   poly(xs: number[], ys: number[], s: Style = {}) {
+    this.log({ k: "poly", x: xs, y: ys, color: s.fill && s.fill !== "none" ? s.fill : s.color ?? C.text, w: s.fill && s.fill !== "none" ? -1 : 2 });
     const pts = xs.map((x, i) => this.px(x, ys[i]).map((v) => v.toFixed(1)).join(",")).join(" ");
     return this.node("polygon", { points: pts, fill: s.fill ?? "none", stroke: s.color ?? "none", "stroke-width": s.width ?? 1.5, opacity: s.opacity ?? 1 });
   }
@@ -348,6 +381,7 @@ export class Plot {
     const len = Math.hypot(c - a, d - b);
     if (len < 0.5) return;
     const col = s.color ?? C.text, w = s.width ?? 2.4, hs = s.head ?? 7 + w * 1.6;
+    this.log({ k: "arrow", x: [x0, x1], y: [y0, y1], color: col, w, label: s.label, dash: (s.opacity ?? 1) < 0.7 });
     const ux = (c - a) / len, uy = (d - b) / len;
     const bx = c - ux * Math.min(hs, len * 0.6), by = d - uy * Math.min(hs, len * 0.6);
     this.node("line", { x1: a, y1: b, x2: bx, y2: by, stroke: col, "stroke-width": w, "stroke-dasharray": s.dash ?? "", opacity: s.opacity ?? 1, "stroke-linecap": "round" });
@@ -356,7 +390,7 @@ export class Plot {
     if (s.label) this.text(x1 + (s.lx ?? 0), y1 + (s.ly ?? 0), s.label, { color: col, size: 13, italic: true, weight: 600 });
   }
   point(x: number, y: number, s: Style = {}) {
-    const [a, b] = this.px(x, y);
+    const [a, b] = this.px(x, y); this.marks.push({ x, y }); this.log({ k: "pt", x: [x], y: [y], color: s.color ?? C.text, w: s.size ?? 5 });
     return this.node("circle", { cx: a, cy: b, r: s.size ?? 5, fill: s.color ?? C.text, stroke: s.stroke ?? "#fff", "stroke-width": 1.5, opacity: s.opacity ?? 1 });
   }
   text(x: number, y: number, str: string, s: Style = {}) {
@@ -382,7 +416,7 @@ export class Plot {
   }
   /** Vertical bars centred at xs, `width` in data units. */
   bars(xs: number[], ys: number[], s: Style & { colors?: string[]; barWidth?: number; labels?: string[] } = {}) {
-    const bw = s.barWidth ?? 0.7;
+    const bw = s.barWidth ?? 0.7; xs.forEach((x, i) => this.marks.push({ x, y: ys[i] })); this.log({ k: "bars", x: xs, y: ys, color: s.color ?? C.cyan, colors: s.colors, w: bw });
     xs.forEach((x, i) => {
       const [a, top] = this.px(x - bw / 2, Math.max(ys[i], 0)), [c, bot] = this.px(x + bw / 2, Math.min(ys[i], 0));
       this.node("rect", { x: a, y: top, width: Math.max(0, c - a), height: Math.max(0, bot - top), rx: 3, fill: s.colors?.[i] ?? s.color ?? C.cyan, opacity: s.opacity ?? 1 });
@@ -399,7 +433,7 @@ export class Plot {
     const nx = xs.length, ny = ys.length, cv = document.createElement("canvas");
     cv.width = nx; cv.height = ny;
     const g = cv.getContext("2d")!, img = g.createImageData(nx, ny);
-    const mx = zmax ?? Math.max(...z.map((r) => Math.max(...r))) ?? 1;
+    const mx = zmax ?? Math.max(...z.map((r) => Math.max(...r))) ?? 1; this.log({ k: "heat", x: xs, y: ys, color: "", z, map: color, top: mx || 1 });
     for (let i = 0; i < ny; i++) for (let j = 0; j < nx; j++) {
       const [r, gg, b] = color(Math.max(0, Math.min(1, z[i][j] / (mx || 1))));
       const k = 4 * ((ny - 1 - i) * nx + j);
@@ -470,6 +504,8 @@ export class View3D {
       drag = [e.clientX, e.clientY]; this.refresh();
     });
     for (const ev of ["pointerup", "pointercancel"]) this.cv.addEventListener(ev, () => (drag = null));
+    this.cv.tabIndex = 0; this.cv.setAttribute("role", "img"); this.cv.setAttribute("aria-label", "3D view. Turn it with the arrow keys.");
+    this.cv.addEventListener("keydown", (e) => { const d = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, number[]>)[e.key]; if (!d) return; e.preventDefault(); this.az += d[0] * 0.12; this.el = Math.max(-1.4, Math.min(1.4, this.el + d[1] * 0.12)); this.refresh(); });
     // the shaded version is built the first time the view comes near the window
     new IntersectionObserver((es) => {
       this.seen = es[es.length - 1].isIntersecting;
@@ -592,7 +628,7 @@ export interface BenchCtl<S> { el: HTMLElement; set(s: Partial<S>): void; foot(h
  */
 export function bench<S extends object>(parent: HTMLElement, load: () => Promise<any>, state: S, o: { title: string; line?: string; foot?: string }): BenchCtl<S> {
   const host = el("div", "bench wait", parent), cv = el("canvas", "", host) as HTMLCanvasElement;
-  cv.setAttribute("role", "img"); cv.setAttribute("aria-label", `${o.title}. ${o.line ?? ""}`);
+  cv.setAttribute("role", "img"); cv.setAttribute("aria-label", `${o.title}. ${o.line ?? ""} 3D view: turn it with the arrow keys.`); cv.tabIndex = 0;
   el("div", "bench-cap", host, `<b>${o.title}</b>${o.line ? `<span>${o.line}</span>` : ""}`);
   const tools = el("div", "bench-tools", host), foot = el("div", "bench-foot", host, `<span>Drag to look round</span><span class="bf">${o.foot ?? ""}</span>`), ft = foot.querySelector<HTMLElement>(".bf")!;
   const s = { ...state };

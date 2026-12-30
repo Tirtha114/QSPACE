@@ -6,7 +6,7 @@ order: 14
 summary: "The p–n junction in equilibrium and under bias, the Shockley diode equation, solar cells, Schottky barriers, MOS structures and transistors, heterostructures, LEDs and lasers."
 plain: "Join a p-type piece of silicon to an n-type piece and electrons and holes spill across, leaving a thin region stripped of carriers with a built-in electric field. That region lets current flow one way and not the other, turns light into electricity, and, with a third terminal, becomes a switch. Nearly all of electronics, from transistors to LEDs and lasers, is built from such junctions."
 refs: ["N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Harcourt, 1976), ch. 29", "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (Wiley, 2005), ch. 17", "S. M. Sze and K. K. Ng, *Physics of Semiconductor Devices*, 3rd ed. (Wiley, 2007), ch. 2–6"]
-labs: ["semiconductor_lab"]
+labs: ["semiconductor_lab", "junction_lab", "transistor_lab"]
 minutes: 6
 classic: "https://quantum-research-workbench-vsrbvhvdzj3qee6axjhb5w.streamlit.app/?t=semiconductor-junctions-and-devices"
 ---
